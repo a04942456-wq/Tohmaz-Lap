@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>مختبر الأستاذ عبد العزيز طُهماز — الوحدة الثانية: الميكانيك والطاقة</title>
+  <meta name="description" content="المختبر الافتراضي التفاعلي للصف التاسع (المنهاج السوري) — الوحدة الثانية: الميكانيك والطاقة، 7 تجارب فيزيائية بواقعية فائقة بإشراف الأستاذ عبد العزيز طُهماز." />
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — CLEAN SCIENTIFIC LIGHT MODE (DEFAULT) & DARK MODE
+    ========================================================================= */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --amber: #d97706;
+      --amber-hover: #b45309;
+      --amber-soft: #fffbeb;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.16);
+      --radius: 16px;
+      --font: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --amber: #f59e0b;
+      --amber-hover: #d97706;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.52);
+      --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.7);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body { display: flex; flex-direction: column; }
+    button, input { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; }
+    svg { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    .hidden { display: none !important; }
+
+    .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 14px; }
+
+    /* =========================================================================
+       2. TOP NAVIGATION BAR
+    ========================================================================= */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    html.dark .topbar { background: rgba(17, 24, 39, 0.94); }
+
+    .topbar-inner {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px;
+      min-height: 64px; padding: 8px 0;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo {
+      width: 42px; height: 42px; border-radius: 13px;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      border: 1.5px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; box-shadow: var(--shadow-sm);
+    }
+    .brand-title { font-size: 15.5px; font-weight: 900; line-height: 1.25; }
+    .unit-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 10px; border-radius: 999px; margin-top: 2px;
+      background: var(--amber-soft); color: var(--amber);
+      border: 1px solid rgba(217, 119, 6, 0.28);
+      font-size: 11.5px; font-weight: 800;
+    }
+
+    .top-tools { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .tool-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 38px; padding: 0 12px; border-radius: 11px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      color: var(--text); font-size: 12.5px; font-weight: 800;
+      transition: 0.16s ease;
+    }
+    .tool-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .tool-btn.active-sound { border-color: rgba(5, 150, 105, 0.45); color: var(--emerald); background: var(--emerald-soft); }
+    .tool-btn.muted-sound { color: var(--text-soft); }
+
+    /* =========================================================================
+       3. EXPERIMENT TABS BAR (HORIZONTAL SCROLLABLE)
+    ========================================================================= */
+    .exp-nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .exp-tabs-wrap {
+      display: flex; align-items: center; gap: 8px;
+      overflow-x: auto; padding-bottom: 2px;
+      scrollbar-width: thin;
+    }
+    .exp-tabs-wrap::-webkit-scrollbar { height: 5px; }
+    .exp-tabs-wrap::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+
+    .exp-tab {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 13px; border-radius: 12px; white-space: nowrap;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      color: var(--text-muted); font-size: 12.5px; font-weight: 800;
+      transition: 0.16s ease; flex-shrink: 0;
+    }
+    .exp-tab:hover { border-color: var(--accent); color: var(--accent); }
+    .exp-tab.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      border-color: var(--accent); color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .exp-tab-page {
+      padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      background: rgba(15, 23, 42, 0.08);
+    }
+    html.dark .exp-tab-page { background: rgba(255, 255, 255, 0.1); }
+    .exp-tab.active .exp-tab-page { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+
+    /* =========================================================================
+       4. MAIN LAB WORKSPACE
+    ========================================================================= */
+    main.lab-main { flex: 1; padding: 14px 0 28px; }
+
+    .exp-header-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px 15px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; box-shadow: var(--shadow-sm);
+    }
+    .exp-title-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .page-pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(217, 119, 6, 0.28);
+    }
+    .exp-h1 { font-size: 16.5px; font-weight: 900; line-height: 1.35; }
+    .nav-step-btns { display: flex; align-items: center; gap: 7px; }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    .stage-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+    .canvas-card {
+      position: relative;
+      background: #0d1526;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      min-height: 310px;
+      background: #0d1526;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    @media (max-width: 960px) { .canvas-wrap { height: 420px; } }
+    @media (max-width: 600px) { .canvas-wrap { height: 325px; } }
+
+    #lab-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+    #lab-canvas.dragging { cursor: grabbing; }
+
+    .canvas-hint {
+      position: absolute; top: 10px; right: 10px;
+      padding: 6px 11px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc; font-size: 12px; font-weight: 700;
+      pointer-events: none; max-width: 90%;
+    }
+
+    .canvas-toast {
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      padding: 9px 15px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1.5px solid #38bdf8;
+      color: #ffffff; font-size: 13px; font-weight: 800;
+      pointer-events: none; text-align: center; max-width: 92%;
+      opacity: 0; transition: opacity 0.2s ease;
+    }
+    .canvas-toast.show { opacity: 1; }
+    .canvas-toast.success { background: rgba(6, 78, 59, 0.96); border-color: #34d399; }
+    .canvas-toast.danger { background: rgba(127, 29, 29, 0.96); border-color: #f87171; }
+
+    /* =========================================================================
+       5. LIVE FORMULA & SCIENTIFIC OBSERVATION CARD
+    ========================================================================= */
+    .formula-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .formula-top {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px;
+    }
+    .eq-box {
+      font-family: ui-monospace, Consolas, "Courier New", monospace;
+      font-size: 15px; font-weight: 900; direction: ltr;
+      color: var(--accent); background: var(--accent-soft);
+      border: 1px solid rgba(37, 99, 235, 0.24);
+      padding: 6px 13px; border-radius: 10px;
+    }
+    .metrics-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .metric-chip {
+      padding: 5px 10px; border-radius: 9px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .metric-val {
+      font-family: ui-monospace, Consolas, monospace;
+      direction: ltr; color: var(--accent); font-weight: 900;
+    }
+    .metric-val.amber { color: var(--amber); }
+    .metric-val.emerald { color: var(--emerald); }
+
+    .obs-box {
+      font-size: 13px; color: var(--text-muted); font-weight: 600;
+      padding-top: 8px; border-top: 1px solid var(--border);
+    }
+    .chaos-banner {
+      padding: 10px 13px; border-radius: 11px;
+      background: var(--rose-soft); border: 1px solid rgba(225, 29, 72, 0.35);
+      color: var(--rose); font-size: 12.5px; font-weight: 800;
+    }
+
+    /* =========================================================================
+       6. CONTROLS SIDEBAR
+    ========================================================================= */
+    .controls-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 15px;
+      display: flex; flex-direction: column; gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .panel-title { font-size: 15px; font-weight: 900; }
+
+    .ctrl-stack { display: flex; flex-direction: column; gap: 10px; }
+    .ctrl-box {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 10px 12px; border-radius: 12px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+    .ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 800; }
+    .ctrl-val { font-family: ui-monospace, Consolas, monospace; direction: ltr; color: var(--accent); font-weight: 900; }
+    input[type="range"] { width: 100%; height: 7px; accent-color: var(--accent); cursor: pointer; }
+
+    .seg-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg-btn {
+      flex: 1; min-width: 78px; padding: 8px 8px; border-radius: 9px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text-muted); font-size: 12px; font-weight: 800;
+      transition: 0.15s ease;
+    }
+    .seg-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .seg-btn.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 13px; border-radius: 11px; font-size: 12.5px; font-weight: 800;
+      transition: 0.15s ease;
+    }
+    .btn-full { width: 100%; padding: 10px 13px; }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-amber { background: var(--amber); color: #ffffff; }
+    .btn-amber:hover { background: var(--amber-hover); }
+    .btn-emerald { background: var(--emerald); color: #ffffff; }
+    .btn-neutral { background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); }
+    .btn-neutral:hover { background: var(--border); }
+
+    .btn-chaos {
+      width: 100%; justify-content: space-between; padding: 11px 13px;
+      border-radius: 12px; font-size: 13px; font-weight: 800;
+      background: var(--rose-soft); border: 1.5px solid rgba(225, 29, 72, 0.35);
+      color: var(--rose); transition: 0.16s ease;
+    }
+    .btn-chaos.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+    .pill-mini { padding: 2px 8px; border-radius: 999px; font-size: 11px; background: rgba(15, 23, 42, 0.12); }
+    .btn-chaos.active .pill-mini { background: rgba(255, 255, 255, 0.24); color: #fff; }
+
+    .tip-box {
+      font-size: 12px; color: var(--text-soft);
+      background: var(--surface-alt); border: 1px dashed var(--border-strong);
+      border-radius: 11px; padding: 9px 11px; line-height: 1.55;
+    }
+
+    /* =========================================================================
+       7. CLASSROOM / PROJECTOR FULLSCREEN MODE
+    ========================================================================= */
+    body.projector-mode .topbar,
+    body.projector-mode .exp-nav-bar,
+    body.projector-mode .exp-header-card { display: none !important; }
+    body.projector-mode main.lab-main { padding: 10px 0; }
+    body.projector-mode .container { max-width: 100%; padding: 0 12px; }
+    body.projector-mode .canvas-wrap { height: 74vh; }
+
+    .exit-proj-btn {
+      position: fixed; bottom: 16px; left: 16px; z-index: 80;
+      padding: 11px 16px; border-radius: 12px;
+      background: var(--accent); color: #ffffff;
+      font-size: 13px; font-weight: 800; box-shadow: var(--shadow-lg);
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Exit Classroom/Projector Mode Button -->
+  <button id="exit-proj-btn" class="exit-proj-btn hidden" type="button" onclick="toggleProjector(false)">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    <span>إنهاء وضع القاعة</span>
+  </button>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="22" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="8 5"/>
+            <path d="M18 38 L46 26" stroke="#60a5fa" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="6" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">مختبر الأستاذ عبد العزيز طُهماز</div>
+          <div class="unit-badge">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m9-9H3"/></svg>
+            <span>الوحدة الثانية: الميكانيك والطاقة (7 تجارب)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-tools">
+        <button id="sound-btn" class="tool-btn active-sound" type="button" onclick="toggleSound()" aria-label="تشغيل أو كتم الصوت">
+          <svg id="ico-vol-on" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07m2.83-9.9a9 9 0 010 12.73"/></svg>
+          <svg id="ico-vol-off" class="hidden" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm11 4l-6 6m0-6l6 6"/></svg>
+          <span id="sound-lbl">الصوت مفعّل</span>
+        </button>
+
+        <button class="tool-btn" type="button" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري">
+          <svg id="ico-moon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+          <svg id="ico-sun" class="hidden" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <span id="theme-lbl">الوضع الليلي</span>
+        </button>
+
+        <button class="tool-btn" type="button" onclick="toggleProjector(true)">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
+          <span>وضع القاعة</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HORIZONTAL SCROLLABLE EXPERIMENT SELECTOR -->
+  <nav class="exp-nav-bar" aria-label="تجارب الوحدة الثانية">
+    <div class="container">
+      <div id="exp-tabs" class="exp-tabs-wrap"></div>
+    </div>
+  </nav>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="lab-main">
+    <div class="container">
+      <!-- Current Experiment Header -->
+      <div class="exp-header-card">
+        <div class="exp-title-row">
+          <span id="exp-page" class="page-pill">ص 38</span>
+          <h1 id="exp-title" class="exp-h1"></h1>
+        </div>
+        <div class="nav-step-btns">
+          <button class="btn btn-neutral" type="button" onclick="stepExp(-1)">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            <span>السابقة</span>
+          </button>
+          <button class="btn btn-primary" type="button" onclick="stepExp(1)">
+            <span>التالية</span>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- LEFT/MAIN COLUMN: CANVAS + LIVE FORMULA -->
+        <section class="stage-col">
+          <div class="canvas-card">
+            <div id="canvas-wrap" class="canvas-wrap">
+              <canvas id="lab-canvas"></canvas>
+              <div id="canvas-hint" class="canvas-hint"></div>
+              <div id="canvas-toast" class="canvas-toast"></div>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-top">
+              <div id="eq-box" class="eq-box">Γ = d × F</div>
+              <div id="metrics-row" class="metrics-row"></div>
+            </div>
+            <div id="obs-box" class="obs-box"></div>
+            <div id="chaos-banner" class="chaos-banner hidden"></div>
+          </div>
+        </section>
+
+        <!-- RIGHT SIDEBAR: INTERACTIVE CONTROLS -->
+        <aside class="controls-card">
+          <div class="panel-head">
+            <h2 class="panel-title">أدوات التحكم والتفاعل</h2>
+            <button class="btn btn-neutral" style="padding:5px 10px;font-size:12px;" type="button" onclick="resetCurrent()">↺ إعادة ضبط</button>
+          </div>
+          <div id="controls-panel" class="ctrl-stack"></div>
+          <button id="chaos-btn" class="btn-chaos" type="button" onclick="toggleChaos()">
+            <span>⚡ وضع التخريب (Chaos Mode)</span>
+            <span id="chaos-pill" class="pill-mini">متوقف</span>
+          </button>
+          <div id="tip-box" class="tip-box"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* =========================================================================
+       1. SYNTHESIZED WEB AUDIO ENGINE (LAZY INIT ON FIRST USER GESTURE)
+    ========================================================================= */
+    const Sound = (function () {
+      let ac = null;
+      let enabled = true;
+      let lastCreak = 0;
+      let lastClick = 0;
+
+      function unlock() {
+        if (!enabled) return null;
+        try {
+          if (!ac) {
+            const Ctor = window.AudioContext || window.webkitAudioContext;
+            if (!Ctor) return null;
+            ac = new Ctor();
+          }
+          if (ac.state === 'suspended') ac.resume().catch(function () {});
+          return ac;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function click(pitch) {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime;
+          const o = c.createOscillator(), g = c.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(pitch || 760, t);
+          o.frequency.exponentialRampToValueAtTime(180, t + 0.035);
+          g.gain.setValueAtTime(0.11, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+          o.connect(g); g.connect(c.destination);
+          o.start(t); o.stop(t + 0.045);
+        } catch (e) {}
+      }
+
+      function ratchet(rpmFactor) {
+        const now = performance.now();
+        const minGap = Math.max(40, 210 - rpmFactor * 150);
+        if (now - lastClick < minGap) return;
+        lastClick = now;
+        click(520 + rpmFactor * 420);
+      }
+
+      function creak(intensity) {
+        const now = performance.now();
+        if (now - lastCreak < 140) return;
+        lastCreak = now;
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime;
+          const o = c.createOscillator(), bp = c.createBiquadFilter(), g = c.createGain();
+          o.type = 'sawtooth';
+          const base = 170 + intensity * 260;
+          o.frequency.setValueAtTime(base, t);
+          o.frequency.linearRampToValueAtTime(base * 1.18, t + 0.07);
+          o.frequency.linearRampToValueAtTime(base * 0.92, t + 0.13);
+          bp.type = 'bandpass'; bp.frequency.value = base * 2.1; bp.Q.value = 6;
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(Math.min(0.11, 0.03 + intensity * 0.07), t + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+          o.connect(bp); bp.connect(g); g.connect(c.destination);
+          o.start(t); o.stop(t + 0.15);
+        } catch (e) {}
+      }
+
+      function snap() {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime;
+          const len = Math.floor(c.sampleRate * 0.28);
+          const buf = c.createBuffer(1, len, c.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.04));
+          const src = c.createBufferSource(); src.buffer = buf;
+          const hp = c.createBiquadFilter(); hp.type = 'bandpass'; hp.frequency.value = 1450; hp.Q.value = 1.1;
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.45, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+          src.connect(hp); hp.connect(g); g.connect(c.destination);
+          src.start(t);
+
+          const o = c.createOscillator(), og = c.createGain();
+          o.type = 'square';
+          o.frequency.setValueAtTime(620, t);
+          o.frequency.exponentialRampToValueAtTime(95, t + 0.18);
+          og.gain.setValueAtTime(0.24, t);
+          og.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+          o.connect(og); og.connect(c.destination);
+          o.start(t); o.stop(t + 0.2);
+        } catch (e) {}
+      }
+
+      function thud(strength) {
+        const c = unlock(); if (!c) return;
+        try {
+          const st = Math.max(0.15, Math.min(1.5, strength || 0.6));
+          const t = c.currentTime;
+          const o = c.createOscillator(), g = c.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(140 + st * 40, t);
+          o.frequency.exponentialRampToValueAtTime(34, t + 0.22);
+          g.gain.setValueAtTime(Math.min(0.55, 0.22 * st), t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+          o.connect(g); g.connect(c.destination);
+          o.start(t); o.stop(t + 0.26);
+
+          // Sand splash noise
+          const len = Math.floor(c.sampleRate * 0.18);
+          const buf = c.createBuffer(1, len, c.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.05));
+          const src = c.createBufferSource(); src.buffer = buf;
+          const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1100;
+          const ng = c.createGain();
+          ng.gain.setValueAtTime(Math.min(0.32, 0.14 * st), t);
+          ng.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+          src.connect(lp); lp.connect(ng); ng.connect(c.destination);
+          src.start(t);
+        } catch (e) {}
+      }
+
+      function whistle(dur, startHz, endHz) {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime;
+          const o = c.createOscillator(), g = c.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(startHz || 580, t);
+          o.frequency.exponentialRampToValueAtTime(endHz || 210, t + (dur || 0.35));
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.08, t + 0.05);
+          g.gain.exponentialRampToValueAtTime(0.001, t + (dur || 0.35));
+          o.connect(g); g.connect(c.destination);
+          o.start(t); o.stop(t + (dur || 0.35) + 0.02);
+        } catch (e) {}
+      }
+
+      function chalk() {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime;
+          const len = Math.floor(c.sampleRate * 0.25);
+          const buf = c.createBuffer(1, len, c.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * 0.4;
+          const src = c.createBufferSource(); src.buffer = buf;
+          const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 3200; bp.Q.value = 2.2;
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.11, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+          src.connect(bp); bp.connect(g); g.connect(c.destination);
+          src.start(t);
+        } catch (e) {}
+      }
+
+      function chime() {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime;
+          [523.25, 659.25, 783.99, 1046.5].forEach(function (hz, idx) {
+            const o = c.createOscillator(), g = c.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(hz, t + idx * 0.08);
+            g.gain.setValueAtTime(0.12, t + idx * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.08 + 0.42);
+            o.connect(g); g.connect(c.destination);
+            o.start(t + idx * 0.08); o.stop(t + idx * 0.08 + 0.44);
+          });
+        } catch (e) {}
+      }
+
+      function rumble() {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime;
+          const len = Math.floor(c.sampleRate * 0.55);
+          const buf = c.createBuffer(1, len, c.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1);
+          const src = c.createBufferSource(); src.buffer = buf;
+          const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 160;
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.28, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+          src.connect(lp); lp.connect(g); g.connect(c.destination);
+          src.start(t);
+        } catch (e) {}
+      }
+
+      return {
+        unlock, click, ratchet, creak, snap, thud, whistle, chalk, chime, rumble,
+        setEnabled(v) { enabled = !!v; },
+        isEnabled() { return enabled; }
+      };
+    })();
+
+    /* =========================================================================
+       2. CANVAS & DRAWING HELPERS (VIRTUAL 960 x 540 STAGE, DPR SCALED)
+    ========================================================================= */
+    const canvas = document.getElementById('lab-canvas');
+    const cWrap = document.getElementById('canvas-wrap');
+    const ctx = canvas.getContext('2d');
+    const VW = 960, VH = 540;
+    let cw = 800, ch = 460, vScale = 0.8, vOx = 0, vOy = 0;
+
+    function resizeCanvas() {
+      const r = cWrap ? cWrap.getBoundingClientRect() : null;
+      cw = r && r.width > 40 ? r.width : 800;
+      ch = r && r.height > 40 ? r.height : 460;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      vScale = Math.min(cw / VW, ch / VH);
+      vOx = (cw - VW * vScale) * 0.5;
+      vOy = (ch - VH * vScale) * 0.5;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    if (typeof ResizeObserver !== 'undefined' && cWrap) {
+      try { new ResizeObserver(resizeCanvas).observe(cWrap); } catch (e) {}
+    }
+
+    function toVirtual(clientX, clientY) {
+      const r = canvas.getBoundingClientRect();
+      return { x: (clientX - r.left - vOx) / vScale, y: (clientY - r.top - vOy) / vScale };
+    }
+
+    function drawRoundRect(c, x, y, w, h, r) {
+      const rad = Math.max(0, Math.min(r, w * 0.5, h * 0.5));
+      c.beginPath();
+      c.moveTo(x + rad, y);
+      c.lineTo(x + w - rad, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + rad);
+      c.lineTo(x + w, y + h - rad);
+      c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      c.lineTo(x + rad, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - rad);
+      c.lineTo(x, y + rad);
+      c.quadraticCurveTo(x, y, x + rad, y);
+      c.closePath();
+    }
+
+    function drawArrow(c, x1, y1, x2, y2, col, lw, label) {
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      const len = Math.hypot(x2 - x1, y2 - y1);
+      if (len < 4) return;
+      c.save();
+      c.strokeStyle = col; c.fillStyle = col; c.lineWidth = lw || 3.5; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+      const hs = Math.min(13, len * 0.45);
+      c.beginPath();
+      c.moveTo(x2, y2);
+      c.lineTo(x2 - hs * Math.cos(ang - 0.45), y2 - hs * Math.sin(ang - 0.45));
+      c.lineTo(x2 - hs * Math.cos(ang + 0.45), y2 - hs * Math.sin(ang + 0.45));
+      c.closePath(); c.fill();
+      if (label) {
+        c.font = '900 14px system-ui, Tahoma, sans-serif';
+        c.textAlign = 'center'; c.textBaseline = 'middle';
+        const lx = x2 + Math.cos(ang) * 18, ly = y2 + Math.sin(ang) * 18;
+        c.fillStyle = 'rgba(15,23,42,0.82)';
+        drawRoundRect(c, lx - 24, ly - 11, 48, 22, 6); c.fill();
+        c.fillStyle = col;
+        c.fillText(label, lx, ly);
+      }
+      c.restore();
+    }
+
+    function drawLabBackground(c) {
+      const bg = c.createRadialGradient(VW * 0.5, VH * 0.25, 30, VW * 0.5, VH * 0.5, VW * 0.75);
+      bg.addColorStop(0, '#1e2c48');
+      bg.addColorStop(0.62, '#10192d');
+      bg.addColorStop(1, '#070b14');
+      c.fillStyle = bg;
+      c.fillRect(0, 0, VW, VH);
+
+      c.strokeStyle = 'rgba(148,163,184,0.05)';
+      c.lineWidth = 1;
+      for (let x = 0; x < VW; x += 40) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, VH); c.stroke(); }
+      for (let y = 0; y < VH; y += 40) { c.beginPath(); c.moveTo(0, y); c.lineTo(VW, y); c.stroke(); }
+
+      // Wooden workbench
+      const by = VH - 68;
+      const wg = c.createLinearGradient(0, by, 0, VH);
+      wg.addColorStop(0, '#3a2a1e'); wg.addColorStop(0.2, '#4a3525');
+      wg.addColorStop(0.65, '#291d14'); wg.addColorStop(1, '#140e0a');
+      c.fillStyle = wg;
+      c.fillRect(0, by, VW, 68);
+      c.fillStyle = 'rgba(255,228,196,0.18)';
+      c.fillRect(0, by, VW, 2);
+    }
+
+    function drawBrassPivot(c, x, y, r, label) {
+      c.save();
+      c.translate(x, y);
+      c.fillStyle = 'rgba(0,0,0,0.45)';
+      c.beginPath(); c.arc(3, 4, r + 4, 0, Math.PI * 2); c.fill();
+      const g = c.createRadialGradient(-r * 0.3, -r * 0.3, 2, 0, 0, r + 3);
+      g.addColorStop(0, '#fef08a'); g.addColorStop(0.5, '#d97706'); g.addColorStop(1, '#78350f');
+      c.fillStyle = g;
+      c.beginPath(); c.arc(0, 0, r + 3, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = '#451a03'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = '#0f172a';
+      c.beginPath(); c.arc(0, 0, r * 0.36, 0, Math.PI * 2); c.fill();
+      if (label) {
+        c.fillStyle = '#fde047'; c.font = '900 15px system-ui, sans-serif'; c.textAlign = 'center';
+        c.fillText(label, 0, -r - 12);
+      }
+      c.restore();
+    }
+
+    function drawTorqueGauge(c, cx, cy, val, maxVal, unit) {
+      c.save();
+      c.translate(cx, cy);
+      c.fillStyle = 'rgba(15, 23, 42, 0.9)';
+      c.strokeStyle = '#475569'; c.lineWidth = 2.5;
+      drawRoundRect(c, -74, -64, 148, 126, 14); c.fill(); c.stroke();
+
+      const r = 46;
+      c.strokeStyle = '#334155'; c.lineWidth = 7; c.lineCap = 'round';
+      c.beginPath(); c.arc(0, 8, r, Math.PI * 0.8, Math.PI * 2.2); c.stroke();
+
+      const frac = Math.min(1, Math.abs(val) / maxVal);
+      const col = frac > 0.85 ? '#ef4444' : (frac > 0.5 ? '#f59e0b' : '#38bdf8');
+      c.strokeStyle = col; c.lineWidth = 7;
+      c.beginPath(); c.arc(0, 8, r, Math.PI * 0.8, Math.PI * 0.8 + frac * Math.PI * 1.4); c.stroke();
+
+      const ang = Math.PI * 0.8 + frac * Math.PI * 1.4;
+      c.strokeStyle = '#f8fafc'; c.lineWidth = 2.5;
+      c.beginPath(); c.moveTo(0, 8); c.lineTo(Math.cos(ang) * (r - 8), 8 + Math.sin(ang) * (r - 8)); c.stroke();
+      c.fillStyle = '#f59e0b'; c.beginPath(); c.arc(0, 8, 5, 0, Math.PI * 2); c.fill();
+
+      c.fillStyle = '#cbd5e1'; c.font = 'bold 11px system-ui, Tahoma, sans-serif'; c.textAlign = 'center';
+      c.fillText('مقياس العزم Γ', 0, -44);
+      c.fillStyle = col; c.font = '900 15px monospace';
+      c.fillText(val.toFixed(1) + ' ' + (unit || 'N·m'), 0, 46);
+      c.restore();
+    }
+
+    let toastTimer = null;
+    function showCanvasToast(msg, type, ms) {
+      const el = document.getElementById('canvas-toast');
+      el.textContent = msg;
+      el.className = 'canvas-toast show ' + (type || '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.remove('show'); }, ms || 3200);
+    }
+
+    /* =========================================================================
+       3. ALL 7 HYPER-REALISTIC MECHANICS & ENERGY EXPERIMENTS
+    ========================================================================= */
+    const EXPERIMENTS = [
+      /* -----------------------------------------------------------------------
+         EXP 1: عزم القوة — تأثير شدة القوة (ص 38)
+      ----------------------------------------------------------------------- */
+      {
+        id: 'exp1_torque_f',
+        page: 'ص 38',
+        short: 'عزم القوة (شدة القوة)',
+        title: 'العوامل التي يتوقف عليها عزم القوة (تأثير شدة القوة F)',
+        hint: '🔧 اسحب مقبض الربيعة (الدينامومتر) للأسفل أو حرّك شريط الشدة F',
+        tip: 'عند ثبات ذراع القوة (d = 0.5 m)، يتناسب عزم التدوير Γ طرداً مع شدة القوة العمودية F. في وضع التخريب، قوة أكبر من 45 N تكسر محور التثبيت النحاسي!',
+        init() {
+          return {
+            F: 18, d: 0.5, ang: 0, omega: 0, dragging: false,
+            snapped: false, sparks: [], shards: [], shake: 0
+          };
+        },
+        controls(s) {
+          const list = [
+            { type: 'range', key: 'F', label: 'شدة القوة العمودية (F)', min: 0, max: 50, step: 1, unit: 'N' },
+            { type: 'range', key: 'd', label: 'ذراع القوة (d) — ثابت افتراضياً', min: 0.2, max: 0.8, step: 0.1, unit: 'm' }
+          ];
+          if (s.snapped) list.push({ type: 'btn', action: 'repair', label: '🔧 استبدال محور التثبيت المكسور', cls: 'btn-emerald' });
+          return list;
+        },
+        onAction(s, act, refresh) {
+          if (act === 'repair') {
+            s.snapped = false; s.ang = 0; s.omega = 0; s.F = 18; s.shards = []; s.sparks = [];
+            refresh();
+          }
+        },
+        onPointerDown(s, pt) {
+          if (s.snapped) return false;
+          const px = 260, py = 250, armPx = s.d * 480;
+          const hx = px + Math.cos(s.ang) * armPx;
+          const hy = py + Math.sin(s.ang) * armPx;
+          const stretch = 75 + s.F * 2.1;
+          const gx = hx - Math.sin(s.ang) * stretch;
+          const gy = hy + Math.cos(s.ang) * stretch;
+          if (Math.hypot(pt.x - gx, pt.y - gy) < 55 || Math.hypot(pt.x - hx, pt.y - hy) < 55) {
+            s.dragging = true;
+            return true;
+          }
+          return false;
+        },
+        onPointerMove(s, pt) {
+          if (!s.dragging || s.snapped) return;
+          const px = 260, py = 250, armPx = s.d * 480;
+          const hx = px + Math.cos(s.ang) * armPx;
+          const hy = py + Math.sin(s.ang) * armPx;
+          const pull = Math.max(0, (pt.y - hy) * Math.cos(s.ang) - (pt.x - hx) * Math.sin(s.ang) - 45);
+          s.F = Math.round(Math.max(0, Math.min(50, pull / 2.6)));
+          syncSliderDisplay('F', s.F, 'N');
+        },
+        onPointerUp(s) { s.dragging = false; },
+        update(s, dt, sec, refresh) {
+          if (s.shake > 0) s.shake = Math.max(0, s.shake - dt * 2.5);
+          const torque = s.d * s.F;
+
+          if (!s.snapped) {
+            // Spring-damped angular motion showing torque acceleration
+            const targetAng = Math.min(0.62, torque * 0.022);
+            const acc = (torque * 0.42) - (s.ang * 19) - (s.omega * 3.8);
+            s.omega += acc * dt;
+            s.ang += s.omega * dt;
+            if (s.ang < -0.15) { s.ang = -0.15; s.omega *= -0.3; }
+            if (s.ang > 0.72) { s.ang = 0.72; s.omega *= -0.3; }
+            if (Math.abs(s.omega) > 0.08 && s.F > 4) Sound.creak(s.F / 50);
+
+            if (s.chaos && s.F > 45) {
+              s.snapped = true;
+              s.shake = 1.0;
+              Sound.snap();
+              showCanvasToast('💥 انكسر محور التثبيت النحاسي بسبب العزم المفرط (Γ > 22.5 N·m)!', 'danger', 4200);
+              for (let i = 0; i < 34; i++) {
+                const a = Math.random() * Math.PI * 2, sp = 90 + Math.random() * 240;
+                s.sparks.push({ x: 260, y: 250, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 60, life: 0.65 + Math.random() * 0.35 });
+              }
+              for (let i = 0; i < 6; i++) {
+                const a = -Math.PI * 0.8 + Math.random() * Math.PI * 0.6;
+                s.shards.push({ x: 260, y: 250, vx: Math.cos(a) * (120 + Math.random() * 140), vy: Math.sin(a) * 180 - 60, rot: 0, vr: (Math.random() - 0.5) * 14, life: 2.2 });
+              }
+              refresh();
+            }
+          } else {
+            s.omega += 4.5 * dt;
+            s.ang = Math.min(1.25, s.ang + s.omega * dt);
+          }
+
+          s.sparks = s.sparks.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 420 * dt; p.life -= dt; return p.life > 0; });
+          s.shards = s.shards.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 520 * dt; p.rot += p.vr * dt; p.life -= dt; return p.life > 0; });
+        },
+        draw(c, s) {
+          c.save();
+          if (s.shake > 0) c.translate((Math.random() - 0.5) * 10 * s.shake, (Math.random() - 0.5) * 10 * s.shake);
+
+          const px = 260, py = 250, beamLen = 430, armPx = s.d * 480;
+          // Mounting pedestal
+          const pedG = c.createLinearGradient(210, 250, 310, 472);
+          pedG.addColorStop(0, '#334155'); pedG.addColorStop(1, '#0f172a');
+          c.fillStyle = pedG; c.strokeStyle = '#64748b'; c.lineWidth = 2;
+          drawRoundRect(c, 224, 248, 72, 224, 10); c.fill(); c.stroke();
+
+          // Metallic Steel Beam / Wrench
+          c.save();
+          c.translate(px + (s.snapped ? 25 : 0), py + (s.snapped ? 60 : 0));
+          c.rotate(s.ang);
+          const bg = c.createLinearGradient(0, -22, 0, 22);
+          bg.addColorStop(0, '#e2e8f0'); bg.addColorStop(0.45, '#94a3b8'); bg.addColorStop(1, '#334155');
+          c.fillStyle = bg; c.strokeStyle = '#1e293b'; c.lineWidth = 2.2;
+          drawRoundRect(c, -28, -20, beamLen + 28, 40, 12); c.fill(); c.stroke();
+
+          // Ruler ticks on beam
+          c.strokeStyle = '#0f172a'; c.lineWidth = 1.5;
+          for (let m = 0; m <= 8; m++) {
+            const tx = m * 48;
+            c.beginPath(); c.moveTo(tx, -20); c.lineTo(tx, -8); c.stroke();
+          }
+          // Bolt head around pivot
+          c.fillStyle = '#475569';
+          c.beginPath(); c.arc(0, 0, 26, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = '#cbd5e1'; c.lineWidth = 2; c.stroke();
+
+          // Hook ring at armPx
+          c.strokeStyle = '#f59e0b'; c.lineWidth = 4;
+          c.beginPath(); c.arc(armPx, 20, 9, 0, Math.PI * 2); c.stroke();
+
+          // Lever arm dimension arrow
+          drawArrow(c, 10, -36, armPx, -36, '#38bdf8', 2.6, 'd = ' + s.d.toFixed(1) + ' m');
+          c.restore();
+
+          // Central Brass Pivot Bolt (if not snapped)
+          if (!s.snapped) {
+            drawBrassPivot(c, px, py, 16, 'Δ');
+          } else {
+            c.fillStyle = '#ef4444'; c.font = 'bold 14px system-ui, Tahoma, sans-serif'; c.textAlign = 'center';
+            c.fillText('محور مكسور!', px, py - 24);
+          }
+
+          // Realistic Spring Dynamometer (ربيعة) attached perpendicular to beam
+          if (!s.snapped) {
+            const hx = px + Math.cos(s.ang) * armPx;
+            const hy = py + Math.sin(s.ang) * armPx;
+            const nx = -Math.sin(s.ang), ny = Math.cos(s.ang);
+            const stretch = 68 + s.F * 2.1;
+
+            c.save();
+            c.translate(hx, hy);
+            c.rotate(s.ang);
+
+            // Dynamometer transparent housing
+            c.fillStyle = 'rgba(248, 250, 252, 0.14)';
+            c.strokeStyle = 'rgba(226, 232, 240, 0.72)'; c.lineWidth = 2;
+            drawRoundRect(c, -18, 22, 36, 128, 10); c.fill(); c.stroke();
+
+            // Red scale markings
+            c.strokeStyle = '#cbd5e1'; c.lineWidth = 1.2;
+            for (let k = 0; k <= 5; k++) {
+              const sy = 34 + k * 20;
+              c.beginPath(); c.moveTo(6, sy); c.lineTo(15, sy); c.stroke();
+            }
+
+            // Stretching metallic spring coils
+            const coilEnd = 36 + (s.F / 50) * 92;
+            c.strokeStyle = '#f8fafc'; c.lineWidth = 2.4;
+            c.beginPath(); c.moveTo(0, 20);
+            const coils = 10;
+            for (let i = 1; i <= coils; i++) {
+              const y = 24 + ((coilEnd - 24) * i) / coils;
+              c.lineTo(i % 2 === 0 ? -9 : 9, y);
+            }
+            c.lineTo(0, coilEnd + 10);
+            c.stroke();
+
+            // Red indicator bar
+            c.fillStyle = '#ef4444';
+            c.fillRect(-15, coilEnd - 2, 30, 5);
+
+            // Pulling rod & handle grip
+            c.strokeStyle = '#94a3b8'; c.lineWidth = 4;
+            c.beginPath(); c.moveTo(0, coilEnd + 4); c.lineTo(0, stretch + 24); c.stroke();
+            c.fillStyle = '#2563eb'; c.strokeStyle = '#93c5fd'; c.lineWidth = 2;
+            drawRoundRect(c, -22, stretch + 22, 44, 18, 8); c.fill(); c.stroke();
+            c.fillStyle = '#ffffff'; c.font = 'bold 10.5px sans-serif'; c.textAlign = 'center';
+            c.fillText('اسحب', 0, stretch + 35);
+
+            if (s.F > 0) {
+              drawArrow(c, 34, 24, 34, 24 + Math.max(24, s.F * 2.2), '#f43f5e', 3.5, 'F=' + s.F + 'N');
+            }
+            c.restore();
+          }
+
+          // Live circular Torque Gauge
+          drawTorqueGauge(c, 835, 118, s.d * s.F, 40, 'N·m');
+
+          // Sparks & Flying Bolt Shards
+          s.sparks.forEach(p => { c.fillStyle = `rgba(253,224,71,${Math.min(1, p.life * 1.6)})`; c.beginPath(); c.arc(p.x, p.y, 3.2, 0, Math.PI * 2); c.fill(); });
+          s.shards.forEach(p => {
+            c.save(); c.translate(p.x, p.y); c.rotate(p.rot);
+            c.fillStyle = '#d97706'; c.fillRect(-7, -4, 14, 8);
+            c.restore();
+          });
+          c.restore();
+        },
+        info(s) {
+          const g = s.d * s.F;
+          return {
+            eq: `Γ = d × F = ${s.d.toFixed(1)} × ${s.F} = ${g.toFixed(1)} N·m`,
+            metrics: [
+              { label: 'شدة القوة F', val: s.F + ' N' },
+              { label: 'الذراع d', val: s.d.toFixed(1) + ' m', cls: 'amber' },
+              { label: 'العزم Γ', val: g.toFixed(1) + ' N·m', cls: 'emerald' }
+            ],
+            obs: s.snapped
+              ? 'تجاوز العزم المتولّد حدّ تحمّل محور التثبيت النحاسي فانكسر! اضغط "استبدال محور التثبيت" لإعادة التجربة.'
+              : 'يزداد عزم القوة Γ طرداً بزيادة شدة القوة F عند ثبات ذراع القوة d (تزداد استطالة نابض الربيعة وسرعة تدوير الذراع).',
+            chaos: s.snapped ? 'انكسار ميكانيكي للمحور Δ بسبب عزم مفرط ناتج عن قوة أكبر من 45 N!' : 'ارفع شدة القوة لأكثر من 45 N لاختبار حدّ كسر محور التثبيت!'
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 2: عزم القوة — تأثير ذراع القوة (ص 39)
+      ----------------------------------------------------------------------- */
+      {
+        id: 'exp2_torque_d',
+        page: 'ص 39',
+        short: 'عزم القوة (ذراع القوة)',
+        title: 'العوامل التي يتوقف عليها عزم القوة (تأثير ذراع القوة d)',
+        hint: '📏 اسحب مقبض القوة (F = 20 N) مباشرة على طول الباب من المفصلة Δ حتى الطرف',
+        tip: 'عند d = 0 (حامل القوة يمر من محور الدوران Δ) يكون العزم معدوماً تماماً ولا يدور الباب! كلما ابتعدت نقطة التأثير عن المفصلة ازداد الذراع d وازداد العزم.',
+        init() {
+          return {
+            F: 20, d: 0.6, ang: 0, omega: 0, dragging: false,
+            bent: false, snapProg: 0, sparks: []
+          };
+        },
+        controls(s) {
+          const list = [
+            { type: 'range', key: 'd', label: 'ذراع القوة عن المفصلة (d)', min: 0, max: 1.0, step: 0.05, unit: 'm' },
+            { type: 'btn', action: 'push', label: '✋ ادفع الباب بقوة F = 20 N', cls: 'btn-primary' }
+          ];
+          if (s.bent) list.push({ type: 'btn', action: 'fixBar', label: '🔧 استبدال الذراع المعدنية المنثنية', cls: 'btn-emerald' });
+          return list;
+        },
+        onAction(s, act, refresh) {
+          if (act === 'push') {
+            if (s.d <= 0.02) {
+              showCanvasToast('العزم معدوم (Γ = 0) لأن حامل القوة يمر من محور الدوران Δ!', '', 2500);
+              return;
+            }
+            const effD = s.chaos ? 2.4 : s.d;
+            s.omega = effD * 2.8;
+            Sound.creak(Math.min(1, effD));
+            if (s.chaos && !s.bent) {
+              s.bent = true;
+              Sound.snap();
+              showCanvasToast('💥 أنبوب التطويل ضاعف الذراع بشكل هائل فانثنى القضيب المعدني وانكسر!', 'danger', 4200);
+              for (let i = 0; i < 30; i++) {
+                const a = Math.random() * Math.PI * 2, sp = 80 + Math.random() * 210;
+                s.sparks.push({ x: 350, y: 265, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 50, life: 0.7 });
+              }
+              refresh();
+            }
+          }
+          if (act === 'fixBar') { s.bent = false; s.ang = 0; s.omega = 0; refresh(); }
+        },
+        onPointerDown(s, pt) {
+          const px = 175, py = 265, barPx = 500;
+          const gx = px + Math.cos(s.ang) * (s.d * barPx);
+          const gy = py + Math.sin(s.ang) * (s.d * barPx);
+          if (Math.hypot(pt.x - gx, pt.y - gy) < 54) {
+            s.dragging = true; return true;
+          }
+          return false;
+        },
+        onPointerMove(s, pt) {
+          if (!s.dragging) return;
+          const px = 175, py = 265, barPx = 500;
+          const proj = (pt.x - px) * Math.cos(s.ang) + (pt.y - py) * Math.sin(s.ang);
+          s.d = Math.round(Math.max(0, Math.min(1, proj / barPx)) * 20) / 20;
+          syncSliderDisplay('d', s.d, 'm');
+        },
+        onPointerUp(s) { s.dragging = false; },
+        update(s, dt) {
+          const effD = s.chaos ? Math.max(s.d, 1.8) : s.d;
+          const torque = s.F * effD;
+          const target = Math.min(0.6, torque * 0.024);
+          const acc = (target - s.ang) * 14 - s.omega * 3.4;
+          s.omega += acc * dt;
+          s.ang += s.omega * dt;
+          if (Math.abs(s.omega) > 0.14) Sound.creak(Math.min(1, Math.abs(s.omega) * 0.6));
+          s.sparks = s.sparks.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 380 * dt; p.life -= dt; return p.life > 0; });
+        },
+        draw(c, s) {
+          const px = 175, py = 265, barPx = 500;
+
+          // Wall frame on left
+          const wg = c.createLinearGradient(85, 110, 175, 110);
+          wg.addColorStop(0, '#1e293b'); wg.addColorStop(1, '#334155');
+          c.fillStyle = wg; c.strokeStyle = '#64748b'; c.lineWidth = 2;
+          drawRoundRect(c, 92, 120, 84, 352, 10); c.fill(); c.stroke();
+
+          // Graduated Metallic Door/Bar
+          c.save();
+          c.translate(px, py);
+          c.rotate(s.ang);
+
+          if (!s.bent) {
+            const bg = c.createLinearGradient(0, -24, 0, 24);
+            bg.addColorStop(0, '#f1f5f9'); bg.addColorStop(0.5, '#94a3b8'); bg.addColorStop(1, '#475569');
+            c.fillStyle = bg; c.strokeStyle = '#1e293b'; c.lineWidth = 2.2;
+            drawRoundRect(c, -12, -22, barPx + 24, 44, 8); c.fill(); c.stroke();
+          } else {
+            // Bent/cracked bar in Chaos Mode
+            c.strokeStyle = '#94a3b8'; c.lineWidth = 38; c.lineCap = 'round';
+            c.beginPath(); c.moveTo(0, 0); c.lineTo(180, 0); c.lineTo(barPx, 78); c.stroke();
+            c.strokeStyle = '#ef4444'; c.lineWidth = 3;
+            c.beginPath(); c.moveTo(175, -18); c.lineTo(186, 18); c.stroke();
+          }
+
+          // Ruler markings 0 to 100 cm
+          c.fillStyle = '#0f172a'; c.strokeStyle = '#0f172a'; c.lineWidth = 1.6;
+          c.font = 'bold 10.5px monospace'; c.textAlign = 'center';
+          for (let cm = 0; cm <= 100; cm += 10) {
+            const x = (cm / 100) * barPx;
+            const maj = cm % 20 === 0;
+            c.beginPath(); c.moveTo(x, -22); c.lineTo(x, maj ? -8 : -13); c.stroke();
+            if (maj) c.fillText(cm + 'cm', x, 6);
+          }
+
+          // Chaos Mode Oversized Iron Extension Pipe
+          if (s.chaos) {
+            const pg = c.createLinearGradient(0, -14, 0, 14);
+            pg.addColorStop(0, '#fca5a5'); pg.addColorStop(0.5, '#b91c1c'); pg.addColorStop(1, '#450a0a');
+            c.fillStyle = pg;
+            drawRoundRect(c, barPx - 20, s.bent ? 60 : -15, 210, 30, 6); c.fill();
+            c.fillStyle = '#ffffff'; c.font = 'bold 12px system-ui, Tahoma, sans-serif';
+            c.fillText('أنبوب تطويل (تخريب!)', barPx + 85, s.bent ? 79 : 4);
+          }
+
+          // Draggable Force Grip & Glowing Arm Arrow
+          const gx = s.d * barPx;
+          if (s.d > 0.03) {
+            drawArrow(c, 4, -44, gx, -44, '#38bdf8', 3, 'd = ' + s.d.toFixed(2) + ' m');
+          }
+          c.fillStyle = '#f59e0b'; c.strokeStyle = '#fef08a'; c.lineWidth = 2.5;
+          drawRoundRect(c, gx - 18, -28, 36, 56, 10); c.fill(); c.stroke();
+          c.fillStyle = '#0f172a'; c.font = 'bold 11px sans-serif';
+          c.fillText('اسحب', gx, 4);
+
+          // Force vector F = 20 N
+          drawArrow(c, gx, 30, gx, 126, '#f43f5e', 4, 'F = 20 N');
+          c.restore();
+
+          drawBrassPivot(c, px, py, 16, 'Δ');
+          drawTorqueGauge(c, 835, 118, s.F * (s.chaos ? 2.2 : s.d), 50, 'N·m');
+
+          s.sparks.forEach(p => { c.fillStyle = '#fde047'; c.beginPath(); c.arc(p.x, p.y, 3.2, 0, Math.PI * 2); c.fill(); });
+        },
+        info(s) {
+          const effD = s.chaos ? 2.2 : s.d;
+          const g = s.F * effD;
+          return {
+            eq: `Γ = d × F = ${effD.toFixed(2)} × ${s.F} = ${g.toFixed(1)} N·m`,
+            metrics: [
+              { label: 'القوة الثابتة F', val: '20 N' },
+              { label: 'الذراع d', val: effD.toFixed(2) + ' m', cls: 'amber' },
+              { label: 'العزم Γ', val: g.toFixed(1) + ' N·m', cls: 'emerald' }
+            ],
+            obs: s.d === 0
+              ? 'ذراع القوة معدوم (d = 0) لأن حامل القوة يمر من محور الدوران Δ، لذا فإن العزم Γ = 0 ولا يدور الباب.'
+              : 'كلما زاد البُعد d عن محور الدوران Δ ازداد عزم التدوير Γ بنفس القوة (لهذا نضع مقبض الباب بأبعد نقطة عن المفصلات).',
+            chaos: 'إضافة أنبوب تطويل زادت الذراع بشكل مفرط مما ولّد عزماً ضخماً ثنى القضيب المعدني!'
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 3: العوامل المؤثرة في عزم المزدوجة (ص 46)
+      ----------------------------------------------------------------------- */
+      {
+        id: 'exp3_couple',
+        page: 'ص 46',
+        short: 'عزم المزدوجة',
+        title: 'العوامل المؤثرة في عزم المزدوجة (Γ = d × F)',
+        hint: '🎡 أمسك المقود وأدره مباشرة بيدك أو عدّل شدة القوتين F وقطر المقود d',
+        tip: 'المزدوجة هما قوتان متوازيتان ومتعاكستان بالجهة ومتساويتان بالشدة (F₁ = F₂ = F) وحاملاهما متوازيان والبعد بينهما d. في وضع التخريب، ينطلق صامول المنتصف ويفلت المقود!',
+        init() {
+          return {
+            F: 15, d: 0.4, dir: 1, ang: 0, omega: 0,
+            dragging: false, lastPtrAng: 0,
+            detached: false, wheelY: 255, wheelVy: 0, nutX: 430, nutY: 255, nutVx: 0, nutVy: 0
+          };
+        },
+        controls(s) {
+          const list = [
+            { type: 'range', key: 'F', label: 'شدة كل من القوتين (F₁ = F₂)', min: 0, max: 40, step: 1, unit: 'N' },
+            { type: 'range', key: 'd', label: 'ذراع المزدوجة / القطر (d)', min: 0.2, max: 0.6, step: 0.05, unit: 'm' },
+            { type: 'seg', key: 'dir', label: 'جهة الدوران', options: [{ value: 1, label: 'مع عقارب الساعة ↻' }, { value: -1, label: 'عكس عقارب الساعة ↺' }] }
+          ];
+          if (s.detached) list.push({ type: 'btn', action: 'remount', label: '🔧 إعادة تركيب المقود والصامولة', cls: 'btn-emerald' });
+          return list;
+        },
+        onAction(s, act, refresh) {
+          if (act === 'remount') {
+            s.detached = false; s.wheelY = 255; s.wheelVy = 0; s.omega = 0; s.F = 15;
+            refresh();
+          }
+        },
+        onPointerDown(s, pt) {
+          if (s.detached) return false;
+          const dist = Math.hypot(pt.x - 430, pt.y - 255);
+          if (dist < 175 && dist > 20) {
+            s.dragging = true;
+            s.lastPtrAng = Math.atan2(pt.y - 255, pt.x - 430);
+            return true;
+          }
+          return false;
+        },
+        onPointerMove(s, pt) {
+          if (!s.dragging || s.detached) return;
+          const a = Math.atan2(pt.y - 255, pt.x - 430);
+          let da = a - s.lastPtrAng;
+          if (da > Math.PI) da -= Math.PI * 2;
+          if (da < -Math.PI) da += Math.PI * 2;
+          s.ang += da;
+          s.omega = da * 24;
+          s.lastPtrAng = a;
+        },
+        onPointerUp(s) { s.dragging = false; },
+        update(s, dt, sec, refresh) {
+          const effF = s.chaos ? 85 : s.F;
+          const torque = effF * s.d * s.dir;
+          if (!s.dragging && !s.detached) {
+            const targetOmega = torque * 0.45;
+            s.omega += (targetOmega - s.omega) * Math.min(1, dt * 2.5);
+            s.ang += s.omega * dt;
+            if (Math.abs(s.omega) > 0.35) Sound.ratchet(Math.min(1, Math.abs(s.omega) / 14));
+
+            if (s.chaos && Math.abs(s.omega) > 13.5) {
+              s.detached = true;
+              s.wheelVy = -60;
+              s.nutX = 430; s.nutY = 255; s.nutVx = 280; s.nutVy = -260;
+              Sound.snap();
+              showCanvasToast('💥 طارت الصامولة المركزية وانفصل المقود بسبب عزم المزدوجة المفرط!', 'danger', 4200);
+              refresh();
+            }
+          } else if (s.detached) {
+            s.ang += s.omega * dt;
+            s.wheelVy += 560 * dt;
+            s.wheelY += s.wheelVy * dt;
+            if (s.wheelY > 400) { s.wheelY = 400; s.wheelVy *= -0.35; s.omega *= 0.8; if (Math.abs(s.wheelVy) > 35) Sound.thud(0.5); }
+            s.nutX += s.nutVx * dt; s.nutY += s.nutVy * dt; s.nutVy += 520 * dt;
+          }
+        },
+        draw(c, s) {
+          const cx = 430, cy = s.detached ? s.wheelY : 255;
+          const rad = 72 + s.d * 180; // 108..180 px
+
+          // Metallic Steering Column Stand
+          const cg = c.createLinearGradient(408, 255, 452, 472);
+          cg.addColorStop(0, '#475569'); cg.addColorStop(0.5, '#94a3b8'); cg.addColorStop(1, '#1e293b');
+          c.fillStyle = cg;
+          drawRoundRect(c, 412, 255, 36, 218, 8); c.fill();
+          c.fillStyle = '#334155'; drawRoundRect(c, 355, 452, 150, 22, 6); c.fill();
+
+          // Industrial Brass/Textured Steering Wheel
+          c.save();
+          c.translate(cx, cy);
+          c.rotate(s.ang);
+
+          // Spokes
+          for (let i = 0; i < 4; i++) {
+            c.save(); c.rotate((i * Math.PI) / 2);
+            const sg = c.createLinearGradient(-10, 0, 10, 0);
+            sg.addColorStop(0, '#92400e'); sg.addColorStop(0.5, '#fbbf24'); sg.addColorStop(1, '#78350f');
+            c.fillStyle = sg;
+            drawRoundRect(c, -9, 10, 18, rad - 16, 4); c.fill();
+            c.restore();
+          }
+
+          // Outer textured wheel rim
+          c.strokeStyle = '#0f172a'; c.lineWidth = 26;
+          c.beginPath(); c.arc(0, 0, rad, 0, Math.PI * 2); c.stroke();
+          c.strokeStyle = '#d97706'; c.lineWidth = 20;
+          c.beginPath(); c.arc(0, 0, rad, 0, Math.PI * 2); c.stroke();
+          c.strokeStyle = 'rgba(254,243,199,0.45)'; c.lineWidth = 4;
+          c.beginPath(); c.arc(0, 0, rad - 4, 0, Math.PI * 2); c.stroke();
+
+          // Grip ridges
+          for (let i = 0; i < 24; i++) {
+            const a = (i / 24) * Math.PI * 2;
+            c.strokeStyle = 'rgba(15,23,42,0.45)'; c.lineWidth = 3;
+            c.beginPath();
+            c.moveTo(Math.cos(a) * (rad - 10), Math.sin(a) * (rad - 10));
+            c.lineTo(Math.cos(a) * (rad + 10), Math.sin(a) * (rad + 10));
+            c.stroke();
+          }
+
+          // Center hub
+          c.fillStyle = '#334155'; c.beginPath(); c.arc(0, 0, 26, 0, Math.PI * 2); c.fill();
+          if (!s.detached) drawBrassPivot(c, 0, 0, 11);
+          c.restore();
+
+          // Opposing tangential forces F1 & F2 + Diameter d
+          if (!s.detached && (s.F > 0 || s.chaos)) {
+            const flen = Math.min(130, 35 + s.F * 2.2);
+            const f1Dir = s.dir > 0 ? -1 : 1;
+            drawArrow(c, cx - rad, cy, cx - rad, cy + f1Dir * flen, '#f43f5e', 4, 'F₁');
+            drawArrow(c, cx + rad, cy, cx + rad, cy - f1Dir * flen, '#38bdf8', 4, 'F₂');
+
+            // Diameter indicator line
+            c.save();
+            c.strokeStyle = '#fde047'; c.lineWidth = 2; c.setLineDash([6, 4]);
+            c.beginPath(); c.moveTo(cx - rad, cy); c.lineTo(cx + rad, cy); c.stroke();
+            c.setLineDash([]);
+            c.fillStyle = 'rgba(15,23,42,0.88)';
+            drawRoundRect(c, cx - 52, cy - 38, 104, 24, 6); c.fill();
+            c.fillStyle = '#fde047'; c.font = 'bold 13px monospace'; c.textAlign = 'center';
+            c.fillText('d = ' + s.d.toFixed(2) + ' m', cx, cy - 22);
+            c.restore();
+          }
+
+          // Flying center nut in Chaos mode
+          if (s.detached) {
+            c.fillStyle = '#fbbf24'; c.strokeStyle = '#78350f'; c.lineWidth = 2;
+            c.beginPath(); c.arc(s.nutX, s.nutY, 10, 0, Math.PI * 2); c.fill(); c.stroke();
+          }
+
+          drawTorqueGauge(c, 835, 118, (s.chaos ? 85 : s.F) * s.d, 35, 'N·m');
+        },
+        info(s) {
+          const effF = s.chaos ? 85 : s.F;
+          const g = effF * s.d;
+          return {
+            eq: `Γ = d × F = ${s.d.toFixed(2)} × ${effF} = ${g.toFixed(2)} N·m`,
+            metrics: [
+              { label: 'القوة F₁=F₂', val: effF + ' N' },
+              { label: 'القطر d', val: s.d.toFixed(2) + ' m', cls: 'amber' },
+              { label: 'عزم المزدوجة Γ', val: g.toFixed(2) + ' N·m', cls: 'emerald' }
+            ],
+            obs: 'مجموع القوتين يساوي الصفر فلا ينتقل المقود، بل يدور فقط حول محوره بعزم مزدوجة يزداد بزيادة شدة القوتين F وزيادة القطر d.',
+            chaos: 'دوران فائق السرعة أدى لفك الصامولة المركزية وانفصال المقود عن عمود التثبيت!'
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 4: تحديد مركز ثقل الجسم الصلب تجريبياً (ص 53)
+      ----------------------------------------------------------------------- */
+      {
+        id: 'exp4_cog',
+        page: 'ص 53',
+        short: 'مركز الثقل تجريبياً',
+        title: 'تحديد مركز ثقل الجسم الصلب تجريبياً (C)',
+        hint: '📌 اختر ثقباً (A أو B أو C) وانتظر استقرار الصفيحة ثم اضغط "ارسم خط الشاقول"',
+        tip: 'عند تعليق الصفيحة من أي ثقب، تستقر بحيث يقع مركز ثقلها C على الشاقول المار من نقطة التعليق. تقاطع خطي شاقولين يعيّن بدقة مركز الثقل C!',
+        init() {
+          return createCogState('irregular');
+        },
+        controls(s) {
+          const list = [
+            { type: 'seg', key: 'shape', label: 'شكل الصفيحة', options: [
+              { value: 'irregular', label: 'غير منتظمة' },
+              { value: 'lshape', label: 'حرف L' },
+              { value: 'triangle', label: 'مثلث' }
+            ]},
+            { type: 'seg', key: 'holeIdx', label: 'ثقب التعليق', options: [
+              { value: 0, label: 'ثقب A' },
+              { value: 1, label: 'ثقب B' },
+              { value: 2, label: 'ثقب C' }
+            ]},
+            { type: 'btn', action: 'drawLine', label: '✏️ ارسم خط الشاقول على الصفيحة', cls: 'btn-primary' }
+          ];
+          if (s.lines.length >= 2) {
+            list.push({ type: 'btn', action: 'testBalance', label: s.balanceMode ? '📌 العودة للتعليق على الحامل' : '⚖️ اختبر التوازن أفقياً عند C', cls: 'btn-emerald' });
+          }
+          if (s.thrown) list.push({ type: 'btn', action: 'rehang', label: '📌 إعادة تعليق الصفيحة', cls: 'btn-amber' });
+          return list;
+        },
+        onParamChange(s, key, val) {
+          if (key === 'shape') {
+            Object.assign(s, createCogState(val));
+          } else if (key === 'holeIdx') {
+            s.balanceMode = false; s.thrown = false;
+            s.omega = (Math.random() > 0.5 ? 1 : -1) * 3.8;
+            Sound.click(420);
+          }
+        },
+        onAction(s, act, refresh) {
+          if (act === 'drawLine') {
+            if (s.thrown) return;
+            const h = s.holes[s.holeIdx];
+            if (s.lines.some(l => l.holeIdx === s.holeIdx)) {
+              showCanvasToast('تم رسم خط الشاقول من هذا الثقب مسبقاً — انتقل لثقب آخر!', '', 2400);
+              return;
+            }
+            // Line in local plate coords going straight down at current angle (or exact equilibrium)
+            const eq = getCogEqAngle(h);
+            s.ang = eq; s.omega = 0;
+            const dx = Math.sin(eq), dy = Math.cos(eq);
+            s.lines.push({ holeIdx: s.holeIdx, x0: h.x, y0: h.y, dx, dy });
+            Sound.chalk();
+            if (s.lines.length === 2) {
+              Sound.chime();
+              showCanvasToast('✨ تم تحديد مركز الثقل C بدقة عند تقاطع الخطين! جرّب "اختبر التوازن عند C"', 'success', 4200);
+            } else {
+              showCanvasToast('تم رسم خط الشاقول — اختر ثقباً آخر لتحديد نقطة التقاطع C', '', 2600);
+            }
+            refresh();
+          } else if (act === 'testBalance') {
+            s.balanceMode = !s.balanceMode;
+            s.thrown = false;
+            Sound.chime();
+            refresh();
+          } else if (act === 'rehang') {
+            s.thrown = false; s.offX = 0; s.offY = 0; s.omega = 2.4;
+            refresh();
+          }
+        },
+        onChaosToggle(s, refresh) {
+          if (s.chaos) {
+            s.thrown = true; s.balanceMode = false;
+            s.vx = 240; s.vy = -190; s.omega = 16; s.offX = 0; s.offY = 0;
+            Sound.snap();
+            showCanvasToast('💥 دفع عشوائي قوي أطار الصفيحة عن مسمار التعليق!', 'danger', 3400);
+            refresh();
+          }
+        },
+        onPointerDown(s, pt, refresh) {
+          if (s.thrown || s.balanceMode) return false;
+          const pinX = 460, pinY = 128;
+          const curH = s.holes[s.holeIdx];
+          for (let i = 0; i < s.holes.length; i++) {
+            const h = s.holes[i];
+            const lx = h.x - curH.x, ly = h.y - curH.y;
+            const wx = pinX + lx * Math.cos(s.ang) - ly * Math.sin(s.ang);
+            const wy = pinY + lx * Math.sin(s.ang) + ly * Math.cos(s.ang);
+            if (Math.hypot(pt.x - wx, pt.y - wy) < 28 && i !== s.holeIdx) {
+              s.holeIdx = i;
+              s.omega = (Math.random() > 0.5 ? 1 : -1) * 3.5;
+              Sound.click(420);
+              refresh();
+              return true;
+            }
+          }
+          // Gentle push if clicking plate
+          s.omega += (pt.x > pinX ? -2.8 : 2.8);
+          Sound.click(300);
+          return true;
+        },
+        update(s, dt) {
+          if (s.balanceMode) return;
+          if (s.thrown) {
+            s.vy += 620 * dt;
+            s.offX += s.vx * dt; s.offY += s.vy * dt;
+            s.ang += s.omega * dt;
+            if (s.offY > 260) { s.offY = 260; s.vy *= -0.35; s.vx *= 0.72; s.omega *= 0.7; if (Math.abs(s.vy) > 40) Sound.thud(0.55); }
+            return;
+          }
+          const eq = getCogEqAngle(s.holes[s.holeIdx]);
+          let diff = s.ang - eq;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          const acc = -16 * Math.sin(diff) - 2.3 * s.omega;
+          s.omega += acc * dt;
+          s.ang += s.omega * dt;
+        },
+        draw(c, s, vw, vh, sec) {
+          const pinX = 460, pinY = 128;
+
+          if (s.balanceMode) {
+            // Horizontal Balance Test on Needle right at C (0,0)
+            c.fillStyle = '#334155'; drawRoundRect(c, 390, 446, 140, 26, 8); c.fill();
+            const ng = c.createLinearGradient(452, 260, 468, 446);
+            ng.addColorStop(0, '#f8fafc'); ng.addColorStop(1, '#64748b');
+            c.fillStyle = ng;
+            c.beginPath(); c.moveTo(460, 272); c.lineTo(472, 446); c.lineTo(448, 446); c.closePath(); c.fill();
+
+            // Plate balanced horizontally in 2.5D perspective centered EXACTLY at C (0,0)
+            c.save();
+            c.translate(460, 268 + Math.sin(sec * 2.5) * 1.5);
+            c.scale(1, 0.36);
+            drawCogPlate(c, s, 0, 0, true);
+            c.restore();
+
+            c.fillStyle = '#34d399'; c.font = '900 16px system-ui, Tahoma, sans-serif'; c.textAlign = 'center';
+            c.fillText('✓ الصفيحة متوازنة أفقياً تماماً فوق الإبرة عند مركز الثقل C!', 460, 120);
+            return;
+          }
+
+          // Lab Stand
+          c.fillStyle = '#334155'; drawRoundRect(c, 220, 450, 290, 22, 6); c.fill();
+          c.fillStyle = '#64748b'; drawRoundRect(c, 260, 96, 18, 356, 5); c.fill();
+          c.fillStyle = '#94a3b8'; drawRoundRect(c, 260, 118, 215, 16, 5); c.fill();
+
+          // Suspended Lamina Plate
+          const curH = s.holes[s.holeIdx];
+          c.save();
+          c.translate(pinX + (s.thrown ? s.offX : 0), pinY + (s.thrown ? s.offY : 0));
+          c.rotate(s.ang);
+          drawCogPlate(c, s, -curH.x, -curH.y, false);
+          c.restore();
+
+          // Brass Pin
+          drawBrassPivot(c, pinX, pinY, 9);
+
+          // Brass Plumb Bob (شاقول) hanging straight down from pin
+          c.save();
+          c.strokeStyle = '#f8fafc'; c.lineWidth = 1.8; c.setLineDash([5, 4]);
+          c.beginPath(); c.moveTo(pinX, pinY + 6); c.lineTo(pinX, 412); c.stroke();
+          c.setLineDash([]);
+          const bg = c.createLinearGradient(pinX - 14, 405, pinX + 14, 405);
+          bg.addColorStop(0, '#fef08a'); bg.addColorStop(0.5, '#d97706'); bg.addColorStop(1, '#78350f');
+          c.fillStyle = bg;
+          c.beginPath(); c.moveTo(pinX - 13, 408); c.lineTo(pinX + 13, 408); c.lineTo(pinX, 444); c.closePath(); c.fill();
+          c.fillStyle = '#fde047'; c.font = 'bold 12px system-ui, Tahoma, sans-serif'; c.textAlign = 'left';
+          c.fillText('الشاقول', pinX + 18, 430);
+          c.restore();
+        },
+        info(s) {
+          const found = s.lines.length >= 2;
+          return {
+            eq: found ? 'تقاطع الشواقل = مركز الثقل (C) ✓' : `عدد الشواقل المرسومة: ${s.lines.length} / 2`,
+            metrics: [
+              { label: 'ثقب التعليق', val: ['A', 'B', 'C'][s.holeIdx] },
+              { label: 'الخطوط المرسومة', val: s.lines.length + ' خط', cls: 'amber' },
+              { label: 'الحالة', val: found ? 'تم إيجاد C ✓' : 'قيد التحديد', cls: 'emerald' }
+            ],
+            obs: found
+              ? 'تتقاطع جميع الشواقل المرسومة من ثقوب التعليق في نقطة وحيدة داخل الصفيحة هي مركز ثقلها C.'
+              : 'علّق الصفيحة من ثقب أول وارسم خط الشاقول، ثم علّقها من ثقب ثانٍ وارسم الشاقول الثاني لتحديد نقطة التقاطع C.',
+            chaos: 'دفع عنيف أخرج الصفيحة من مسمار التعليق بسبب القوة الطاردة والقصور الذاتي!'
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 5: أنواع توازن الجسم الصلب (ص 58)
+      ----------------------------------------------------------------------- */
+      {
+        id: 'exp5_eq',
+        page: 'ص 58',
+        short: 'أنواع التوازن',
+        title: 'أنواع توازن الجسم الصلب (مستقر — قلق — مطلق)',
+        hint: '✋ اسحب الجسم وأمله بيدك ثم أفلتْه لتلاحظ سلوكه وتأثير الثقل W ورد الفعل R',
+        tip: 'المستقر (Δ فوق C): يعود لوضعه بعد الاهتزاز. القلق (Δ تحت C): ينقلب 180° عند أقل إزاحة. المطلق (Δ منطبق على C): يبقى متوازناً في أي وضع يُترك فيه.',
+        init() {
+          return { mode: 'stable', ang: 0.01, omega: 0, dragging: false, quake: 0 };
+        },
+        controls: [
+          { type: 'seg', key: 'mode', label: 'نوع التوازن', options: [
+            { value: 'stable', label: 'مستقر (Δ فوق C)' },
+            { value: 'unstable', label: 'قلق (Δ تحت C)' },
+            { value: 'neutral', label: 'مطلق (Δ ≡ C)' }
+          ]},
+          { type: 'btn', action: 'nudge', label: '👉 إزاحة صغيرة (15°)', cls: 'btn-primary' }
+        ],
+        onParamChange(s, key, val) {
+          if (key === 'mode') { s.ang = 0; s.omega = 0; }
+        },
+        onAction(s, act) {
+          if (act === 'nudge') {
+            s.ang += 0.28; s.omega = 0.6;
+            Sound.click(520);
+          }
+        },
+        onChaosToggle(s) {
+          if (s.chaos) {
+            s.quake = 1.6;
+            Sound.rumble();
+            if (s.mode === 'unstable') s.omega += 1.4;
+            if (s.mode === 'stable') s.omega += 3.2;
+            showCanvasToast('🌋 زلزال في المختبر! راقب كيف يتصرف كل نوع من أنواع التوازن!', 'danger', 3400);
+          }
+        },
+        onPointerDown(s, pt) {
+          if (Math.hypot(pt.x - 480, pt.y - 255) < 175) { s.dragging = true; s.omega = 0; return true; }
+          return false;
+        },
+        onPointerMove(s, pt) {
+          if (!s.dragging) return;
+          s.ang = Math.atan2(pt.x - 480, pt.y - 255);
+          if (s.mode === 'unstable') s.ang = Math.atan2(pt.x - 480, -(pt.y - 255));
+        },
+        onPointerUp(s) { s.dragging = false; },
+        update(s, dt) {
+          if (s.quake > 0) {
+            s.quake = Math.max(0, s.quake - dt);
+            if (s.mode !== 'neutral') s.omega += Math.sin(performance.now() * 0.04) * 8 * dt;
+          }
+          if (s.dragging) return;
+
+          if (s.mode === 'stable') {
+            const acc = -14 * Math.sin(s.ang) - 1.6 * s.omega;
+            s.omega += acc * dt;
+            s.ang += s.omega * dt;
+          } else if (s.mode === 'unstable') {
+            // Equilibrium at ang=0 (top) is unstable; bottom is ang=PI
+            if (Math.abs(s.ang) < 0.002 && Math.abs(s.omega) < 0.002) return;
+            const prevSign = Math.cos(s.ang);
+            const acc = 14 * Math.sin(s.ang) - 1.7 * s.omega;
+            s.omega += acc * dt;
+            s.ang += s.omega * dt;
+            if (prevSign > 0 && Math.cos(s.ang) <= 0) Sound.thud(0.55);
+          } else {
+            // Neutral: pure bearing friction only
+            s.omega *= Math.max(0, 1 - dt * 5);
+            s.ang += s.omega * dt;
+          }
+        },
+        draw(c, s) {
+          c.save();
+          if (s.quake > 0) c.translate((Math.random() - 0.5) * 12 * s.quake, (Math.random() - 0.5) * 8 * s.quake);
+
+          const px = 480, py = 255;
+          // Lab Stand
+          c.fillStyle = '#334155'; drawRoundRect(c, 355, 450, 250, 22, 6); c.fill();
+          c.fillStyle = '#64748b'; drawRoundRect(c, 471, 255, 18, 198, 5); c.fill();
+
+          // Calculate C position relative to pivot Δ
+          const offset = s.mode === 'stable' ? 92 : (s.mode === 'unstable' ? -92 : 0);
+          const drawRot = s.mode === 'unstable' ? s.ang : -s.ang;
+
+          c.save();
+          c.translate(px, py);
+          c.rotate(drawRot);
+
+          if (s.mode === 'neutral') {
+            // Uniform wooden/brass disk centered at Δ = C
+            const dg = c.createRadialGradient(-20, -20, 10, 0, 0, 108);
+            dg.addColorStop(0, '#fde68a'); dg.addColorStop(0.65, '#b45309'); dg.addColorStop(1, '#78350f');
+            c.fillStyle = dg; c.strokeStyle = '#fef3c7'; c.lineWidth = 3;
+            c.beginPath(); c.arc(0, 0, 108, 0, Math.PI * 2); c.fill(); c.stroke();
+            c.strokeStyle = 'rgba(255,255,255,0.3)'; c.lineWidth = 2;
+            c.beginPath(); c.moveTo(-100, 0); c.lineTo(100, 0); c.moveTo(0, -100); c.lineTo(0, 100); c.stroke();
+          } else {
+            // Weighted wooden/brass pendulum rod + heavy brass bob
+            const rodTop = s.mode === 'stable' ? -24 : -125;
+            const rodH = 150;
+            const rg = c.createLinearGradient(-16, 0, 16, 0);
+            rg.addColorStop(0, '#92400e'); rg.addColorStop(0.5, '#f59e0b'); rg.addColorStop(1, '#78350f');
+            c.fillStyle = rg; c.strokeStyle = '#fef3c7'; c.lineWidth = 2;
+            drawRoundRect(c, -16, rodTop, 32, rodH, 14); c.fill(); c.stroke();
+
+            // Heavy brass weight at C
+            const bg = c.createRadialGradient(-8, offset - 8, 4, 0, offset, 34);
+            bg.addColorStop(0, '#fef08a'); bg.addColorStop(0.5, '#d97706'); bg.addColorStop(1, '#451a03');
+            c.fillStyle = bg; c.beginPath(); c.arc(0, offset, 34, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = '#fef3c7'; c.lineWidth = 2; c.stroke();
+          }
+          c.restore();
+
+          // World coordinates of C for live W and R vectors
+          const cx = px - Math.sin(drawRot) * offset;
+          const cy = py + Math.cos(drawRot) * offset;
+
+          // Reaction vector R (upward from Δ) & Weight vector W (downward from C)
+          drawArrow(c, px, py, px, py - 96, '#34d399', 3.6, 'R');
+          drawArrow(c, cx, cy, cx, cy + 96, '#f43f5e', 3.6, 'W');
+
+          // Pivot Δ & Center of Gravity C markers
+          drawBrassPivot(c, px, py, 10, 'Δ');
+          c.fillStyle = '#38bdf8'; c.beginPath(); c.arc(cx, cy, 7, 0, Math.PI * 2); c.fill();
+          c.strokeStyle = '#ffffff'; c.lineWidth = 2; c.stroke();
+          c.fillStyle = '#38bdf8'; c.font = '900 15px sans-serif'; c.textAlign = 'left';
+          c.fillText('C', cx + 12, cy + 5);
+
+          c.restore();
+        },
+        info(s) {
+          const map = {
+            stable: { t: 'توازن مستقر (Δ فوق C)', obs: 'عند إزاحة الجسم يولّد ثقله W عزماً مُرجعاً يعيده إلى وضع توازنه الأصلي بعد عدة اهتزازات.' },
+            unstable: { t: 'توازن قلق (Δ تحت C)', obs: 'عند أقل إزاحة يولّد الثقل W عزماً يبعده عن وضعه الأصلي فينقلب 180° ليصبح في وضع توازن مستقر.' },
+            neutral: { t: 'توازن مطلق / لا مبالٍ (Δ ≡ C)', obs: 'ينطبق محور الدوران Δ على مركز الثقل C، فيكون عزم الثقل معدوماً دائماً ويبقى الجسم متوازناً في أي وضع.' }
+          }[s.mode];
+          return {
+            eq: map.t + '   |   ΣF = 0  و  ΣΓ = 0',
+            metrics: [
+              { label: 'موضع Δ و C', val: s.mode === 'stable' ? 'Δ فوق C' : (s.mode === 'unstable' ? 'Δ تحت C' : 'Δ ≡ C') },
+              { label: 'الزاوية θ', val: Math.round(((s.ang * 57.3) % 360)) + '°', cls: 'amber' }
+            ],
+            obs: map.obs,
+            chaos: 'اهتزاز زلزالي للمختبر: المستقر يتأرجح ويعود، القلق ينقلب فوراً، والمطلق يبقى ثابتاً!'
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 6: الطاقة الكامنة الثقالية — تأثير كتلة الجسم (ص 68)
+      ----------------------------------------------------------------------- */
+      {
+        id: 'exp6_ep_m',
+        page: 'ص 68',
+        short: 'الطاقة الكامنة (الكتلة)',
+        title: 'العوامل التي تتوقف عليها الطاقة الكامنة الثقالية (تأثير الكتلة m)',
+        hint: '⬇️ اختر الكتلة m والمسار (1 أو 2) ثم اضغط "إفلات الكرة" لمقارنة عمق الحفرتين',
+        tip: 'عند ثبات الارتفاع (h = 2.0 m) وتسارع الجاذبية (g = 10 m/s²)، تزداد الطاقة الكامنة الثقالية Ep طرداً مع الكتلة m ويزداد عمق الأثر في الرمل!',
+        init() {
+          return createSandState(2.0, 4, true);
+        },
+        controls: [
+          { type: 'range', key: 'm', label: 'كتلة الكرة (m)', min: 1, max: 10, step: 1, unit: 'kg' },
+          { type: 'seg', key: 'lane', label: 'مسار الإسقاط للمقارنة', options: [{ value: 0, label: 'المسار 1 (يسار)' }, { value: 1, label: 'المسار 2 (يمين)' }] },
+          { type: 'btn', action: 'drop', label: '⬇️ إفلات الكرة في الرمل', cls: 'btn-primary' },
+          { type: 'btn', action: 'level', label: '🧹 تسوية سطح الرمل', cls: 'btn-neutral' }
+        ],
+        onAction(s, act) {
+          if (act === 'drop') triggerSandDrop(s, s.chaos ? 100 : s.m, 2.0, s.chaos);
+          if (act === 'level') levelSand(s);
+        },
+        onPointerDown(s, pt) {
+          const lx = s.lane === 0 ? 350 : 610;
+          if (!s.falling && Math.hypot(pt.x - lx, pt.y - 160) < 48) {
+            triggerSandDrop(s, s.chaos ? 100 : s.m, 2.0, s.chaos);
+            return true;
+          }
+          return false;
+        },
+        update(s, dt) { updateSandSim(s, dt); },
+        draw(c, s) { drawSandScene(c, s, true); },
+        info(s) {
+          const effM = s.chaos ? 100 : s.m;
+          const ep = effM * 10 * 2.0;
+          return {
+            eq: `Ep = m · g · h = ${effM} × 10 × 2.0 = ${ep.toFixed(0)} J`,
+            metrics: [
+              { label: 'الكتلة m', val: effM + ' kg' },
+              { label: 'حفرة المسار 1', val: s.lanes[0].depth.toFixed(1) + ' cm', cls: 'amber' },
+              { label: 'حفرة المسار 2', val: s.lanes[1].depth.toFixed(1) + ' cm', cls: 'emerald' }
+            ],
+            obs: 'قارن بين المسارين: الكرة الأثقل تمتلك طاقة كامنة ثقالية أكبر (Ep = m·g·h) فتترك حفرة أعمق في الرمل عند السقوط من الارتفاع نفسه (h = 2 m).',
+            chaos: 'إسقاط سندان تنغستن كتلته 100 kg (Ep = 2000 J)! تصدّع الصندوق الخشبي وتطاير الرمل في كل مكان!'
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 7: الطاقة الكامنة الثقالية — تأثير ارتفاع الجسم (ص 69)
+      ----------------------------------------------------------------------- */
+      {
+        id: 'exp7_ep_h',
+        page: 'ص 69',
+        short: 'الطاقة الكامنة (الارتفاع)',
+        title: 'العوامل التي تتوقف عليها الطاقة الكامنة الثقالية (تأثير الارتفاع h)',
+        hint: '↕️ اسحب الكرة الفولاذية (m = 2 kg) للأعلى أو الأسفل على البرج ثم أفلتْها',
+        tip: 'عند ثبات الكتلة (m = 2 kg)، تزداد الطاقة الكامنة الثقالية Ep طرداً مع الارتفاع h وتزداد سرعة الاصطدام v = √(2·g·h) وعمق الحفرة في الرمل.',
+        init() {
+          return createSandState(2.5, 2, false);
+        },
+        controls: [
+          { type: 'range', key: 'h', label: 'ارتفاع الإسقاط (h)', min: 0.5, max: 5.0, step: 0.5, unit: 'm' },
+          { type: 'seg', key: 'lane', label: 'مسار الإسقاط للمقارنة', options: [{ value: 0, label: 'المسار 1 (يسار)' }, { value: 1, label: 'المسار 2 (يمين)' }] },
+          { type: 'btn', action: 'drop', label: '⬇️ إفلات الكرة من الارتفاع h', cls: 'btn-primary' },
+          { type: 'btn', action: 'level', label: '🧹 تسوية سطح الرمل', cls: 'btn-neutral' }
+        ],
+        onAction(s, act) {
+          if (act === 'drop') triggerSandDrop(s, 2, s.chaos ? 50 : s.h, s.chaos);
+          if (act === 'level') levelSand(s);
+        },
+        onPointerDown(s, pt) {
+          if (s.falling) return false;
+          const lx = s.lane === 0 ? 350 : 610;
+          const by = sandHeightToY(s.h);
+          if (Math.hypot(pt.x - lx, pt.y - by) < 50) {
+            s.draggingH = true; return true;
+          }
+          return false;
+        },
+        onPointerMove(s, pt) {
+          if (!s.draggingH) return;
+          const h = ((368 - pt.y) / 292) * 5.0;
+          s.h = Math.round(Math.max(0.5, Math.min(5.0, h)) * 2) / 2;
+          syncSliderDisplay('h', s.h, 'm');
+        },
+        onPointerUp(s) { s.draggingH = false; },
+        update(s, dt) { updateSandSim(s, dt); },
+        draw(c, s) { drawSandScene(c, s, false); },
+        info(s) {
+          const effH = s.chaos ? 50 : s.h;
+          const ep = 2 * 10 * effH;
+          const v = Math.sqrt(2 * 10 * effH);
+          return {
+            eq: `Ep = 2 × 10 × ${effH.toFixed(1)} = ${ep.toFixed(0)} J   |   v = √(2gh) = ${v.toFixed(1)} m/s`,
+            metrics: [
+              { label: 'الارتفاع h', val: effH.toFixed(1) + ' m' },
+              { label: 'حفرة المسار 1', val: s.lanes[0].depth.toFixed(1) + ' cm', cls: 'amber' },
+              { label: 'حفرة المسار 2', val: s.lanes[1].depth.toFixed(1) + ' cm', cls: 'emerald' }
+            ],
+            obs: 'كلما زاد ارتفاع الكرة h عن سطح الرمل ازدادت طاقتها الكامنة الثقالية Ep وسرعة وصولها للرمل، فتغوص لعمق أكبر.',
+            chaos: 'إطلاق الكرة إلى ارتفاع 50 متراً (Ep = 1000 J)! موجة صدمة وانفجار رملي هائل عند الاصطدام!'
+          };
+        }
+      }
+    ];
+
+    /* =========================================================================
+       4. SHARED PHYSICS HELPERS FOR EXP 4 (CENTER OF GRAVITY POLYGONS)
+    ========================================================================= */
+    function computePolygonCentroid(pts) {
+      let a = 0, cx = 0, cy = 0;
+      for (let i = 0; i < pts.length; i++) {
+        const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length];
+        const cross = x0 * y1 - x1 * y0;
+        a += cross; cx += (x0 + x1) * cross; cy += (y0 + y1) * cross;
+      }
+      a *= 0.5;
+      return { x: cx / (6 * a), y: cy / (6 * a) };
+    }
+
+    function createCogState(shape) {
+      const shapes = {
+        irregular: {
+          pts: [[-95, -75], [85, -90], [118, 10], [52, 92], [-78, 72], [-115, -5]],
+          holes: [[-78, -58], [68, -68], [40, 70]]
+        },
+        lshape: {
+          pts: [[-85, -105], [-15, -105], [-15, 25], [95, 25], [95, 95], [-85, 95]],
+          holes: [[-65, -85], [75, 45], [-65, 75]]
+        },
+        triangle: {
+          pts: [[0, -115], [115, 85], [-115, 85]],
+          holes: [[0, -88], [86, 68], [-86, 68]]
+        }
+      };
+      const raw = shapes[shape] || shapes.irregular;
+      const cm = computePolygonCentroid(raw.pts);
+      // Shift vertices and holes so true Center of Gravity C is EXACTLY at (0, 0)
+      const pts = raw.pts.map(p => [p[0] - cm.x, p[1] - cm.y]);
+      const holes = raw.holes.map((h, i) => ({ x: h[0] - cm.x, y: h[1] - cm.y, name: ['A', 'B', 'C'][i] }));
+      const eq = getCogEqAngle(holes[0]);
+      return {
+        shape, pts, holes, holeIdx: 0,
+        ang: eq + 0.55, omega: 0, lines: [],
+        balanceMode: false, thrown: false, offX: 0, offY: 0, vx: 0, vy: 0
+      };
+    }
+
+    function getCogEqAngle(hole) {
+      return Math.PI / 2 - Math.atan2(-hole.y, -hole.x);
+    }
+
+    function drawCogPlate(c, s, ox, oy, showCenterAlways) {
+      c.save();
+      c.translate(ox, oy);
+      // Textured wooden/cardboard lamina
+      const lg = c.createLinearGradient(-110, -110, 110, 110);
+      lg.addColorStop(0, '#d97706'); lg.addColorStop(0.5, '#b45309'); lg.addColorStop(1, '#78350f');
+      c.fillStyle = lg; c.strokeStyle = '#fde68a'; c.lineWidth = 3;
+      c.beginPath();
+      s.pts.forEach((p, i) => i === 0 ? c.moveTo(p[0], p[1]) : c.lineTo(p[0], p[1]));
+      c.closePath(); c.fill(); c.stroke();
+
+      // Drawn red chalk plumb lines
+      c.save();
+      c.clip();
+      s.lines.forEach(l => {
+        c.strokeStyle = '#fef08a'; c.lineWidth = 3.2; c.setLineDash([8, 6]);
+        c.beginPath();
+        c.moveTo(l.x0 - l.dx * 260, l.y0 - l.dy * 260);
+        c.lineTo(l.x0 + l.dx * 260, l.y0 + l.dy * 260);
+        c.stroke();
+      });
+      c.setLineDash([]);
+      c.restore();
+
+      // Suspension holes A, B, C
+      s.holes.forEach((h, i) => {
+        c.fillStyle = i === s.holeIdx ? '#38bdf8' : '#0f172a';
+        c.beginPath(); c.arc(h.x, h.y, 7, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = '#fde68a'; c.lineWidth = 2; c.stroke();
+        c.fillStyle = '#ffffff'; c.font = 'bold 12px sans-serif'; c.textAlign = 'center';
+        c.fillText(h.name, h.x, h.y - 12);
+      });
+
+      // Glowing Center of Gravity C at exact (0, 0) once 2+ lines are drawn
+      if (s.lines.length >= 2 || showCenterAlways) {
+        c.fillStyle = 'rgba(52, 211, 153, 0.35)';
+        c.beginPath(); c.arc(0, 0, 16, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#10b981';
+        c.beginPath(); c.arc(0, 0, 7, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = '#ffffff'; c.lineWidth = 2; c.stroke();
+        c.fillStyle = '#ffffff'; c.font = '900 14px sans-serif'; c.textAlign = 'left';
+        c.fillText('C', 11, 5);
+      }
+      c.restore();
+    }
+
+    /* =========================================================================
+       5. SHARED SAND DROP TOWER ENGINE FOR EXP 6 (MASS) & EXP 7 (HEIGHT)
+    ========================================================================= */
+    function sandHeightToY(h) {
+      return 368 - (Math.min(5, h) / 5.0) * 292;
+    }
+
+    function createSandState(h, m, isMassExp) {
+      const grains = [];
+      for (let i = 0; i < 160; i++) {
+        grains.push({ x: 185 + Math.random() * 590, y: 382 + Math.random() * 82, r: 1 + Math.random() * 1.8, a: 0.25 + Math.random() * 0.45 });
+      }
+      return {
+        h, m, isMassExp, lane: 0, draggingH: false,
+        falling: false, ballY: isMassExp ? 160 : sandHeightToY(h), ballVy: 0,
+        activeM: m, activeH: h, isAnvil: false,
+        lanes: [{ depth: 0, m: 0, h: 0, ep: 0, cracked: false }, { depth: 0, m: 0, h: 0, ep: 0, cracked: false }],
+        grains, particles: [], rings: [], shake: 0, trayCracked: false
+      };
+    }
+
+    function triggerSandDrop(s, mass, height, isChaos) {
+      s.falling = true;
+      s.activeM = mass;
+      s.activeH = height;
+      s.isAnvil = isChaos && s.isMassExp;
+      s.ballY = (isChaos && !s.isMassExp) ? -140 : (s.isMassExp ? 160 : sandHeightToY(height));
+      s.ballVy = (isChaos && !s.isMassExp) ? 420 : 0;
+      Sound.whistle(0.32, isChaos ? 880 : 560, 190);
+    }
+
+    function levelSand(s) {
+      Sound.click(480);
+      s.falling = false;
+      s.trayCracked = false;
+      s.lanes[0] = { depth: 0, m: 0, h: 0, ep: 0, cracked: false };
+      s.lanes[1] = { depth: 0, m: 0, h: 0, ep: 0, cracked: false };
+      s.ballY = s.isMassExp ? 160 : sandHeightToY(s.h);
+    }
+
+    function updateSandSim(s, dt) {
+      if (s.shake > 0) s.shake = Math.max(0, s.shake - dt * 2.2);
+      if (s.falling) {
+        const gPx = s.chaos ? 1450 : 780;
+        s.ballVy += gPx * dt;
+        s.ballY += s.ballVy * dt;
+        const sandSurface = 376;
+        if (s.ballY >= sandSurface) {
+          s.falling = false;
+          const ep = s.activeM * 10 * s.activeH;
+          const depthCm = Math.min(28, Math.pow(ep, 0.72) * 0.24);
+          s.lanes[s.lane] = { depth: depthCm, m: s.activeM, h: s.activeH, ep };
+          s.ballY = sandSurface + Math.min(36, depthCm * 1.4);
+
+          const lx = s.lane === 0 ? 350 : 610;
+          const pCount = s.chaos ? 65 : Math.min(38, 12 + Math.round(ep * 0.15));
+          for (let i = 0; i < pCount; i++) {
+            const a = -Math.PI * 0.12 - Math.random() * Math.PI * 0.76;
+            const sp = (s.chaos ? 160 : 75) + Math.random() * (s.chaos ? 280 : 140);
+            s.particles.push({ x: lx + (Math.random() - 0.5) * 26, y: sandSurface, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 2 + Math.random() * 3.5, life: 0.65 + Math.random() * 0.45 });
+          }
+          if (s.chaos) {
+            s.shake = 1.2;
+            s.trayCracked = true;
+            s.rings.push({ x: lx, y: sandSurface, r: 12, life: 1.0 });
+            Sound.thud(1.5);
+            Sound.snap();
+          } else {
+            s.shake = Math.min(0.6, ep / 240);
+            Sound.thud(Math.min(1.1, 0.25 + ep / 180));
+          }
+        }
+      } else if (!s.draggingH) {
+        // Keep ready ball at release height if lane hasn't just landed
+        if (s.lanes[s.lane].depth === 0) {
+          s.ballY = s.isMassExp ? 160 : sandHeightToY(s.h);
+        }
+      }
+
+      s.particles = s.particles.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 520 * dt; p.life -= dt; return p.life > 0; });
+      s.rings = s.rings.filter(r => { r.r += 320 * dt; r.life -= dt * 1.8; return r.life > 0; });
+    }
+
+    function drawSandScene(c, s, isMassExp) {
+      c.save();
+      if (s.shake > 0) c.translate((Math.random() - 0.5) * 14 * s.shake, (Math.random() - 0.5) * 10 * s.shake);
+
+      // Graduated Metallic Drop Tower on left
+      c.fillStyle = '#334155'; c.strokeStyle = '#64748b'; c.lineWidth = 2;
+      drawRoundRect(c, 108, 66, 26, 404, 5); c.fill(); c.stroke();
+      c.fillStyle = '#cbd5e1'; c.strokeStyle = '#cbd5e1'; c.lineWidth = 1.4;
+      c.font = 'bold 11px monospace'; c.textAlign = 'right';
+      const maxH = isMassExp ? 2.5 : 5.0;
+      for (let step = 0; step <= 5; step++) {
+        const y = 368 - (step / 5) * 292;
+        c.beginPath(); c.moveTo(108, y); c.lineTo(124, y); c.stroke();
+        const lbl = ((step / 5) * maxH).toFixed(1) + 'm';
+        c.fillText(lbl, 100, y + 4);
+      }
+
+      // Sand Tray Container
+      c.fillStyle = '#78350f'; c.strokeStyle = '#451a03'; c.lineWidth = 3;
+      drawRoundRect(c, 175, 366, 610, 108, 8); c.fill(); c.stroke();
+
+      // Granular Sand Fill with 2 Craters
+      const sg = c.createLinearGradient(0, 376, 0, 470);
+      sg.addColorStop(0, '#f5d08a'); sg.addColorStop(0.5, '#d9a45b'); sg.addColorStop(1, '#9a6b32');
+      c.fillStyle = sg;
+      c.beginPath();
+      c.moveTo(182, 378);
+      for (let x = 182; x <= 778; x += 6) {
+        let dip = 0;
+        [0, 1].forEach(idx => {
+          const lx = idx === 0 ? 350 : 610;
+          const d = s.lanes[idx].depth;
+          if (d > 0) {
+            const dist = Math.abs(x - lx);
+            const w = 28 + d * 1.4;
+            if (dist < w) dip = Math.max(dip, Math.cos((dist / w) * Math.PI * 0.5) * Math.min(54, d * 2.2));
+          }
+        });
+        c.lineTo(x, 378 + dip);
+      }
+      c.lineTo(778, 468); c.lineTo(182, 468); c.closePath();
+      c.fill();
+
+      // Sand grains texture
+      s.grains.forEach(g => {
+        c.fillStyle = `rgba(120, 53, 15, ${g.a})`;
+        c.beginPath(); c.arc(g.x, g.y, g.r, 0, Math.PI * 2); c.fill();
+      });
+
+      // Cracks on tray in Chaos Mode
+      if (s.trayCracked) {
+        c.strokeStyle = '#0f172a'; c.lineWidth = 3.5;
+        c.beginPath(); c.moveTo(460, 474); c.lineTo(476, 442); c.lineTo(452, 415); c.lineTo(485, 392); c.stroke();
+      }
+
+      // Lane labels & crater depth badges
+      [0, 1].forEach(idx => {
+        const lx = idx === 0 ? 350 : 610;
+        const ln = s.lanes[idx];
+        c.fillStyle = s.lane === idx ? '#38bdf8' : '#94a3b8';
+        c.font = 'bold 13px system-ui, Tahoma, sans-serif'; c.textAlign = 'center';
+        c.fillText('المسار ' + (idx + 1), lx, 496);
+        if (ln.depth > 0) {
+          c.fillStyle = 'rgba(15,23,42,0.86)';
+          drawRoundRect(c, lx - 72, 414, 144, 44, 8); c.fill();
+          c.fillStyle = '#fde047'; c.font = 'bold 12px monospace';
+          c.fillText(`عمق: ${ln.depth.toFixed(1)} cm`, lx, 432);
+          c.fillStyle = '#34d399';
+          c.fillText(`Ep = ${ln.ep.toFixed(0)} J`, lx, 450);
+        }
+      });
+
+      // Release Clamp + Ball / Tungsten Anvil
+      const curX = s.lane === 0 ? 350 : 610;
+      const clampY = isMassExp ? 160 : sandHeightToY(s.h);
+
+      // Horizontal clamp arm from tower
+      c.fillStyle = '#94a3b8';
+      drawRoundRect(c, 134, clampY - 5, curX - 134, 10, 4); c.fill();
+      c.strokeStyle = 'rgba(56,189,248,0.45)'; c.lineWidth = 1.6; c.setLineDash([5, 5]);
+      c.beginPath(); c.moveTo(curX, clampY); c.lineTo(curX, 376); c.stroke();
+      c.setLineDash([]);
+
+      // Draw Falling or Held Object
+      const objY = s.falling ? s.ballY : (s.lanes[s.lane].depth > 0 ? 376 + Math.min(34, s.lanes[s.lane].depth * 1.3) : clampY);
+      if (s.isAnvil && (s.falling || s.lanes[s.lane].m === 100)) {
+        // Glowing 100kg Tungsten Anvil
+        c.fillStyle = '#ea580c'; c.strokeStyle = '#fef08a'; c.lineWidth = 2.5;
+        drawRoundRect(c, curX - 36, objY - 24, 72, 42, 6); c.fill(); c.stroke();
+        c.fillStyle = '#ffffff'; c.font = '900 13px monospace'; c.textAlign = 'center';
+        c.fillText('100 kg', curX, objY + 2);
+      } else {
+        const effM = isMassExp ? s.m : 2;
+        const rad = 16 + effM * 1.9;
+        // Material texture by mass: wood / aluminum / iron / lead
+        const mat = effM <= 2 ? ['#f59e0b', '#92400e', 'خشب']
+          : (effM <= 5 ? ['#f8fafc', '#64748b', 'ألمنيوم']
+          : (effM <= 8 ? ['#94a3b8', '#1e293b', 'حديد']
+          : ['#475569', '#090d16', 'رصاص']));
+        const bg = c.createRadialGradient(curX - rad * 0.35, objY - rad * 0.35, 3, curX, objY, rad);
+        bg.addColorStop(0, mat[0]); bg.addColorStop(1, mat[1]);
+        c.fillStyle = bg; c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = 2;
+        c.beginPath(); c.arc(curX, objY, rad, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = '#ffffff'; c.font = 'bold 11.5px monospace'; c.textAlign = 'center';
+        c.fillText(effM + 'kg', curX, objY + 4);
+        if (isMassExp) {
+          c.fillStyle = '#fde68a'; c.font = 'bold 11px system-ui, Tahoma, sans-serif';
+          c.fillText(mat[2], curX, objY - rad - 8);
+        }
+      }
+
+      // Flying sand particles & shockwave rings
+      s.particles.forEach(p => {
+        c.fillStyle = `rgba(245, 208, 138, ${Math.min(1, p.life * 1.4)})`;
+        c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill();
+      });
+      s.rings.forEach(r => {
+        c.strokeStyle = `rgba(251, 191, 36, ${Math.max(0, r.life)})`;
+        c.lineWidth = 4 * r.life;
+        c.beginPath(); c.arc(r.x, r.y, r.r, 0, Math.PI * 2); c.stroke();
+      });
+
+      c.restore();
+    }
+
+    /* =========================================================================
+       6. APP RUNTIME, NAVIGATION, CONTROLS & 60FPS LOOP
+    ========================================================================= */
+    let curIdx = 0;
+    let curExp = EXPERIMENTS[0];
+    let state = {};
+    let lastTs = 0;
+
+    function syncSliderDisplay(key, val, unit) {
+      const rng = document.getElementById('rng-' + key);
+      const lbl = document.getElementById('val-' + key);
+      if (rng) rng.value = val;
+      if (lbl) lbl.textContent = val + ' ' + (unit || '');
+    }
+
+    function renderTabs() {
+      const wrap = document.getElementById('exp-tabs');
+      wrap.innerHTML = EXPERIMENTS.map((e, i) => `
+        <button type="button" class="exp-tab ${i === curIdx ? 'active' : ''}" onclick="selectExp(${i})">
+          <span>${i + 1}. ${e.short}</span>
+          <span class="exp-tab-page">${e.page}</span>
+        </button>`).join('');
+    }
+
+    function renderControls() {
+      const panel = document.getElementById('controls-panel');
+      const defs = typeof curExp.controls === 'function' ? curExp.controls(state) : (curExp.controls || []);
+      panel.innerHTML = defs.map(c => {
+        if (c.type === 'range') {
+          return `
+            <div class="ctrl-box">
+              <div class="ctrl-row">
+                <span>${c.label}</span>
+                <span class="ctrl-val" id="val-${c.key}">${state[c.key]} ${c.unit || ''}</span>
+              </div>
+              <input id="rng-${c.key}" type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${state[c.key]}"
+                oninput="onRange('${c.key}', Number(this.value), '${c.unit || ''}')" />
+            </div>`;
+        }
+        if (c.type === 'seg') {
+          return `
+            <div class="ctrl-box">
+              <div class="ctrl-row"><span>${c.label}</span></div>
+              <div class="seg-group">
+                ${c.options.map(o => `<button type="button" class="seg-btn ${state[c.key] === o.value ? 'active' : ''}" onclick="onSeg('${c.key}', ${JSON.stringify(o.value).replace(/"/g, '&quot;')})">${o.label}</button>`).join('')}
+              </div>
+            </div>`;
+        }
+        if (c.type === 'btn') {
+          return `<button type="button" class="btn btn-full ${c.cls || 'btn-primary'}" onclick="onAction('${c.action}')">${c.label}</button>`;
+        }
+        return '';
+      }).join('');
+
+      document.getElementById('chaos-btn').classList.toggle('active', Boolean(state.chaos));
+      document.getElementById('chaos-pill').textContent = state.chaos ? 'مفعّل ⚡' : 'متوقف';
+    }
+
+    window.selectExp = function (idx) {
+      Sound.click(640);
+      curIdx = (idx + EXPERIMENTS.length) % EXPERIMENTS.length;
+      curExp = EXPERIMENTS[curIdx];
+      state = curExp.init();
+      state.chaos = false;
+
+      document.getElementById('exp-page').textContent = curExp.page;
+      document.getElementById('exp-title').textContent = curExp.title;
+      document.getElementById('canvas-hint').textContent = curExp.hint;
+      document.getElementById('tip-box').innerHTML = '<strong>معلومة علمية:</strong> ' + curExp.tip;
+      document.getElementById('canvas-toast').classList.remove('show');
+
+      renderTabs();
+      renderControls();
+      resizeCanvas();
+    };
+
+    window.stepExp = dir => window.selectExp(curIdx + dir);
+
+    window.onRange = (key, val, unit) => {
+      state[key] = val;
+      const lbl = document.getElementById('val-' + key);
+      if (lbl) lbl.textContent = val + ' ' + unit;
+    };
+
+    window.onSeg = (key, val) => {
+      Sound.click();
+      state[key] = val;
+      if (curExp.onParamChange) curExp.onParamChange(state, key, val);
+      renderControls();
+    };
+
+    window.onAction = act => {
+      Sound.click();
+      if (curExp.onAction) curExp.onAction(state, act, renderControls);
+    };
+
+    window.toggleChaos = () => {
+      Sound.click(340);
+      state.chaos = !state.chaos;
+      if (curExp.onChaosToggle) curExp.onChaosToggle(state, renderControls);
+      renderControls();
+    };
+
+    window.resetCurrent = () => {
+      Sound.click(520);
+      state = curExp.init();
+      state.chaos = false;
+      document.getElementById('canvas-toast').classList.remove('show');
+      renderControls();
+    };
+
+    window.toggleSound = () => {
+      const next = !Sound.isEnabled();
+      Sound.setEnabled(next);
+      if (next) Sound.click();
+      const btn = document.getElementById('sound-btn');
+      btn.className = 'tool-btn ' + (next ? 'active-sound' : 'muted-sound');
+      document.getElementById('ico-vol-on').classList.toggle('hidden', !next);
+      document.getElementById('ico-vol-off').classList.toggle('hidden', next);
+      document.getElementById('sound-lbl').textContent = next ? 'الصوت مفعّل' : 'مكتوم';
+    };
+
+    window.toggleTheme = () => {
+      Sound.click();
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('ico-moon').classList.toggle('hidden', isDark);
+      document.getElementById('ico-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('theme-lbl').textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+    };
+
+    window.toggleProjector = on => {
+      Sound.click();
+      document.body.classList.toggle('projector-mode', on);
+      document.getElementById('exit-proj-btn').classList.toggle('hidden', !on);
+      setTimeout(resizeCanvas, 60);
+    };
+
+    // Unified Pointer Events (Mobile Touch + Desktop Mouse)
+    canvas.addEventListener('pointerdown', e => {
+      Sound.unlock();
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      if (curExp.onPointerDown && curExp.onPointerDown(state, toVirtual(e.clientX, e.clientY), renderControls)) {
+        canvas.classList.add('dragging');
+      }
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (curExp.onPointerMove) curExp.onPointerMove(state, toVirtual(e.clientX, e.clientY));
+    });
+    const endPointer = () => {
+      canvas.classList.remove('dragging');
+      if (curExp.onPointerUp) curExp.onPointerUp(state);
+    };
+    canvas.addEventListener('pointerup', endPointer);
+    canvas.addEventListener('pointercancel', endPointer);
+
+    function frame(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+      lastTs = ts;
+      const sec = ts / 1000;
+
+      ctx.fillStyle = '#070b14';
+      ctx.fillRect(0, 0, cw, ch);
+
+      ctx.save();
+      ctx.translate(vOx, vOy);
+      ctx.scale(vScale, vScale);
+      drawLabBackground(ctx);
+      if (curExp.update) curExp.update(state, dt, sec, renderControls);
+      if (curExp.draw) curExp.draw(ctx, state, VW, VH, sec);
+      ctx.restore();
+
+      if (curExp.info) {
+        const inf = curExp.info(state);
+        document.getElementById('eq-box').textContent = inf.eq || '';
+        document.getElementById('obs-box').textContent = inf.obs || '';
+        document.getElementById('metrics-row').innerHTML = (inf.metrics || []).map(m =>
+          `<div class="metric-chip"><span>${m.label}:</span><span class="metric-val ${m.cls || ''}">${m.val}</span></div>`
+        ).join('');
+        const cb = document.getElementById('chaos-banner');
+        if (state.chaos && inf.chaos) {
+          cb.textContent = '⚠️ ' + inf.chaos;
+          cb.classList.remove('hidden');
+        } else {
+          cb.classList.add('hidden');
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    function boot() {
+      resizeCanvas();
+      window.selectExp(0);
+      requestAnimationFrame(frame);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+  })();
+  </script>
+</body>
+</html>

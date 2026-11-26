@@ -1,0 +1,2831 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>مختبر الأستاذ عبد العزيز طُهماز — الوحدة الرابعة: الكيمياء اللاعضوية</title>
+  <meta name="description" content="المختبر الافتراضي التفاعلي للصف التاسع (المنهاج السوري) — الوحدة الرابعة: الكيمياء اللاعضوية، 9 تجارب كيميائية بواقعية فائقة بإشراف الأستاذ عبد العزيز طُهماز." />
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — CRISP SCIENTIFIC LIGHT MODE (DEFAULT) & DARK MODE
+    ========================================================================= */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-hover: #b45309;
+      --amber-soft: #fffbeb;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.16);
+      --radius: 16px;
+      --font: 'Segoe UI', Tahoma, Arial, system-ui, -apple-system, sans-serif;
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+
+      --emerald: #10b981;
+      --emerald-hover: #059669;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --amber-hover: #d97706;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --blue: #3b82f6;
+      --blue-hover: #2563eb;
+      --blue-soft: rgba(59, 130, 246, 0.16);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.42);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body { display: flex; flex-direction: column; }
+    button, input { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; }
+    svg { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    .hidden { display: none !important; }
+
+    .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 14px; }
+
+    /* =========================================================================
+       2. TOP HEADER
+    ========================================================================= */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    html.dark .topbar { background: rgba(17, 24, 39, 0.94); }
+
+    .topbar-inner {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px;
+      min-height: 64px; padding: 8px 0;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo {
+      width: 42px; height: 42px; border-radius: 13px;
+      background: linear-gradient(135deg, #0f172a, #047857);
+      border: 1.5px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; box-shadow: var(--shadow-sm);
+    }
+    .brand-title { font-size: 15.5px; font-weight: 900; line-height: 1.25; }
+    .unit-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 10px; border-radius: 999px; margin-top: 2px;
+      background: var(--emerald-soft); color: var(--emerald);
+      border: 1px solid rgba(5, 150, 105, 0.28);
+      font-size: 11.5px; font-weight: 800;
+    }
+
+    .top-tools { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .tool-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 38px; padding: 0 12px; border-radius: 11px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      color: var(--text); font-size: 12.5px; font-weight: 800;
+      transition: 0.16s ease;
+    }
+    .tool-btn:hover { border-color: var(--emerald); color: var(--emerald); background: var(--emerald-soft); }
+    .tool-btn.active-sound { border-color: rgba(5, 150, 105, 0.45); color: var(--emerald); background: var(--emerald-soft); }
+    .tool-btn.muted-sound { color: var(--text-soft); }
+
+    /* =========================================================================
+       3. HORIZONTAL SCROLLABLE EXPERIMENT SELECTOR BAR
+    ========================================================================= */
+    .exp-nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .exp-tabs-wrap {
+      display: flex; align-items: center; gap: 8px;
+      overflow-x: auto; padding-bottom: 3px;
+      scrollbar-width: thin;
+    }
+    .exp-tabs-wrap::-webkit-scrollbar { height: 5px; }
+    .exp-tabs-wrap::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+
+    .exp-tab {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 13px; border-radius: 12px; white-space: nowrap;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      color: var(--text-muted); font-size: 12.5px; font-weight: 800;
+      transition: 0.16s ease; flex-shrink: 0;
+    }
+    .exp-tab:hover { border-color: var(--emerald); color: var(--emerald); }
+    .exp-tab.active {
+      background: linear-gradient(135deg, #059669, #047857);
+      border-color: #059669; color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+    .exp-tab-page {
+      padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      background: rgba(15, 23, 42, 0.08);
+    }
+    html.dark .exp-tab-page { background: rgba(255, 255, 255, 0.1); }
+    .exp-tab.active .exp-tab-page { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+
+    /* =========================================================================
+       4. MAIN LAB WORKSPACE
+    ========================================================================= */
+    main.lab-main { flex: 1; padding: 14px 0 28px; }
+
+    .exp-header-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px 15px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; box-shadow: var(--shadow-sm);
+    }
+    .exp-title-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .page-pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(5, 150, 105, 0.28);
+    }
+    .exp-h1 { font-size: 16px; font-weight: 900; line-height: 1.35; }
+    .nav-step-btns { display: flex; align-items: center; gap: 7px; }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(305px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    .stage-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+    .canvas-card {
+      position: relative;
+      background: #0d1526;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      min-height: 310px;
+      background: #0d1526;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    @media (max-width: 960px) { .canvas-wrap { height: 420px; } }
+    @media (max-width: 600px) { .canvas-wrap { height: 325px; } }
+
+    #lab-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: pointer;
+    }
+    #lab-canvas.dragging { cursor: grabbing; }
+
+    .canvas-hint {
+      position: absolute; top: 10px; right: 10px;
+      padding: 6px 11px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc; font-size: 12px; font-weight: 700;
+      pointer-events: none; max-width: 90%;
+    }
+
+    .canvas-toast {
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      padding: 9px 15px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1.5px solid #34d399;
+      color: #ffffff; font-size: 13px; font-weight: 800;
+      pointer-events: none; text-align: center; max-width: 92%;
+      opacity: 0; transition: opacity 0.2s ease;
+    }
+    .canvas-toast.show { opacity: 1; }
+    .canvas-toast.amber { background: rgba(120, 53, 15, 0.96); border-color: #fbbf24; }
+    .canvas-toast.danger { background: rgba(127, 29, 29, 0.96); border-color: #f87171; }
+
+    /* =========================================================================
+       5. LIVE EQUATION & QUANTITATIVE READOUT BAR
+    ========================================================================= */
+    .formula-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .formula-top {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px;
+    }
+    .eq-box {
+      font-family: ui-monospace, Consolas, "Courier New", monospace;
+      font-size: 14.5px; font-weight: 900; direction: ltr;
+      color: var(--emerald); background: var(--emerald-soft);
+      border: 1px solid rgba(5, 150, 105, 0.26);
+      padding: 6px 13px; border-radius: 10px;
+    }
+    .metrics-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .metric-chip {
+      padding: 5px 10px; border-radius: 9px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .metric-val {
+      font-family: ui-monospace, Consolas, monospace;
+      direction: ltr; color: var(--emerald); font-weight: 900;
+    }
+    .metric-val.amber { color: var(--amber); }
+    .metric-val.blue { color: var(--blue); }
+    .metric-val.rose { color: var(--rose); }
+
+    .obs-box {
+      font-size: 13px; color: var(--text-muted); font-weight: 600;
+      padding-top: 8px; border-top: 1px solid var(--border);
+    }
+    .chaos-banner {
+      padding: 10px 13px; border-radius: 11px;
+      background: var(--rose-soft); border: 1px solid rgba(225, 29, 72, 0.35);
+      color: var(--rose); font-size: 12.5px; font-weight: 800;
+    }
+
+    /* =========================================================================
+       6. CONTROLS SIDEBAR
+    ========================================================================= */
+    .controls-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 15px;
+      display: flex; flex-direction: column; gap: 11px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .panel-title { font-size: 15px; font-weight: 900; }
+
+    .ctrl-stack { display: flex; flex-direction: column; gap: 9px; }
+    .ctrl-box {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 9px 12px; border-radius: 12px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+    .ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 800; }
+    .ctrl-val { font-family: ui-monospace, Consolas, monospace; direction: ltr; color: var(--emerald); font-weight: 900; }
+    input[type="range"] { width: 100%; height: 7px; accent-color: var(--emerald); cursor: pointer; }
+
+    .seg-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg-btn {
+      flex: 1; min-width: 78px; padding: 8px 8px; border-radius: 9px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text-muted); font-size: 12px; font-weight: 800;
+      transition: 0.15s ease;
+    }
+    .seg-btn:hover { border-color: var(--emerald); color: var(--emerald); }
+    .seg-btn.active { background: var(--emerald); border-color: var(--emerald); color: #ffffff; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 13px; border-radius: 11px; font-size: 12.5px; font-weight: 800;
+      transition: 0.15s ease;
+    }
+    .btn-full { width: 100%; padding: 10px 13px; }
+    .btn-emerald { background: var(--emerald); color: #ffffff; }
+    .btn-emerald:hover { background: var(--emerald-hover); }
+    .btn-amber { background: var(--amber); color: #ffffff; }
+    .btn-amber:hover { background: var(--amber-hover); }
+    .btn-blue { background: var(--blue); color: #ffffff; }
+    .btn-blue:hover { background: var(--blue-hover); }
+    .btn-neutral { background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); }
+    .btn-neutral:hover { background: var(--border); }
+
+    .btn-toggle {
+      width: 100%; justify-content: space-between; padding: 9px 12px;
+      border-radius: 11px; background: var(--surface-alt); border: 1px solid var(--border);
+      color: var(--text-muted); font-size: 12.5px; font-weight: 800;
+    }
+    .btn-toggle.on {
+      background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald);
+    }
+
+    .btn-chaos {
+      width: 100%; justify-content: space-between; padding: 11px 13px;
+      border-radius: 12px; font-size: 13px; font-weight: 800;
+      background: var(--rose-soft); border: 1.5px solid rgba(225, 29, 72, 0.35);
+      color: var(--rose); transition: 0.16s ease;
+    }
+    .btn-chaos.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+    .pill-mini { padding: 2px 8px; border-radius: 999px; font-size: 11px; background: rgba(15, 23, 42, 0.12); }
+    .btn-chaos.active .pill-mini { background: rgba(255, 255, 255, 0.24); color: #fff; }
+
+    .tip-box {
+      font-size: 12px; color: var(--text-soft);
+      background: var(--surface-alt); border: 1px dashed var(--border-strong);
+      border-radius: 11px; padding: 9px 11px; line-height: 1.55;
+    }
+
+    /* =========================================================================
+       7. PROJECTOR / CLASSROOM MODE
+    ========================================================================= */
+    body.projector-mode .topbar,
+    body.projector-mode .exp-nav-bar,
+    body.projector-mode .exp-header-card { display: none !important; }
+    body.projector-mode main.lab-main { padding: 10px 0; }
+    body.projector-mode .container { max-width: 100%; padding: 0 12px; }
+    body.projector-mode .canvas-wrap { height: 74vh; }
+
+    .exit-proj-btn {
+      position: fixed; bottom: 16px; left: 16px; z-index: 80;
+      padding: 11px 16px; border-radius: 12px;
+      background: var(--emerald); color: #ffffff;
+      font-size: 13px; font-weight: 800; box-shadow: var(--shadow-lg);
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Exit Classroom/Projector Mode Button -->
+  <button id="exit-proj-btn" class="exit-proj-btn hidden" type="button" onclick="toggleProjector(false)">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    <span>إنهاء وضع القاعة</span>
+  </button>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+            <path d="M24 10h16M27 10v16L13 48a6 6 0 005 9h28a6 6 0 005-9L37 26V10" stroke="#34d399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 42h28l4 7a4 4 0 01-3.5 6H17.5A4 4 0 0114 49l4-7z" fill="#fbbf24" fill-opacity="0.75"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">مختبر الأستاذ عبد العزيز طُهماز</div>
+          <div class="unit-badge">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v5.5L5.2 18.2A2 2 0 007 21h10a2 2 0 001.8-2.8L14 8.5V3"/></svg>
+            <span>الوحدة الرابعة: الكيمياء اللاعضوية — الصف التاسع (9 تجارب تفاعلية)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-tools">
+        <button id="sound-btn" class="tool-btn active-sound" type="button" onclick="toggleSound()" aria-label="تشغيل أو كتم الصوت">
+          <svg id="ico-vol-on" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07m2.83-9.9a9 9 0 010 12.73"/></svg>
+          <svg id="ico-vol-off" class="hidden" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm11 4l-6 6m0-6l6 6"/></svg>
+          <span id="sound-lbl">الصوت مفعّل</span>
+        </button>
+
+        <button class="tool-btn" type="button" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري">
+          <svg id="ico-moon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+          <svg id="ico-sun" class="hidden" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <span id="theme-lbl">الوضع الليلي</span>
+        </button>
+
+        <button class="tool-btn" type="button" onclick="toggleProjector(true)">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
+          <span>وضع القاعة</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HORIZONTAL SCROLLABLE EXPERIMENT TABS -->
+  <nav class="exp-nav-bar" aria-label="تجارب الوحدة الرابعة">
+    <div class="container">
+      <div id="exp-tabs" class="exp-tabs-wrap"></div>
+    </div>
+  </nav>
+
+  <!-- MAIN LAB WORKSPACE -->
+  <main class="lab-main">
+    <div class="container">
+      <div class="exp-header-card">
+        <div class="exp-title-row">
+          <span id="exp-page" class="page-pill">ص 110</span>
+          <h1 id="exp-title" class="exp-h1"></h1>
+        </div>
+        <div class="nav-step-btns">
+          <button class="btn btn-neutral" type="button" onclick="stepExp(-1)">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            <span>السابقة</span>
+          </button>
+          <button class="btn btn-emerald" type="button" onclick="stepExp(1)">
+            <span>التالية</span>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- STAGE COLUMN -->
+        <section class="stage-col">
+          <div class="canvas-card">
+            <div id="canvas-wrap" class="canvas-wrap">
+              <canvas id="lab-canvas"></canvas>
+              <div id="canvas-hint" class="canvas-hint"></div>
+              <div id="canvas-toast" class="canvas-toast"></div>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-top">
+              <div id="eq-box" class="eq-box">C = m / V</div>
+              <div id="metrics-row" class="metrics-row"></div>
+            </div>
+            <div id="obs-box" class="obs-box"></div>
+            <div id="chaos-banner" class="chaos-banner hidden"></div>
+          </div>
+        </section>
+
+        <!-- CONTROLS SIDEBAR -->
+        <aside class="controls-card">
+          <div class="panel-head">
+            <h2 class="panel-title">أدوات التحكم والتفاعل</h2>
+            <button class="btn btn-neutral" style="padding:5px 10px;font-size:12px;" type="button" onclick="resetCurrent()">↺ إعادة ضبط</button>
+          </div>
+          <div id="controls-panel" class="ctrl-stack"></div>
+          <button id="chaos-btn" class="btn-chaos" type="button" onclick="toggleChaos()">
+            <span>⚡ وضع التخريب (Chaos Mode)</span>
+            <span id="chaos-pill" class="pill-mini">متوقف</span>
+          </button>
+          <div id="tip-box" class="tip-box"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* =========================================================================
+       1. PROCEDURAL WEB AUDIO ENGINE (UNLOCKED ON FIRST USER GESTURE)
+    ========================================================================= */
+    const Sound = (function () {
+      let ac = null, enabled = true;
+      let fizzSrc = null, fizzFlt = null, fizzGain = null;
+      let sizzleSrc = null, sizzleFlt = null, sizzleGain = null;
+      let humOsc = null, humGain = null;
+
+      function unlock() {
+        if (!enabled) return null;
+        try {
+          if (!ac) {
+            const Ctor = window.AudioContext || window.webkitAudioContext;
+            if (!Ctor) return null;
+            ac = new Ctor();
+          }
+          if (ac.state === 'suspended') ac.resume().catch(function () {});
+
+          if (!fizzSrc) {
+            const len = Math.floor(ac.sampleRate * 1.5);
+            const buf = ac.createBuffer(1, len, ac.sampleRate);
+            const d = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (Math.random() > 0.85 ? 1 : 0.28);
+            fizzSrc = ac.createBufferSource(); fizzSrc.buffer = buf; fizzSrc.loop = true;
+            fizzFlt = ac.createBiquadFilter(); fizzFlt.type = 'bandpass'; fizzFlt.frequency.value = 2600; fizzFlt.Q.value = 1.2;
+            fizzGain = ac.createGain(); fizzGain.gain.value = 0;
+            fizzSrc.connect(fizzFlt); fizzFlt.connect(fizzGain); fizzGain.connect(ac.destination);
+            fizzSrc.start();
+          }
+
+          if (!sizzleSrc) {
+            const len = Math.floor(ac.sampleRate * 1.5);
+            const buf = ac.createBuffer(1, len, ac.sampleRate);
+            const d = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1);
+            sizzleSrc = ac.createBufferSource(); sizzleSrc.buffer = buf; sizzleSrc.loop = true;
+            sizzleFlt = ac.createBiquadFilter(); sizzleFlt.type = 'bandpass'; sizzleFlt.frequency.value = 520; sizzleFlt.Q.value = 0.8;
+            sizzleGain = ac.createGain(); sizzleGain.gain.value = 0;
+            sizzleSrc.connect(sizzleFlt); sizzleFlt.connect(sizzleGain); sizzleGain.connect(ac.destination);
+            sizzleSrc.start();
+          }
+
+          if (!humOsc) {
+            humOsc = ac.createOscillator();
+            const lp = ac.createBiquadFilter();
+            humGain = ac.createGain();
+            humOsc.type = 'sawtooth'; humOsc.frequency.value = 60;
+            lp.type = 'lowpass'; lp.frequency.value = 210;
+            humGain.gain.value = 0;
+            humOsc.connect(lp); lp.connect(humGain); humGain.connect(ac.destination);
+            humOsc.start();
+          }
+          return ac;
+        } catch (e) { return null; }
+      }
+
+      function silenceAll() {
+        try {
+          if (!ac) return;
+          const t = ac.currentTime;
+          if (fizzGain) fizzGain.gain.setTargetAtTime(0, t, 0.05);
+          if (sizzleGain) sizzleGain.gain.setTargetAtTime(0, t, 0.05);
+          if (humGain) humGain.gain.setTargetAtTime(0, t, 0.05);
+        } catch (e) {}
+      }
+
+      function setFizz(level) {
+        if (!enabled || !ac || !fizzGain) return;
+        try {
+          const lv = Math.max(0, Math.min(1, level));
+          fizzFlt.frequency.setTargetAtTime(2000 + lv * 2200, ac.currentTime, 0.06);
+          fizzGain.gain.setTargetAtTime(lv > 0.02 ? lv * 0.1 : 0, ac.currentTime, 0.06);
+        } catch (e) {}
+      }
+
+      function setSizzle(level) {
+        if (!enabled || !ac || !sizzleGain) return;
+        try {
+          const lv = Math.max(0, Math.min(1, level));
+          sizzleFlt.frequency.setTargetAtTime(360 + lv * 900, ac.currentTime, 0.06);
+          sizzleGain.gain.setTargetAtTime(lv > 0.02 ? lv * 0.09 : 0, ac.currentTime, 0.06);
+        } catch (e) {}
+      }
+
+      function setHum(level) {
+        if (!enabled || !ac || !humGain) return;
+        try {
+          const lv = Math.max(0, Math.min(1, level));
+          humOsc.frequency.setTargetAtTime(55 + lv * 50, ac.currentTime, 0.05);
+          humGain.gain.setTargetAtTime(lv > 0.02 ? lv * 0.05 : 0, ac.currentTime, 0.05);
+        } catch (e) {}
+      }
+
+      function click(pitch) {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(pitch || 780, t);
+          o.frequency.exponentialRampToValueAtTime(190, t + 0.035);
+          g.gain.setValueAtTime(0.11, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+          o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.045);
+        } catch (e) {}
+      }
+
+      function clink() {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+          const hz = 1950 + Math.random() * 900;
+          o.type = 'sine'; o.frequency.setValueAtTime(hz, t);
+          g.gain.setValueAtTime(0.09, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+          o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.15);
+        } catch (e) {}
+      }
+
+      function drop(pitchScale) {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+          const base = 460 * (pitchScale || 1);
+          o.type = 'sine'; o.frequency.setValueAtTime(base, t); o.frequency.exponentialRampToValueAtTime(base * 2.3, t + 0.075);
+          g.gain.setValueAtTime(0.11, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+          o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.1);
+        } catch (e) {}
+      }
+
+      function pour() {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime;
+          const len = Math.floor(c.sampleRate * 0.45);
+          const buf = c.createBuffer(1, len, c.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+          const src = c.createBufferSource(); src.buffer = buf;
+          const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 2.0;
+          bp.frequency.setValueAtTime(600, t); bp.frequency.linearRampToValueAtTime(1400, t + 0.42);
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.01, t); g.gain.linearRampToValueAtTime(0.16, t + 0.1); g.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+          src.connect(bp); bp.connect(g); g.connect(c.destination); src.start(t);
+        } catch (e) {}
+      }
+
+      function pop(loud) {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime, o = c.createOscillator(), og = c.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(loud ? 320 : 380, t);
+          o.frequency.exponentialRampToValueAtTime(42, t + 0.18);
+          og.gain.setValueAtTime(loud ? 0.5 : 0.34, t);
+          og.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+          o.connect(og); og.connect(c.destination); o.start(t); o.stop(t + 0.21);
+
+          const len = Math.floor(c.sampleRate * 0.24);
+          const buf = c.createBuffer(1, len, c.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.05));
+          const src = c.createBufferSource(); src.buffer = buf;
+          const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800;
+          const ng = c.createGain();
+          ng.gain.setValueAtTime(loud ? 0.45 : 0.28, t);
+          ng.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+          src.connect(lp); lp.connect(ng); ng.connect(c.destination); src.start(t);
+        } catch (e) {}
+      }
+
+      function whoosh() {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime, len = Math.floor(c.sampleRate * 0.48);
+          const buf = c.createBuffer(1, len, c.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+          const src = c.createBufferSource(); src.buffer = buf;
+          const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.4;
+          bp.frequency.setValueAtTime(320, t); bp.frequency.exponentialRampToValueAtTime(1700, t + 0.14); bp.frequency.exponentialRampToValueAtTime(380, t + 0.46);
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.01, t); g.gain.linearRampToValueAtTime(0.28, t + 0.09); g.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
+          src.connect(bp); bp.connect(g); g.connect(c.destination); src.start(t);
+        } catch (e) {}
+      }
+
+      function crack() {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime, len = Math.floor(c.sampleRate * 0.3);
+          const buf = c.createBuffer(1, len, c.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.04));
+          const src = c.createBufferSource(); src.buffer = buf;
+          const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1600;
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.38, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+          src.connect(hp); hp.connect(g); g.connect(c.destination); src.start(t);
+        } catch (e) {}
+      }
+
+      function chime() {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime;
+          [523.25, 659.25, 783.99].forEach(function (hz, idx) {
+            const o = c.createOscillator(), g = c.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(hz, t + idx * 0.08);
+            g.gain.setValueAtTime(0.11, t + idx * 0.08); g.gain.exponentialRampToValueAtTime(0.001, t + idx * 0.08 + 0.38);
+            o.connect(g); g.connect(c.destination); o.start(t + idx * 0.08); o.stop(t + idx * 0.08 + 0.4);
+          });
+        } catch (e) {}
+      }
+
+      return {
+        unlock, silenceAll, setFizz, setSizzle, setHum,
+        click, clink, drop, pour, pop, whoosh, crack, chime,
+        setEnabled(v) { enabled = !!v; if (!enabled) silenceAll(); },
+        isEnabled() { return enabled; }
+      };
+    })();
+
+    /* =========================================================================
+       2. HIGH-DPI CANVAS & REALISTIC CHEMISTRY GLASSWARE RENDERING HELPERS
+    ========================================================================= */
+    const canvas = document.getElementById('lab-canvas');
+    const cWrap = document.getElementById('canvas-wrap');
+    const ctx = canvas.getContext('2d');
+    const VW = 960, VH = 540;
+    let cw = 800, ch = 480, vScale = 0.8, vOx = 0, vOy = 0;
+
+    function resizeCanvas() {
+      const r = cWrap ? cWrap.getBoundingClientRect() : null;
+      cw = (r && r.width > 40) ? r.width : 800;
+      ch = (r && r.height > 40) ? r.height : 480;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      vScale = Math.min(cw / VW, ch / VH);
+      vOx = (cw - VW * vScale) * 0.5;
+      vOy = (ch - VH * vScale) * 0.5;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    if (typeof ResizeObserver !== 'undefined' && cWrap) {
+      try { new ResizeObserver(resizeCanvas).observe(cWrap); } catch (e) {}
+    }
+
+    function toVirtual(clientX, clientY) {
+      const r = canvas.getBoundingClientRect();
+      return { x: (clientX - r.left - vOx) / vScale, y: (clientY - r.top - vOy) / vScale };
+    }
+
+    function drawRoundRect(c, x, y, w, h, r) {
+      const rad = Math.max(0, Math.min(r, w * 0.5, h * 0.5));
+      c.beginPath();
+      c.moveTo(x + rad, y);
+      c.lineTo(x + w - rad, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + rad);
+      c.lineTo(x + w, y + h - rad);
+      c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      c.lineTo(x + rad, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - rad);
+      c.lineTo(x, y + rad);
+      c.quadraticCurveTo(x, y, x + rad, y);
+      c.closePath();
+    }
+
+    function drawLabBench(c) {
+      const bg = c.createRadialGradient(VW * 0.5, VH * 0.22, 30, VW * 0.5, VH * 0.5, VW * 0.78);
+      bg.addColorStop(0, '#1e2c48');
+      bg.addColorStop(0.62, '#10192d');
+      bg.addColorStop(1, '#070b14');
+      c.fillStyle = bg;
+      c.fillRect(0, 0, VW, VH);
+
+      c.strokeStyle = 'rgba(148,163,184,0.045)'; c.lineWidth = 1;
+      for (let x = 0; x < VW; x += 40) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, VH); c.stroke(); }
+      for (let y = 0; y < VH; y += 40) { c.beginPath(); c.moveTo(0, y); c.lineTo(VW, y); c.stroke(); }
+
+      const by = VH - 62;
+      const wg = c.createLinearGradient(0, by, 0, VH);
+      wg.addColorStop(0, '#3a2a1e'); wg.addColorStop(0.18, '#4a3525');
+      wg.addColorStop(0.65, '#291d14'); wg.addColorStop(1, '#140e0a');
+      c.fillStyle = wg; c.fillRect(0, by, VW, 62);
+      c.fillStyle = 'rgba(255,228,196,0.18)'; c.fillRect(0, by, VW, 2);
+    }
+
+    function drawBeaker(c, x, y, w, h, levelFrac, liqCol, sec, label) {
+      c.save();
+      // Shadow
+      c.fillStyle = 'rgba(0,0,0,0.38)';
+      c.beginPath(); c.ellipse(x + w / 2, y + h + 4, w * 0.52, 8, 0, 0, Math.PI * 2); c.fill();
+
+      // Liquid
+      if (levelFrac > 0.01) {
+        const lh = Math.min(h - 14, h * levelFrac);
+        const ly = y + h - lh;
+        c.fillStyle = liqCol;
+        c.beginPath();
+        c.moveTo(x + 4, ly);
+        for (let px = x + 4; px <= x + w - 4; px += 10) {
+          c.lineTo(px, ly + Math.sin(px * 0.06 + (sec || 0) * 3) * 1.3);
+        }
+        c.lineTo(x + w - 4, y + h - 4);
+        c.lineTo(x + 4, y + h - 4);
+        c.closePath();
+        c.fill();
+
+        // Meniscus highlight
+        c.strokeStyle = 'rgba(255,255,255,0.48)'; c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(x + 4, ly);
+        c.quadraticCurveTo(x + w / 2, ly + 5, x + w - 4, ly);
+        c.stroke();
+      }
+
+      // Glass walls & pouring lip
+      c.strokeStyle = 'rgba(226,232,240,0.72)'; c.lineWidth = 3.2;
+      c.beginPath();
+      c.moveTo(x - 7, y);
+      c.lineTo(x, y + 8);
+      c.lineTo(x, y + h - 8);
+      c.quadraticCurveTo(x, y + h, x + 8, y + h);
+      c.lineTo(x + w - 8, y + h);
+      c.quadraticCurveTo(x + w, y + h, x + w, y + h - 8);
+      c.lineTo(x + w, y + 8);
+      c.lineTo(x + w + 5, y);
+      c.stroke();
+
+      // Graduation ticks
+      c.strokeStyle = 'rgba(248,250,252,0.45)'; c.lineWidth = 1.3;
+      for (let i = 1; i <= 4; i++) {
+        const ty = y + h - (i / 5) * h;
+        c.beginPath(); c.moveTo(x + w - 16, ty); c.lineTo(x + w - 4, ty); c.stroke();
+      }
+
+      // Specular glass glare
+      c.fillStyle = 'rgba(255,255,255,0.13)';
+      c.fillRect(x + 10, y + 12, 11, h - 22);
+
+      if (label) {
+        c.fillStyle = '#e2e8f0'; c.font = 'bold 12.5px Tahoma, sans-serif'; c.textAlign = 'center';
+        c.fillText(label, x + w / 2, y + h + 22);
+      }
+      c.restore();
+    }
+
+    function drawTestTube(c, x, y, w, h, levelFrac, liqCol, label) {
+      c.save();
+      const r = w / 2;
+      if (levelFrac > 0.01) {
+        const lh = Math.min(h - 14, h * levelFrac);
+        const ly = y + h - lh;
+        c.save();
+        c.beginPath();
+        c.moveTo(x + 2, y);
+        c.lineTo(x + 2, y + h - r);
+        c.arc(x + r, y + h - r, r - 2, Math.PI, 0, true);
+        c.lineTo(x + w - 2, y);
+        c.closePath();
+        c.clip();
+        c.fillStyle = liqCol;
+        c.fillRect(x, ly, w, lh + 4);
+        c.strokeStyle = 'rgba(255,255,255,0.5)'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(x + 2, ly); c.quadraticCurveTo(x + r, ly + 4, x + w - 2, ly); c.stroke();
+        c.restore();
+      }
+      // Glass rim & outline
+      c.strokeStyle = 'rgba(226,232,240,0.75)'; c.lineWidth = 2.8;
+      c.beginPath();
+      c.moveTo(x - 4, y);
+      c.lineTo(x, y + 4);
+      c.lineTo(x, y + h - r);
+      c.arc(x + r, y + h - r, r, Math.PI, 0, true);
+      c.lineTo(x + w, y + 4);
+      c.lineTo(x + w + 4, y);
+      c.stroke();
+
+      c.fillStyle = 'rgba(255,255,255,0.16)';
+      c.fillRect(x + 5, y + 10, 5, h - r - 12);
+
+      if (label) {
+        c.fillStyle = '#e2e8f0'; c.font = 'bold 12px Tahoma, sans-serif'; c.textAlign = 'center';
+        c.fillText(label, x + r, y + h + 20);
+      }
+      c.restore();
+    }
+
+    function drawBunsenBurner(c, cx, baseY, heatFrac, sec) {
+      c.save();
+      // Cast iron base
+      c.fillStyle = '#334155'; c.strokeStyle = '#64748b'; c.lineWidth = 2;
+      drawRoundRect(c, cx - 44, baseY - 14, 88, 14, 5); c.fill(); c.stroke();
+      // Brass chimney tube
+      const bg = c.createLinearGradient(cx - 10, 0, cx + 10, 0);
+      bg.addColorStop(0, '#78350f'); bg.addColorStop(0.5, '#fbbf24'); bg.addColorStop(1, '#451a03');
+      c.fillStyle = bg;
+      drawRoundRect(c, cx - 10, baseY - 82, 20, 70, 3); c.fill();
+
+      // Flickering flame
+      if (heatFrac > 0.05) {
+        const fh = (36 + heatFrac * 60) + Math.sin(sec * 24) * 5;
+        const fw = 12 + heatFrac * 12;
+        const sway = Math.sin(sec * 19) * 3;
+        const fy = baseY - 82;
+
+        const halo = c.createRadialGradient(cx, fy - fh * 0.4, 4, cx, fy - fh * 0.4, fh * 1.4);
+        halo.addColorStop(0, 'rgba(56, 189, 248, 0.35)');
+        halo.addColorStop(0.5, 'rgba(249, 115, 22, 0.25)');
+        halo.addColorStop(1, 'rgba(249, 115, 22, 0)');
+        c.fillStyle = halo; c.beginPath(); c.arc(cx, fy - fh * 0.4, fh * 1.4, 0, Math.PI * 2); c.fill();
+
+        // Outer orange/blue flame
+        c.fillStyle = heatFrac > 0.65 ? 'rgba(56, 189, 248, 0.82)' : 'rgba(249, 115, 22, 0.85)';
+        c.beginPath();
+        c.moveTo(cx - fw, fy);
+        c.quadraticCurveTo(cx - fw, fy - fh * 0.6, cx + sway, fy - fh);
+        c.quadraticCurveTo(cx + fw, fy - fh * 0.6, cx + fw, fy);
+        c.closePath(); c.fill();
+
+        // Inner bright core
+        c.fillStyle = '#e0f2fe';
+        c.beginPath();
+        c.moveTo(cx - fw * 0.45, fy);
+        c.quadraticCurveTo(cx - fw * 0.3, fy - fh * 0.35, cx + sway * 0.4, fy - fh * 0.58);
+        c.quadraticCurveTo(cx + fw * 0.3, fy - fh * 0.35, cx + fw * 0.45, fy);
+        c.closePath(); c.fill();
+      }
+      c.restore();
+    }
+
+    function drawLitSplint(c, x, y, flare, sec) {
+      c.save(); c.translate(x, y);
+      c.strokeStyle = '#b45309'; c.lineWidth = 6; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(-42, 22); c.lineTo(40, -32); c.stroke();
+      c.fillStyle = '#1c1917'; c.beginPath(); c.arc(40, -32, 4, 0, Math.PI * 2); c.fill();
+      const fl = 1 + (flare || 0) * 1.5;
+      const fx = 42, fy = -34, sway = Math.sin(sec * 22) * 2.5;
+      const fh = (22 + Math.sin(sec * 17) * 3) * fl, fw = (8.5 + Math.cos(sec * 19) * 1.2) * fl;
+      const halo = c.createRadialGradient(fx, fy - fh * 0.4, 2, fx, fy - fh * 0.4, fh * 1.7);
+      halo.addColorStop(0, `rgba(254,240,138,${Math.min(0.9, 0.55 * fl)})`);
+      halo.addColorStop(1, 'rgba(249,115,22,0)');
+      c.fillStyle = halo; c.beginPath(); c.arc(fx, fy - fh * 0.4, fh * 1.7, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#f97316';
+      c.beginPath(); c.moveTo(fx - fw, fy); c.quadraticCurveTo(fx - fw, fy - fh * 0.6, fx + sway, fy - fh); c.quadraticCurveTo(fx + fw, fy - fh * 0.6, fx + fw, fy); c.closePath(); c.fill();
+      c.fillStyle = '#fef9c3';
+      c.beginPath(); c.moveTo(fx - fw * 0.5, fy); c.quadraticCurveTo(fx - fw * 0.35, fy - fh * 0.4, fx + sway * 0.5, fy - fh * 0.65); c.quadraticCurveTo(fx + fw * 0.35, fy - fh * 0.4, fx + fw * 0.5, fy); c.closePath(); c.fill();
+      c.restore();
+    }
+
+    let toastTimer = null;
+    function showCanvasToast(msg, type, ms) {
+      const el = document.getElementById('canvas-toast');
+      el.textContent = msg;
+      el.className = 'canvas-toast show ' + (type || '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.remove('show'); }, ms || 3400);
+    }
+
+    /* =========================================================================
+       3. ALL 9 ULTRA-REALISTIC INORGANIC CHEMISTRY EXPERIMENTS
+    ========================================================================= */
+    const EXPERIMENTS = [
+
+      /* -----------------------------------------------------------------------
+         EXP 1: تحضير محلول ودراسة مفهوم تركيز المحلول — ص 110
+      ----------------------------------------------------------------------- */
+      {
+        id: 'u4_conc',
+        page: 'ص 110',
+        short: 'تركيز المحلول',
+        title: 'تحضير محلول ودراسة مفهوم تركيز المحلول (C = m / V)',
+        hint: '🥄 اضغط على الملعقة لإضافة المذاب، ثم اسحب قضيب التحريك الزجاجي داخل الكأس لإذابته',
+        tip: 'التركيز الغرامي C = m / V يزداد بزيادة كتلة المذاب m أو بنقصان حجم المذيب V. عند تجاوز حد الإشباع يترسب الفائض غير المنحل في قعر الكأس.',
+        init() {
+          return {
+            solute: 'cuso4', // 'cuso4' (blue, M=159.5, sat=220 g/L) | 'nacl' (clear, M=58.5, sat=360 g/L)
+            V: 0.5,          // Liters (0.1 .. 1.0)
+            mAdded: 25,      // grams added
+            mDissolved: 25,  // grams currently dissolved
+            rodX: 480,
+            rodDrag: false,
+            stirVel: 0,
+            falling: [],
+            swirl: [],
+            frozen: false,
+            crystalAlpha: 0
+          };
+        },
+        controls(s) {
+          return [
+            { type: 'seg', key: 'solute', label: 'المادة المذابة', options: [
+              { value: 'cuso4', label: 'كبريتات النحاس CuSO₄ (أزرق)' },
+              { value: 'nacl', label: 'ملح الطعام NaCl (شفاف)' }
+            ]},
+            { type: 'range', key: 'V', label: 'حجم الماء المذيب (V)', min: 0.1, max: 1.0, step: 0.1, unit: 'L' },
+            { type: 'btn', action: 'addSalt', label: '🥄 إضافة +15 g من المذاب', cls: 'btn-emerald' },
+            { type: 'btn', action: 'stirNow', label: '🌀 تحريك المحلول بالقضيب الزجاجي', cls: 'btn-blue' }
+          ];
+        },
+        onAction(s, act) {
+          if (act === 'addSalt' && !s.frozen) {
+            s.mAdded = Math.min(400, s.mAdded + 15);
+            Sound.drop(1.2);
+            for (let i = 0; i < 18; i++) {
+              s.falling.push({ x: 460 + (Math.random() - 0.5) * 44, y: 120 + Math.random() * 25, vy: 110 + Math.random() * 90 });
+            }
+          } else if (act === 'stirNow' && !s.frozen) {
+            s.stirVel = 1.6;
+            Sound.clink();
+          }
+        },
+        onChaosToggle(s) {
+          if (s.chaos) {
+            s.mAdded = 650; s.frozen = true; s.crystalAlpha = 0.05;
+            Sound.crack();
+            showCanvasToast('❄️ محلول فوق مشبع! تبلور فوري حوّل الكأس بأكملها إلى كتلة بلورية متصدعة!', 'danger', 4200);
+          } else {
+            s.frozen = false; s.crystalAlpha = 0; s.mAdded = 30; s.mDissolved = 30;
+          }
+        },
+        onPointerDown(s, pt) {
+          if (s.frozen) return false;
+          // Click shaker/spoon at top
+          if (pt.x > 400 && pt.x < 560 && pt.y > 45 && pt.y < 130) {
+            this.onAction(s, 'addSalt'); return true;
+          }
+          // Grab glass stirring rod
+          if (Math.abs(pt.x - s.rodX) < 38 && pt.y > 140 && pt.y < 450) {
+            s.rodDrag = true; return true;
+          }
+          return false;
+        },
+        onPointerMove(s, pt) {
+          if (!s.rodDrag || s.frozen) return;
+          const prev = s.rodX;
+          s.rodX = Math.max(385, Math.min(575, pt.x));
+          s.stirVel = Math.min(2.2, s.stirVel + Math.abs(s.rodX - prev) * 0.045);
+          if (Math.abs(s.rodX - prev) > 12) Sound.clink();
+        },
+        onPointerUp(s) { s.rodDrag = false; },
+        update(s, dt) {
+          const satLimit = (s.solute === 'cuso4' ? 220 : 360) * s.V;
+          if (s.frozen) {
+            s.crystalAlpha = Math.min(1, s.crystalAlpha + dt * 1.4);
+            return;
+          }
+          // Dissolving dynamics (faster when stirring)
+          const targetDissolved = Math.min(s.mAdded, satLimit);
+          const rate = 12 + s.stirVel * 95;
+          if (s.mDissolved < targetDissolved) {
+            s.mDissolved = Math.min(targetDissolved, s.mDissolved + rate * dt);
+          } else if (s.mDissolved > targetDissolved) {
+            s.mDissolved = Math.max(targetDissolved, s.mDissolved - 40 * dt);
+          }
+          s.stirVel = Math.max(0, s.stirVel - dt * 1.3);
+          if (!s.rodDrag && s.stirVel > 0.1) {
+            s.rodX = 480 + Math.sin(performance.now() * 0.018) * 58 * Math.min(1, s.stirVel);
+          }
+          s.falling = s.falling.filter(p => { p.y += p.vy * dt; return p.y < 448; });
+        },
+        draw(c, s, vw, vh, sec) {
+          drawLabBench(c);
+          const bx = 355, by = 185, bw = 250, bh = 285;
+          const level = 0.2 + s.V * 0.68;
+          const satConc = s.solute === 'cuso4' ? 220 : 360;
+          const conc = s.mDissolved / s.V;
+          const intensity = Math.min(1, conc / satConc);
+          const liqCol = s.solute === 'cuso4'
+            ? `rgba(${Math.round(56 - intensity * 45)}, ${Math.round(189 - intensity * 100)}, 248, ${0.22 + intensity * 0.66})`
+            : `rgba(186, 230, 253, ${0.18 + intensity * 0.16})`;
+
+          // Top Shaker / Spoon
+          c.save();
+          c.fillStyle = '#334155'; c.strokeStyle = '#94a3b8'; c.lineWidth = 2;
+          drawRoundRect(c, 425, 58, 110, 44, 10); c.fill(); c.stroke();
+          c.fillStyle = s.solute === 'cuso4' ? '#38bdf8' : '#f8fafc';
+          c.font = 'bold 12px Tahoma, sans-serif'; c.textAlign = 'center';
+          c.fillText('🥄 انقر للإضافة', 480, 84);
+          c.restore();
+
+          // Falling solute grains
+          s.falling.forEach(p => {
+            c.fillStyle = s.solute === 'cuso4' ? '#38bdf8' : '#ffffff';
+            c.fillRect(p.x, p.y, 4, 4);
+          });
+
+          // Glass Stirring Rod inside beaker
+          c.save();
+          c.strokeStyle = 'rgba(226, 232, 240, 0.85)'; c.lineWidth = 9; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(s.rodX - 10, 128); c.lineTo(s.rodX + 10, 456); c.stroke();
+          c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 2.5;
+          c.beginPath(); c.moveTo(s.rodX - 11, 134); c.lineTo(s.rodX + 8, 450); c.stroke();
+          c.restore();
+
+          // Beaker & liquid
+          drawBeaker(c, bx, by, bw, bh, level, liqCol, sec, 'كأس التحضير (V = ' + s.V.toFixed(1) + ' L)');
+
+          // Undissolved sediment pile at bottom
+          const undissolved = Math.max(0, s.mAdded - s.mDissolved);
+          if (undissolved > 1 && !s.frozen) {
+            const ph = Math.min(44, 6 + undissolved * 0.25);
+            c.fillStyle = s.solute === 'cuso4' ? '#0284c7' : '#e2e8f0';
+            c.beginPath();
+            c.moveTo(bx + 12, by + bh - 4);
+            c.quadraticCurveTo(bx + bw / 2, by + bh - 4 - ph * 1.6, bx + bw - 12, by + bh - 4);
+            c.closePath(); c.fill();
+          }
+
+          // Chaos Mode: Solid Glowing Crystal Block
+          if (s.frozen) {
+            c.save();
+            c.globalAlpha = s.crystalAlpha;
+            c.fillStyle = '#0284c7';
+            drawRoundRect(c, bx + 6, by + 65, bw - 12, bh - 70, 8); c.fill();
+            // Crystal facets & cracks
+            c.strokeStyle = '#bae6fd'; c.lineWidth = 2.5;
+            for (let k = 0; k < 10; k++) {
+              c.beginPath();
+              c.moveTo(bx + 20 + k * 22, by + 70);
+              c.lineTo(bx + 50 + ((k * 37) % 180), by + 260);
+              c.stroke();
+            }
+            c.restore();
+          }
+
+          // Side Concentration Meter Card
+          c.fillStyle = 'rgba(15,23,42,0.88)'; c.strokeStyle = '#34d399'; c.lineWidth = 1.8;
+          drawRoundRect(c, 668, 170, 232, 165, 14); c.fill(); c.stroke();
+          c.fillStyle = '#94a3b8'; c.font = 'bold 12.5px Tahoma, sans-serif'; c.textAlign = 'center';
+          c.fillText('حالة المحلول الآن', 784, 200);
+          const status = s.frozen ? 'فوق مشبع (متبلور!)'
+            : (undissolved > 1 ? 'محلول مشبع + راسب' : (intensity > 0.55 ? 'محلول مركز' : 'محلول ممدد'));
+          c.fillStyle = undissolved > 1 || s.frozen ? '#fbbf24' : '#34d399';
+          c.font = '900 17px Tahoma, sans-serif';
+          c.fillText(status, 784, 238);
+          c.fillStyle = '#e2e8f0'; c.font = 'bold 13px monospace';
+          c.fillText(`m(منحل) = ${s.mDissolved.toFixed(1)} g`, 784, 276);
+          c.fillText(`m(غير منحل) = ${undissolved.toFixed(1)} g`, 784, 306);
+        },
+        info(s) {
+          const M = s.solute === 'cuso4' ? 159.5 : 58.5;
+          const C = s.mDissolved / s.V;
+          const CM = (s.mDissolved / M) / s.V;
+          return {
+            eq: `C = m/V = ${C.toFixed(1)} g/L   |   C_M = n/V = ${CM.toFixed(2)} mol/L`,
+            metrics: [
+              { label: 'التركيز الغرامي C', val: C.toFixed(1) + ' g/L' },
+              { label: 'التركيز المولي C_M', val: CM.toFixed(2) + ' mol/L', cls: 'amber' },
+              { label: 'الحجم V', val: s.V.toFixed(1) + ' L', cls: 'blue' }
+            ],
+            obs: s.mAdded > s.mDissolved + 1
+              ? 'وصل المحلول إلى حد الإشباع! تترسب البلورات الزائدة غير المنحلة في قعر الكأس.'
+              : 'كلما زادت كتلة المادة المنحلة في الحجم نفسه ازداد تركيز المحلول (ويزداد عمق اللون الأزرق في محلول CuSO₄).',
+            chaos: 'تبلور فوري لمحلول فوق مشبع حوّل كامل محتوى الكأس إلى كتلة بلورية صلبة متصدعة!'
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 2: تفاعلات الاتحاد — ص 133
+      ----------------------------------------------------------------------- */
+      {
+        id: 'u4_synth',
+        page: 'ص 133',
+        short: 'تفاعلات الاتحاد',
+        title: 'تفاعلات الاتحاد (احتراق المغنيزيوم Mg + O₂ وتسخين Fe + S)',
+        hint: '🔥 اسحب شريط المغنيزيوم نحو اللهب لإشعاله، أو بدّل لتجربة الحديد والكبريت واختبر المغناطيس!',
+        tip: 'تفاعل الاتحاد هو اتحاد مادتين أو أكثر لتكوين مادة جديدة واحدة تختلف بخواصها (كبريتيد الحديد FeS لا ينجذب للمغناطيس بعكس برادة الحديد Fe).',
+        init() {
+          return {
+            mode: 'mg', // 'mg' | 'fes'
+            burnerOn: true,
+            // Mg mode
+            tongX: 680, tongY: 220, dragging: false,
+            mgBurning: false, mgBurnProg: 0, flash: 0, sparks: [], smoke: [], ashPile: 0,
+            // Fe+S mode
+            heatProg: 0, reacted: false,
+            magX: 720, magY: 270, magDrag: false,
+            tubeCracked: false
+          };
+        },
+        controls(s) {
+          const list = [
+            { type: 'seg', key: 'mode', label: 'اختيار تفاعل الاتحاد', options: [
+              { value: 'mg', label: 'احتراق المغنيزيوم (2Mg + O₂)' },
+              { value: 'fes', label: 'الحديد والكبريت (Fe + S)' }
+            ]},
+            { type: 'toggle', key: 'burnerOn', label: '🔥 تشغيل موقد بنسن' }
+          ];
+          if (s.mode === 'mg') {
+            list.push({ type: 'btn', action: 'igniteMg', label: '✨ تقريب الشريط للهب وإشعاله', cls: 'btn-amber' });
+          } else {
+            list.push({ type: 'btn', action: 'testMag', label: '🧲 تقريب المغناطيس لاختبار الجذب', cls: 'btn-blue' });
+          }
+          return list;
+        },
+        onAction(s, act) {
+          if (act === 'igniteMg') {
+            s.burnerOn = true; s.tongX = 480; s.tongY = 275;
+            if (!s.mgBurning && s.mgBurnProg < 1) { s.mgBurning = true; Sound.whoosh(); }
+          } else if (act === 'testMag') {
+            s.magX = 560; s.magY = 265;
+            Sound.click(520);
+            showCanvasToast(s.reacted
+              ? '❌ لا ينجذب كبريتيد الحديد FeS للمغناطيس لأنه مركب جديد!'
+              : '✅ تنجذب برادة الحديد Fe بقوة نحو المغناطيس قبل التسخين!', s.reacted ? 'amber' : '', 3000);
+          }
+        },
+        onChaosToggle(s) {
+          if (s.chaos) {
+            s.burnerOn = true;
+            if (s.mode === 'mg') { s.mgBurning = true; s.flash = 1.0; Sound.pop(true); }
+            else { s.tubeCracked = true; s.heatProg = 1; s.reacted = true; Sound.crack(); }
+            showCanvasToast('💥 تسخين حراري مفرط! وميض أبيض حارق وأبخرة كبريت وتصدع الأنبوب!', 'danger', 4000);
+          } else {
+            s.tubeCracked = false;
+          }
+        },
+        onPointerDown(s, pt) {
+          if (s.mode === 'mg' && Math.hypot(pt.x - s.tongX, pt.y - s.tongY) < 75) { s.dragging = true; return true; }
+          if (s.mode === 'fes' && Math.hypot(pt.x - s.magX, pt.y - s.magY) < 70) { s.magDrag = true; return true; }
+          return false;
+        },
+        onPointerMove(s, pt) {
+          if (s.dragging) {
+            s.tongX = Math.max(360, Math.min(780, pt.x));
+            s.tongY = Math.max(120, Math.min(350, pt.y));
+          }
+          if (s.magDrag) {
+            s.magX = Math.max(525, Math.min(820, pt.x));
+            s.magY = Math.max(150, Math.min(360, pt.y));
+          }
+        },
+        onPointerUp(s) { s.dragging = false; s.magDrag = false; },
+        update(s, dt) {
+          Sound.setSizzle(s.burnerOn ? (s.chaos ? 1.0 : 0.45) : 0);
+
+          if (s.mode === 'mg') {
+            if (s.burnerOn && Math.hypot(s.tongX - 480, s.tongY - 310) < 95 && s.mgBurnProg < 1) {
+              if (!s.mgBurning) { s.mgBurning = true; Sound.whoosh(); }
+            }
+            if (s.mgBurning && s.mgBurnProg < 1) {
+              s.mgBurnProg = Math.min(1, s.mgBurnProg + dt * (s.chaos ? 0.55 : 0.25));
+              s.flash = 0.75 + Math.random() * 0.25;
+              s.ashPile = Math.min(1, s.mgBurnProg);
+              for (let i = 0; i < (s.chaos ? 6 : 2); i++) {
+                const a = Math.random() * Math.PI * 2, sp = 60 + Math.random() * 190;
+                s.sparks.push({ x: s.tongX - 40, y: s.tongY + 12, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.45 });
+              }
+              if (Math.random() < dt * 12) {
+                s.smoke.push({ x: s.tongX - 40, y: s.tongY, vx: (Math.random() - 0.5) * 25, vy: -55 - Math.random() * 35, r: 9, life: 1.4 });
+              }
+            } else {
+              s.flash = Math.max(0, s.flash - dt * 2.5);
+            }
+          } else {
+            if (s.burnerOn && s.heatProg < 1) {
+              s.heatProg = Math.min(1, s.heatProg + dt * (s.chaos ? 0.45 : 0.22));
+              if (s.heatProg >= 1 && !s.reacted) {
+                s.reacted = true;
+                Sound.chime();
+                showCanvasToast('✨ اكتمل الاتحاد وتكوّن كبريتيد الحديد الأسود FeS! اختبره بالمغناطيس الآن.', '', 3600);
+              }
+            }
+            if ((s.burnerOn && s.heatProg > 0.3) || s.chaos) {
+              if (Math.random() < dt * 8) {
+                s.smoke.push({ x: 480 + (Math.random() - 0.5) * 18, y: 120, vx: (Math.random() - 0.5) * 20, vy: -45, r: 8, life: 1.2, col: s.chaos ? '250, 204, 21' : '203, 213, 225' });
+              }
+            }
+          }
+
+          s.sparks = s.sparks.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 320 * dt; p.life -= dt; return p.life > 0; });
+          s.smoke = s.smoke.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.r += 16 * dt; p.life -= dt; return p.life > 0; });
+        },
+        draw(c, s, vw, vh, sec) {
+          drawLabBench(c);
+          drawBunsenBurner(c, 480, 478, s.burnerOn ? (s.chaos ? 1.2 : 0.85) : 0, sec);
+
+          if (s.mode === 'mg') {
+            // Watch glass to catch white MgO ash
+            c.strokeStyle = 'rgba(226,232,240,0.75)'; c.lineWidth = 3;
+            c.beginPath(); c.arc(320, 445, 78, Math.PI * 0.15, Math.PI * 0.85); c.stroke();
+            if (s.ashPile > 0.05) {
+              c.fillStyle = '#f8fafc';
+              c.beginPath();
+              c.moveTo(265, 474);
+              c.quadraticCurveTo(320, 474 - s.ashPile * 36, 375, 474);
+              c.closePath(); c.fill();
+              c.fillStyle = '#e2e8f0'; c.font = 'bold 12px Tahoma, sans-serif'; c.textAlign = 'center';
+              c.fillText('مسحوق MgO أبيض', 320, 502);
+            }
+
+            // Metal Tongs + Magnesium Ribbon
+            c.save(); c.translate(s.tongX, s.tongY);
+            c.strokeStyle = '#94a3b8'; c.lineWidth = 6; c.lineCap = 'round';
+            c.beginPath(); c.moveTo(85, -16); c.lineTo(-22, 4); c.moveTo(85, 16); c.lineTo(-22, 12); c.stroke();
+            const rem = Math.max(0, 1 - s.mgBurnProg) * 58;
+            if (rem > 2) {
+              c.strokeStyle = '#e2e8f0'; c.lineWidth = 6;
+              c.beginPath(); c.moveTo(-22, 8); c.lineTo(-22 - rem, 22); c.stroke();
+            }
+            c.fillStyle = '#cbd5e1'; c.font = 'bold 11.5px Tahoma, sans-serif'; c.textAlign = 'center';
+            c.fillText('اسحب للهب', 40, -24);
+            c.restore();
+
+            // Blinding white flash
+            if (s.flash > 0.05) {
+              const g = c.createRadialGradient(s.tongX - 40, s.tongY + 12, 4, s.tongX - 40, s.tongY + 12, 180 + (s.chaos ? 120 : 0));
+              g.addColorStop(0, `rgba(255,255,255,${s.flash})`);
+              g.addColorStop(0.35, `rgba(224,242,254,${s.flash * 0.6})`);
+              g.addColorStop(1, 'rgba(255,255,255,0)');
+              c.fillStyle = g; c.beginPath(); c.arc(s.tongX - 40, s.tongY + 12, 300, 0, Math.PI * 2); c.fill();
+            }
+          } else {
+            // Fe + S Test Tube over Bunsen burner
+            c.fillStyle = '#475569'; drawRoundRect(c, 320, 180, 136, 12, 4); c.fill();
+            c.fillStyle = '#334155'; drawRoundRect(c, 310, 110, 16, 368, 5); c.fill();
+
+            const mixCol = s.reacted
+              ? '#1e293b'
+              : (s.heatProg > 0.2 ? `rgb(${Math.round(180 + s.heatProg * 75)}, ${Math.round(120 - s.heatProg * 50)}, 25)` : '#a16207');
+            drawTestTube(c, 452, 122, 56, 215, 0.38, mixCol, s.reacted ? 'كبريتيد الحديد FeS' : 'مزيج Fe + S');
+
+            // Exothermic red-orange glow inside tube during reaction
+            if (s.heatProg > 0.25 && s.heatProg < 0.98) {
+              const gl = c.createRadialGradient(480, 295, 4, 480, 295, 42);
+              gl.addColorStop(0, 'rgba(251, 146, 60, 0.85)');
+              gl.addColorStop(1, 'rgba(239, 68, 68, 0)');
+              c.fillStyle = gl; c.beginPath(); c.arc(480, 295, 42, 0, Math.PI * 2); c.fill();
+            }
+
+            // Cracked glass lines in Chaos Mode
+            if (s.tubeCracked) {
+              c.strokeStyle = '#ffffff'; c.lineWidth = 2.2;
+              c.beginPath(); c.moveTo(460, 260); c.lineTo(485, 295); c.lineTo(468, 322); c.stroke();
+            }
+
+            // Iron filings pulled toward right wall if magnet is close BEFORE reaction
+            const magDist = Math.hypot(s.magX - 508, s.magY - 285);
+            if (!s.reacted && magDist < 120) {
+              c.fillStyle = '#0f172a';
+              for (let k = 0; k < 18; k++) {
+                c.beginPath(); c.arc(500 + (Math.random() - 0.5) * 6, 268 + (k * 3), 2.5, 0, Math.PI * 2); c.fill();
+              }
+            }
+
+            // Draggable Bar Magnet
+            c.save(); c.translate(s.magX, s.magY);
+            c.fillStyle = '#dc2626'; c.fillRect(-54, -18, 54, 36);
+            c.fillStyle = '#2563eb'; c.fillRect(0, -18, 54, 36);
+            c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = 1.6; c.strokeRect(-54, -18, 108, 36);
+            c.fillStyle = '#ffffff'; c.font = '900 16px sans-serif'; c.textAlign = 'center';
+            c.fillText('N', -27, 6); c.fillText('S', 27, 6);
+            c.fillStyle = '#cbd5e1'; c.font = 'bold 11.5px Tahoma, sans-serif';
+            c.fillText('🧲 اسحب للاختبار', 0, -28);
+            c.restore();
+          }
+
+          s.smoke.forEach(p => {
+            c.fillStyle = `rgba(${p.col || '248,250,252'}, ${Math.max(0, p.life * 0.35)})`;
+            c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill();
+          });
+          s.sparks.forEach(p => {
+            c.fillStyle = '#fef08a'; c.beginPath(); c.arc(p.x, p.y, 3, 0, Math.PI * 2); c.fill();
+          });
+        },
+        info(s) {
+          if (s.mode === 'mg') {
+            return {
+              eq: '2Mg + O₂  —Δ→  2MgO  (أوكسيد المغنيزيوم)',
+              metrics: [
+                { label: 'نسبة الاحتراق', val: Math.round(s.mgBurnProg * 100) + '%' },
+                { label: 'الناتج', val: 'مسحوق MgO أبيض', cls: 'amber' }
+              ],
+              obs: 'يحترق شريط المغنيزيوم بلهب أبيض ساطع جداً متحداً مع أوكسجين الهواء ليكوّن مسحوق أوكسيد المغنيزيوم الأبيض.',
+              chaos: 'وميض مغنيزيوم أبيض حارق وشرر كثيف نتيجة التسخين الحراري المفرط!'
+            };
+          }
+          return {
+            eq: 'Fe + S  —Δ→  FeS  (كبريتيد الحديد II)',
+            metrics: [
+              { label: 'حالة المزيج', val: s.reacted ? 'مركّب FeS جديد' : 'مزيج فيزيائي Fe+S' },
+              { label: 'الانجذاب للمغناطيس', val: s.reacted ? 'لا ينجذب ❌' : 'ينجذب ✅', cls: s.reacted ? 'rose' : 'emerald' }
+            ],
+            obs: s.reacted
+              ? 'اتحد الحديد مع الكبريت بالحرارة مكوّناً كبريتيد الحديد الأسود FeS الذي لا ينجذب للمغناطيس!'
+              : 'قبل التسخين يمكن جذب برادة الحديد بالمغناطيس؛ شغّل الموقد ليتفاعل الحديد مع الكبريت كيميائياً.',
+            chaos: 'تصدّع أنبوب الاختبار وتصاعدت أبخرة كبريت صفراء كثيفة بسبب الحرارة الزائدة!'
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 3: تحليل الماء كهربائياً (وعاء فولتا) — ص 136
+      ----------------------------------------------------------------------- */
+      {
+        id: 'u4_volta',
+        page: 'ص 136',
+        short: 'وعاء فولتا (تحليل الماء)',
+        title: 'تحليل الماء كهربائياً — وعاء فولتا (2H₂O → 2H₂↑ + O₂↑)',
+        hint: '🔥 أضف قطرات H₂SO₄ وشغّل المولّد، ثم اسحب عود الثقاب المشتعل إلى قمة الأنبوبين!',
+        tip: 'يتجمع غاز الهيدروجين H₂ عند المهبط (−) بضعف حجم غاز الأوكسجين O₂ عند المصعد (+) بنسبة دقيقة 2 : 1. الهيدروجين يفرقع والأوكسجين يزيد التوهج.',
+        init() {
+          return {
+            powerOn: false, V: 10, acidDrops: 2, I: 0,
+            h2: 0, o2: 0, bubbles: [], fx: [], rings: [],
+            matchX: 130, matchY: 410, matchDrag: false, flare: 0, cd: 0, shake: 0
+          };
+        },
+        controls(s) {
+          return [
+            { type: 'btn', action: 'togglePwr', label: s.powerOn ? '⏹ إيقاف المولّد الكهربائي' : '⚡ تشغيل المولّد الكهربائي', cls: s.powerOn ? 'btn-amber' : 'btn-emerald' },
+            { type: 'range', key: 'V', label: 'توتر المولّد (V)', min: 0, max: 12, step: 0.5, unit: 'V' },
+            { type: 'range', key: 'acidDrops', label: 'قطرات حمض الكبريت H₂SO₄', min: 0, max: 5, step: 1, unit: 'قطرة' },
+            { type: 'btn', action: 'emptyTubes', label: '↺ تفريغ الأنابيب من الغاز', cls: 'btn-neutral' }
+          ];
+        },
+        onAction(s, act, refresh) {
+          if (act === 'togglePwr') { s.powerOn = !s.powerOn; refresh(); }
+          if (act === 'emptyTubes') { s.h2 = 0; s.o2 = 0; s.bubbles = []; }
+        },
+        onChaosToggle(s) {
+          if (s.chaos) {
+            s.powerOn = true; s.acidDrops = 5;
+            showCanvasToast('⚡ جهد مفرط 24V! غليان عنيف — قرّب عود الثقاب لتجربة فرقعة مزيج الهيدروجين والأوكسجين!', 'danger', 3800);
+          }
+        },
+        onPointerDown(s, pt) {
+          if (Math.hypot(pt.x - s.matchX, pt.y - s.matchY) < 75) { s.matchDrag = true; return true; }
+          return false;
+        },
+        onPointerMove(s, pt) {
+          if (!s.matchDrag) return;
+          s.matchX = Math.max(60, Math.min(890, pt.x));
+          s.matchY = Math.max(60, Math.min(465, pt.y));
+        },
+        onPointerUp(s) { s.matchDrag = false; },
+        update(s, dt, sec) {
+          if (s.cd > 0) s.cd -= dt;
+          if (s.flare > 0) s.flare = Math.max(0, s.flare - dt * 1.4);
+          if (s.shake > 0) s.shake = Math.max(0, s.shake - dt * 2.5);
+
+          const effV = s.powerOn ? (s.chaos ? 24 : s.V) : 0;
+          const cond = 0.015 + (s.acidDrops / 5) * 0.985;
+          const targetI = Math.max(0, effV - 1.23) * cond * 0.16;
+          s.I += (targetI - s.I) * Math.min(1, dt * 8);
+
+          if (s.I > 0.01 && s.h2 < 38) {
+            const dO2 = s.I * dt * 1.15;
+            s.o2 = Math.min(19, s.o2 + dO2);
+            s.h2 = Math.min(38, s.o2 * 2);
+          }
+
+          if (s.I > 0.015) {
+            if (Math.random() < Math.min(0.95, s.I * 0.5)) {
+              s.bubbles.push({ x: 356 + (Math.random() - 0.5) * 20, y: 342, r: 1.5 + Math.random() * 2, vy: 58 + s.I * 16, t: 'h2' });
+            }
+            if (Math.random() < Math.min(0.48, s.I * 0.25)) {
+              s.bubbles.push({ x: 496 + (Math.random() - 0.5) * 20, y: 342, r: 1.5 + Math.random() * 2, vy: 52 + s.I * 14, t: 'o2' });
+            }
+          }
+          const h2Y = 92 + (s.h2 / 40) * 186, o2Y = 92 + (s.o2 / 40) * 186;
+          s.bubbles = s.bubbles.filter(b => { b.y -= b.vy * dt; return b.y > (b.t === 'h2' ? h2Y : o2Y); });
+
+          // Matchstick gas tests
+          const tx = s.matchX + 42, ty = s.matchY - 34;
+          if (s.matchDrag && s.cd <= 0) {
+            if (Math.hypot(tx - 356, ty - 72) < 48 && s.h2 >= 2) {
+              s.cd = 1.4; s.h2 = Math.max(0, s.h2 - 10);
+              Sound.pop(s.chaos);
+              if (s.chaos) s.shake = 1.2;
+              s.rings.push({ x: 356, y: 72, r: 10, life: 1 });
+              for (let i = 0; i < 28; i++) {
+                const a = Math.random() * Math.PI * 2, sp = 80 + Math.random() * 200;
+                s.fx.push({ x: 356, y: 72, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, col: i % 2 ? '#38bdf8' : '#fb923c', life: 0.5 });
+              }
+              showCanvasToast(s.chaos ? '💥 انفجار قوي لمزيج الأوكسي هيدروجين مع اهتزاز الزجاج!' : '💥 فرقعة مميزة (POP) — إثبات وجود غاز الهيدروجين H₂!', s.chaos ? 'danger' : '', 3600);
+            } else if (Math.hypot(tx - 496, ty - 72) < 48 && s.o2 >= 1.5) {
+              s.cd = 1.4; s.o2 = Math.max(0, s.o2 - 5); s.flare = 1.5;
+              Sound.whoosh();
+              showCanvasToast('🔥 توهّج شديد للهب — إثبات وجود غاز الأوكسجين O₂!', 'amber', 3600);
+            }
+          }
+
+          if (!s.matchDrag) {
+            s.matchX += (130 - s.matchX) * Math.min(1, dt * 8);
+            s.matchY += (410 - s.matchY) * Math.min(1, dt * 8);
+          }
+
+          s.fx = s.fx.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; return p.life > 0; });
+          s.rings = s.rings.filter(r => { r.r += 240 * dt; r.life -= dt * 2; return r.life > 0; });
+          Sound.setFizz(Math.min(1, s.I / 2.5));
+        },
+        draw(c, s, vw, vh, sec) {
+          c.save();
+          if (s.shake > 0) c.translate((Math.random() - 0.5) * 12 * s.shake, (Math.random() - 0.5) * 10 * s.shake);
+          drawLabBench(c);
+
+          // Wires to DC Supply
+          c.strokeStyle = '#1e293b'; c.lineWidth = 5;
+          c.beginPath(); c.moveTo(715, 380); c.bezierCurveTo(715, 468, 356, 468, 356, 418); c.stroke();
+          c.strokeStyle = '#dc2626';
+          c.beginPath(); c.moveTo(755, 380); c.bezierCurveTo(755, 452, 496, 452, 496, 418); c.stroke();
+
+          // DC Power Supply
+          c.fillStyle = '#1e293b'; c.strokeStyle = '#64748b'; c.lineWidth = 2.4;
+          drawRoundRect(c, 682, 195, 224, 212, 14); c.fill(); c.stroke();
+          c.fillStyle = '#090d16'; drawRoundRect(c, 700, 232, 188, 68, 8); c.fill();
+          c.fillStyle = '#cbd5e1'; c.font = 'bold 12.5px Tahoma, sans-serif'; c.textAlign = 'center';
+          c.fillText('مولّد تيار مستمر (DC)', 794, 220);
+          c.font = '900 22px monospace'; c.textAlign = 'right';
+          c.fillStyle = s.powerOn ? '#ef4444' : '#3f1d24';
+          c.fillText((s.powerOn ? (s.chaos ? 24 : s.V) : 0).toFixed(1) + ' V', 874, 260);
+          c.fillStyle = s.powerOn ? '#34d399' : '#133329';
+          c.fillText((s.powerOn ? s.I : 0).toFixed(2) + ' A', 874, 289);
+
+          // Volta Basin
+          drawBeaker(c, 250, 270, 350, 175, 0.78, `rgba(56,189,248,${0.18 + (s.acidDrops / 5) * 0.14})`, sec, '');
+
+          // Electrodes & Inverted Graduated Tubes
+          [
+            { x: 328, vol: s.h2, lbl: 'H₂ (مهبط −)', col: '#38bdf8' },
+            { x: 468, vol: s.o2, lbl: 'O₂ (مصعد +)', col: '#fbbf24' }
+          ].forEach(tb => {
+            const cx = tb.x + 28;
+            c.fillStyle = '#64748b'; c.fillRect(cx - 5, 326, 10, 96);
+            const gasH = 14 + (tb.vol / 40) * 186;
+            c.fillStyle = tb.col === '#38bdf8' ? 'rgba(186,230,253,0.16)' : 'rgba(254,243,199,0.15)';
+            drawRoundRect(c, tb.x + 2, 78, 52, gasH, 10); c.fill();
+            c.fillStyle = 'rgba(56,189,248,0.28)';
+            c.fillRect(tb.x + 3, 78 + gasH, 50, 275 - gasH);
+            c.strokeStyle = 'rgba(226,232,240,0.72)'; c.lineWidth = 2.8;
+            c.beginPath(); c.moveTo(tb.x, 355); c.lineTo(tb.x, 94); c.arc(cx, 94, 28, Math.PI, 0); c.lineTo(tb.x + 56, 355); c.stroke();
+            c.fillStyle = tb.col; c.font = '900 13.5px Tahoma, sans-serif'; c.textAlign = 'center';
+            c.fillText(`${tb.lbl}: ${tb.vol.toFixed(1)} mL`, cx, 60);
+          });
+
+          // Rising Bubbles
+          s.bubbles.forEach(b => {
+            c.fillStyle = 'rgba(255,255,255,0.78)'; c.beginPath(); c.arc(b.x, b.y, b.r, 0, Math.PI * 2); c.fill();
+          });
+          s.rings.forEach(r => { c.strokeStyle = `rgba(56,189,248,${Math.max(0, r.life)})`; c.lineWidth = 3; c.beginPath(); c.arc(r.x, r.y, r.r, 0, Math.PI * 2); c.stroke(); });
+          s.fx.forEach(p => { c.fillStyle = p.col; c.beginPath(); c.arc(p.x, p.y, 3, 0, Math.PI * 2); c.fill(); });
+
+          // Matchstick
+          c.fillStyle = '#cbd5e1'; c.font = 'bold 11.5px Tahoma, sans-serif'; c.textAlign = 'center';
+          c.fillText('🔥 اسحب عود الثقاب', 135, 456);
+          drawLitSplint(c, s.matchX, s.matchY, s.flare, sec);
+          c.restore();
+        },
+        info(s) {
+          return {
+            eq: '2H₂O  —كهرباء→  2H₂↑ + O₂↑',
+            metrics: [
+              { label: 'حجم H₂', val: s.h2.toFixed(1) + ' mL', cls: 'blue' },
+              { label: 'حجم O₂', val: s.o2.toFixed(1) + ' mL', cls: 'amber' },
+              { label: 'التيار I', val: s.I.toFixed(2) + ' A' }
+            ],
+            obs: s.acidDrops === 0
+              ? 'الماء المقطر رديء التوصيل! أضف قطرات حمض الكبريت H₂SO₄ لتسريع التحليل الكهربائي.'
+              : 'حجم الهيدروجين المتجمع عند المهبط (−) يساوي تماماً ضعف حجم الأوكسجين عند المصعد (+) (نسبة 2:1).',
+            chaos: 'جهد مفرط 24V أدى لغليان عنيف ومزيج أوكسي هيدروجين قابل للانفجار عند تقريب اللهب!'
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 4: تفاعلات الإزاحة — ص 137
+      ----------------------------------------------------------------------- */
+      {
+        id: 'u4_disp',
+        page: 'ص 137',
+        short: 'تفاعلات الإزاحة',
+        title: 'تفاعلات الإزاحة (Zn + 2HCl  و  Fe + CuSO₄)',
+        hint: '⚗️ أسقط حبيبات الزنك أو اغمس المسمار الحديدي وراقب تصاعد H₂ أو ترسب النحاس الأحمر!',
+        tip: 'في تفاعل الإزاحة، يزيح المعدن الأكثر نشاطاً كيميائياً العنصر الأقل نشاطاً من محلول حمضه أو ملحه (الزنك يزيح الهيدروجين، والحديد يزيح النحاس).',
+        init() {
+          return {
+            mode: 'zn', // 'zn' | 'fe'
+            // Zn + HCl
+            znDropped: false, znSize: 1.0, balloon: 0, temp: 22, bubbles: [],
+            splintX: 700, splintY: 220, splintDrag: false, balloonPopped: false,
+            // Fe + CuSO4
+            nailIn: false, nailProg: 0,
+            // Chaos Na
+            naExplode: 0, sparks: [], fx: []
+          };
+        },
+        controls(s) {
+          const list = [
+            { type: 'seg', key: 'mode', label: 'اختر تفاعل الإزاحة', options: [
+              { value: 'zn', label: 'الزنك مع الحمض (Zn + HCl)' },
+              { value: 'fe', label: 'الحديد مع كبريتات النحاس (Fe + CuSO₄)' }
+            ]}
+          ];
+          if (s.mode === 'zn') {
+            list.push({ type: 'btn', action: 'dropZn', label: '🪨 إسقاط حبيبات الزنك (Zn) في الحمض', cls: 'btn-emerald' });
+            if (s.balloon > 0.25 && !s.balloonPopped) {
+              list.push({ type: 'btn', action: 'popBalloon', label: '🔥 تقريب عود الثقاب لاختبار H₂', cls: 'btn-amber' });
+            }
+          } else {
+            list.push({ type: 'btn', action: 'toggleNail', label: s.nailIn ? '⬆️ رفع المسمار الحديدي' : '⬇️ غمس المسمار الحديدي في CuSO₄', cls: 'btn-blue' });
+          }
+          return list;
+        },
+        onAction(s, act, refresh) {
+          if (act === 'dropZn') { s.znDropped = true; Sound.drop(0.8); refresh(); }
+          if (act === 'popBalloon') {
+            s.balloonPopped = true; s.balloon = 0; Sound.pop(true);
+            for (let i = 0; i < 30; i++) {
+              const a = Math.random() * Math.PI * 2, sp = 90 + Math.random() * 200;
+              s.sparks.push({ x: 480, y: 110, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, col: '#fb923c', life: 0.55 });
+            }
+            showCanvasToast('💥 فرقعة مميزة لغاز الهيدروجين H₂ المتجمع في البالون!', '', 3400);
+            refresh();
+          }
+          if (act === 'toggleNail') { s.nailIn = !s.nailIn; Sound.drop(0.7); refresh(); }
+        },
+        onChaosToggle(s) {
+          if (s.chaos) {
+            s.naExplode = 1.8; Sound.pop(true); Sound.whoosh();
+            for (let i = 0; i < 45; i++) {
+              const a = -Math.PI * 0.1 - Math.random() * Math.PI * 0.8, sp = 120 + Math.random() * 260;
+              s.sparks.push({ x: 480, y: 270, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, col: i % 2 ? '#c084fc' : '#f97316', life: 0.75 });
+            }
+            showCanvasToast('💥 قطعة صوديوم (Na) في حمض مركز! تفاعل عنيف مع لهب برتقالي وبنفسجي وشرر!', 'danger', 4200);
+          }
+        },
+        update(s, dt, sec, refresh) {
+          if (s.naExplode > 0) s.naExplode = Math.max(0, s.naExplode - dt);
+
+          if (s.mode === 'zn') {
+            const reacting = s.znDropped && s.znSize > 0.05;
+            if (reacting) {
+              s.znSize = Math.max(0.05, s.znSize - dt * 0.08);
+              s.temp = Math.min(48, s.temp + dt * 3.8);
+              if (!s.balloonPopped) s.balloon = Math.min(1, s.balloon + dt * 0.12);
+              if (Math.random() < 0.75) {
+                s.bubbles.push({ x: 480 + (Math.random() - 0.5) * 32, y: 405, r: 2 + Math.random() * 2.5, vy: 85 + Math.random() * 60 });
+              }
+              if (s.balloon > 0.25 && s.balloon < 0.28) refresh();
+            } else {
+              s.temp = Math.max(22, s.temp - dt * 1.5);
+            }
+            s.bubbles = s.bubbles.filter(b => { b.y -= b.vy * dt; return b.y > 265; });
+            Sound.setFizz(reacting ? 0.75 : (s.naExplode > 0 ? 1 : 0));
+          } else {
+            Sound.setFizz(s.naExplode > 0 ? 1 : 0);
+            if (s.nailIn && s.nailProg < 1) {
+              s.nailProg = Math.min(1, s.nailProg + dt * 0.14);
+              if (s.nailProg >= 1) {
+                Sound.chime();
+                showCanvasToast('✨ ترسّب النحاس الأحمر (Cu) على المسمار وتحول المحلول للأخضر الباهت (FeSO₄)!', '', 3800);
+              }
+            }
+          }
+          s.sparks = s.sparks.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 320 * dt; p.life -= dt; return p.life > 0; });
+        },
+        draw(c, s, vw, vh, sec) {
+          drawLabBench(c);
+          if (s.mode === 'zn') {
+            // Test tube with HCl
+            drawTestTube(c, 444, 175, 72, 260, 0.62, 'rgba(226, 232, 240, 0.22)', 'حمض كلور الماء HCl');
+            // Zinc granules shrinking
+            if (s.znDropped) {
+              c.fillStyle = '#94a3b8'; c.strokeStyle = '#cbd5e1'; c.lineWidth = 1.5;
+              const r = 10 * s.znSize;
+              for (let k = -1; k <= 1; k++) {
+                c.beginPath(); c.arc(480 + k * 14, 412, r, 0, Math.PI * 2); c.fill(); c.stroke();
+              }
+            }
+            // Bubbles
+            s.bubbles.forEach(b => { c.fillStyle = 'rgba(255,255,255,0.75)'; c.beginPath(); c.arc(b.x, b.y, b.r, 0, Math.PI * 2); c.fill(); });
+
+            // Inflating H2 Balloon at mouth
+            if (!s.balloonPopped) {
+              const br = 14 + s.balloon * 56;
+              const bg = c.createRadialGradient(468, 165 - br, 4, 480, 172 - br, br);
+              bg.addColorStop(0, '#60a5fa'); bg.addColorStop(1, '#1d4ed8');
+              c.fillStyle = bg;
+              c.beginPath(); c.ellipse(480, 172 - br, br * 0.85, br, 0, 0, Math.PI * 2); c.fill();
+              if (s.balloon > 0.2) {
+                c.fillStyle = '#ffffff'; c.font = '900 15px sans-serif'; c.textAlign = 'center';
+                c.fillText('H₂', 480, 176 - br);
+              }
+            }
+
+            // Thermometer (showing exothermic temp rise)
+            c.fillStyle = '#1e293b'; c.strokeStyle = '#94a3b8'; c.lineWidth = 2;
+            drawRoundRect(c, 615, 195, 22, 190, 11); c.fill(); c.stroke();
+            const th = ((s.temp - 10) / 50) * 150;
+            c.fillStyle = '#ef4444';
+            drawRoundRect(c, 621, 368 - th, 10, th + 10, 5); c.fill();
+            c.beginPath(); c.arc(626, 384, 15, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#fca5a5'; c.font = 'bold 14px monospace'; c.textAlign = 'center';
+            c.fillText(s.temp.toFixed(1) + ' °C', 626, 180);
+          } else {
+            // Fe + CuSO4 Beaker: Blue -> Pale Green
+            const p = s.nailProg;
+            const r = Math.round(14 + p * 85), g = Math.round(145 + p * 75), b = Math.round(235 - p * 95);
+            drawBeaker(c, 370, 210, 220, 250, 0.72, `rgba(${r},${g},${b},0.65)`, sec, p > 0.5 ? 'محلول FeSO₄ أخضر باهت' : 'محلول CuSO₄ أزرق');
+
+            // Iron Nail dipping in
+            const ny = s.nailIn ? 225 : 92;
+            c.save(); c.translate(480, ny);
+            // Nail head
+            c.fillStyle = '#cbd5e1'; drawRoundRect(c, -22, 0, 44, 12, 4); c.fill();
+            // Nail shaft (top remains grey iron, submerged turns reddish-brown copper!)
+            c.fillStyle = '#94a3b8'; c.fillRect(-8, 12, 16, 175);
+            if (p > 0.02) {
+              const cg = c.createLinearGradient(-10, 0, 10, 0);
+              cg.addColorStop(0, '#9a3412'); cg.addColorStop(0.5, '#ea580c'); cg.addColorStop(1, '#7c2d12');
+              c.fillStyle = cg; c.globalAlpha = Math.min(1, p * 1.15);
+              c.fillRect(-10, 72, 20, 118);
+              c.globalAlpha = 1;
+            }
+            c.beginPath(); c.moveTo(-8, 187); c.lineTo(8, 187); c.lineTo(0, 206); c.closePath();
+            c.fillStyle = p > 0.2 ? '#c2410c' : '#94a3b8'; c.fill();
+            c.restore();
+          }
+
+          s.sparks.forEach(p => { c.fillStyle = p.col; c.beginPath(); c.arc(p.x, p.y, 3.5, 0, Math.PI * 2); c.fill(); });
+        },
+        info(s) {
+          if (s.mode === 'zn') {
+            return {
+              eq: 'Zn + 2HCl  →  ZnCl₂ + H₂↑',
+              metrics: [
+                { label: 'حرارة المحلول', val: s.temp.toFixed(1) + ' °C', cls: 'amber' },
+                { label: 'امتلاء بالون H₂', val: Math.round(s.balloon * 100) + '%', cls: 'blue' }
+              ],
+              obs: 'يزيح الزنك هيدروجين الحمض فينطلق غاز H₂ ويملأ البالون وترتفع حرارة الأنبوب (تفاعل ناشر للحرارة).',
+              chaos: 'تفاعل عنيف لقطعة الصوديوم Na مع الحمض المركز مع شرر ولهب برتقالي وبنفسجي!'
+            };
+          }
+          return {
+            eq: 'Fe + CuSO₄  →  FeSO₄ + Cu↓',
+            metrics: [
+              { label: 'تقدّم الإزاحة', val: Math.round(s.nailProg * 100) + '%' },
+              { label: 'الراسب على المسمار', val: 'نحاس أحمر Cu', cls: 'amber' }
+            ],
+            obs: 'يزيح الحديد أيونات النحاس من محلول كبريتات النحاس، فيترسب النحاس الأحمر على المسمار ويميل لون المحلول للأخضر الباهت.',
+            chaos: 'تفاعل صوديوم متفجر أدّى لتطاير الشرر ورذاذ المحلول!'
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 5: تفاعلات التبادل الثنائي — ص 140
+      ----------------------------------------------------------------------- */
+      {
+        id: 'u4_double',
+        page: 'ص 140',
+        short: 'التبادل الثنائي',
+        title: 'تفاعلات التبادل الثنائي (تكوّن الرواسب BaSO₄ و PbI₂)',
+        hint: '🧪 اضغط "سكب المحلول" أو انقر على الكأس العلوية لمزج المحلولين وملاحظة الراسب الفوري',
+        tip: 'في تفاعل التبادل الثنائي تتبادل الأيونات مواقعها بين مركّبين منحَلّين فيتشكّل راسب شحيح الذوبان (أبيض BaSO₄ أو مطر ذهبي أصفر PbI₂).',
+        init() {
+          return {
+            pair: 'baso4', // 'baso4' (white) | 'pbi2' (golden rain yellow)
+            pouring: false, pourProg: 0, mixed: false,
+            precip: [], froth: []
+          };
+        },
+        controls: [
+          { type: 'seg', key: 'pair', label: 'اختر تفاعل التبادل الثنائي', options: [
+            { value: 'baso4', label: 'راسب أبيض (BaCl₂ + Na₂SO₄)' },
+            { value: 'pbi2', label: 'المطر الذهبي (Pb(NO₃)₂ + 2KI)' }
+          ]},
+          { type: 'btn', action: 'pour', label: '🧪 سكب المحلول ومزج المادتين', cls: 'btn-emerald' }
+        ],
+        onParamChange(s, k) {
+          if (k === 'pair') { s.pouring = false; s.pourProg = 0; s.mixed = false; s.precip = []; s.froth = []; }
+        },
+        onAction(s, act) {
+          if (act === 'pour' && !s.pouring) {
+            s.pouring = true; s.pourProg = 0; Sound.pour();
+          }
+        },
+        onChaosToggle(s) {
+          if (s.chaos) {
+            s.pouring = true; s.mixed = true; Sound.pour(); Sound.setFizz(0.8);
+            showCanvasToast('💥 سكب مفرط سريع لمحاليل مركزة! فوران ورغوة تفيض على طاولة المختبر!', 'danger', 3800);
+          } else {
+            s.froth = []; Sound.setFizz(0);
+          }
+        },
+        onPointerDown(s, pt) {
+          if (pt.x > 250 && pt.x < 430 && pt.y > 50 && pt.y < 220) {
+            this.onAction(s, 'pour'); return true;
+          }
+          return false;
+        },
+        update(s, dt) {
+          if (s.pouring) {
+            s.pourProg = Math.min(1, s.pourProg + dt * 0.55);
+            if (s.pourProg > 0.25) {
+              if (!s.mixed) { s.mixed = true; Sound.chime(); }
+              for (let i = 0; i < 4; i++) {
+                s.precip.push({
+                  x: 495 + (Math.random() - 0.5) * 145,
+                  y: 295 + Math.random() * 50,
+                  vx: (Math.random() - 0.5) * 35,
+                  vy: 14 + Math.random() * 28,
+                  r: 2 + Math.random() * 3.2
+                });
+              }
+            }
+            if (s.pourProg >= 1) s.pouring = false;
+          }
+          s.precip.forEach(p => {
+            if (p.y < 445) {
+              p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.96;
+            }
+          });
+          if (s.precip.length > 260) s.precip.splice(0, s.precip.length - 260);
+
+          if (s.chaos) {
+            if (Math.random() < 0.85) {
+              s.froth.push({ x: 495 + (Math.random() - 0.5) * 180, y: 240, vx: (Math.random() - 0.5) * 120, vy: -50 - Math.random() * 60, r: 10 + Math.random() * 14, life: 1.4 });
+            }
+            s.froth = s.froth.filter(f => { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 190 * dt; f.life -= dt; return f.life > 0; });
+          }
+        },
+        draw(c, s, vw, vh, sec) {
+          drawLabBench(c);
+          const isGold = s.pair === 'pbi2';
+          const pCol = isGold ? '#facc15' : '#f8fafc';
+
+          // Upper Tilting Reagent Beaker
+          c.save();
+          c.translate(380, 155);
+          c.rotate(s.pouring ? Math.sin(s.pourProg * Math.PI) * 0.72 : 0);
+          drawBeaker(c, -65, -75, 110, 130, Math.max(0.05, 0.75 * (1 - s.pourProg * 0.85)), 'rgba(226,232,240,0.32)', sec, isGold ? '2KI' : 'BaCl₂');
+          c.restore();
+
+          // Liquid pouring stream
+          if (s.pouring && s.pourProg > 0.12 && s.pourProg < 0.88) {
+            c.strokeStyle = 'rgba(226, 232, 240, 0.75)'; c.lineWidth = 7;
+            c.beginPath(); c.moveTo(432, 168); c.quadraticCurveTo(465, 210, 475, 310); c.stroke();
+          }
+
+          // Bottom Receiving Beaker
+          const liqCol = s.mixed
+            ? (isGold ? 'rgba(250, 204, 21, 0.42)' : 'rgba(241, 245, 249, 0.55)')
+            : 'rgba(186, 230, 253, 0.25)';
+          drawBeaker(c, 395, 230, 200, 235, s.mixed ? 0.78 : 0.48, liqCol, sec, isGold ? 'Pb(NO₃)₂ → راسب PbI₂ ذهبي' : 'Na₂SO₄ → راسب BaSO₄ أبيض');
+
+          // Swirling & settling precipitate crystals
+          s.precip.forEach(p => {
+            c.fillStyle = pCol;
+            c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill();
+          });
+
+          // Settled precipitate layer at bottom
+          if (s.precip.length > 30) {
+            const ph = Math.min(34, (s.precip.length / 260) * 34);
+            c.fillStyle = pCol;
+            drawRoundRect(c, 400, 461 - ph, 190, ph, 5); c.fill();
+          }
+
+          // Chaos overflow froth
+          s.froth.forEach(f => {
+            c.fillStyle = isGold ? `rgba(254, 240, 138, ${f.life * 0.8})` : `rgba(248, 250, 252, ${f.life * 0.85})`;
+            c.beginPath(); c.arc(f.x, f.y, f.r, 0, Math.PI * 2); c.fill();
+          });
+        },
+        info(s) {
+          if (s.pair === 'baso4') {
+            return {
+              eq: 'BaCl₂ + Na₂SO₄  →  BaSO₄↓ (أبيض) + 2NaCl',
+              metrics: [
+                { label: 'المعادلة الأيونية', val: 'Ba²⁺ + SO₄²⁻ → BaSO₄↓', cls: 'blue' },
+                { label: 'لون الراسب', val: 'أبيض كثيف', cls: 'amber' }
+              ],
+              obs: 'عند مزج محلول كلوريد الباريوم مع كبريتات الصوديوم تتحد أيونات Ba²⁺ وSO₄²⁻ لتشكل راسباً أبيض فورياً من كبريتات الباريوم.',
+              chaos: 'فوران ورغوة كثيفة فاضت خارج الكأس على طاولة المختبر!'
+            };
+          }
+          return {
+            eq: 'Pb(NO₃)₂ + 2KI  →  PbI₂↓ (أصفر ذهبي) + 2KNO₃',
+            metrics: [
+              { label: 'المعادلة الأيونية', val: 'Pb²⁺ + 2I⁻ → PbI₂↓', cls: 'blue' },
+              { label: 'لون الراسب', val: 'أصفر ذهبي لامع', cls: 'amber' }
+            ],
+            obs: 'تتحد أيونات الرصاص Pb²⁺ مع أيونات اليوديد I⁻ لتشكل بلورات يوديد الرصاص الصفراء الذهبية اللامعة ("المطر الذهبي").',
+            chaos: 'فوران ورغوة صفراء كثيفة فاضت على طاولة المختبر!'
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 6: طرائق تحضير الأملاح (HCl + NaOH) — ص 147
+      ----------------------------------------------------------------------- */
+      {
+        id: 'u4_saltprep',
+        page: 'ص 147',
+        short: 'تحضير الأملاح (المعايرة)',
+        title: 'طرائق تحضير الأملاح — تفاعل حمض كلور الماء مع هدروكسيد الصوديوم',
+        hint: '💧 افتح صنبور السحاحة لتقطير HCl حتى يصبح pH = 7 (تعادل)، ثم اضغط "تبخير المحلول"!',
+        tip: 'عند نقطة التكافؤ (pH = 7) يتعادل الحمض HCl تماماً مع الأساس NaOH وينتج ملح الطعام NaCl وماء، وبالتبخير نحصل على بلورات الملح النقية.',
+        init() {
+          return {
+            stage: 'titrate', // 'titrate' | 'evaporate'
+            indicator: 'phen', // 'phen' (pink -> clear) | 'litmus' (blue -> purple -> red)
+            valve: 0, // 0 closed, 1 slow drip, 2 fast stream
+            hclVol: 0, // mL added (equivalence at 25.0 mL)
+            drops: [],
+            evapProg: 0, steam: [], sparks: []
+          };
+        },
+        controls(s) {
+          if (s.stage === 'evaporate') {
+            return [
+              { type: 'btn', action: 'backTitrate', label: '↩ العودة لمرحلة المعايرة', cls: 'btn-neutral' }
+            ];
+          }
+          return [
+            { type: 'seg', key: 'indicator', label: 'المشعر اللوني', options: [
+              { value: 'phen', label: 'فينول فتالئين (وردي←عديم)' },
+              { value: 'litmus', label: 'عباد الشمس (أزرق←بنفسجي←أحمر)' }
+            ]},
+            { type: 'seg', key: 'valve', label: 'صنبور السحاحة (HCl)', options: [
+              { value: 0, label: 'مغلق ⏹' },
+              { value: 1, label: 'تقطير بطيء 💧' },
+              { value: 2, label: 'تدفق سريع 🚿' }
+            ]},
+            { type: 'btn', action: 'evaporate', label: '🔥 تبخير المحلول المتعادل (استخلاص NaCl)', cls: 'btn-amber' }
+          ];
+        },
+        onAction(s, act, refresh) {
+          if (act === 'evaporate') {
+            if (Math.abs(s.hclVol - 25) > 4 && !s.chaos) {
+              showCanvasToast('أضف HCl حتى يقترب pH من 7 (قرب 25 mL) لتحصل على محلول متعادل أولاً!', 'amber', 3200);
+              return;
+            }
+            s.stage = 'evaporate'; s.valve = 0; s.evapProg = 0;
+            refresh();
+          } else if (act === 'backTitrate') {
+            s.stage = 'titrate'; s.evapProg = 0; refresh();
+          }
+        },
+        onChaosToggle(s) {
+          if (s.chaos) {
+            s.stage = 'titrate'; s.valve = 2; Sound.whoosh();
+            showCanvasToast('💥 فتح الصنبور على آخره بحمض مركز! غليان ناشر للحرارة وشرر في مقياس pH!', 'danger', 3800);
+          }
+        },
+        onPointerDown(s, pt, refresh) {
+          if (s.stage === 'titrate' && Math.hypot(pt.x - 420, pt.y - 245) < 42) {
+            s.valve = (s.valve + 1) % 3;
+            Sound.click();
+            refresh();
+            return true;
+          }
+          return false;
+        },
+        update(s, dt) {
+          if (s.stage === 'titrate') {
+            Sound.setSizzle(s.chaos ? 0.9 : 0);
+            if (s.valve > 0 && s.hclVol < 50) {
+              const prev = s.hclVol;
+              const rate = s.chaos ? 18 : (s.valve === 1 ? 2.4 : 8.5);
+              s.hclVol = Math.min(50, s.hclVol + rate * dt);
+              if (prev < 25 && s.hclVol >= 25) {
+                Sound.chime();
+                showCanvasToast('✨ تم الوصول إلى نقطة التعادل (pH = 7)! يمكنك الآن تبخير المحلول لاستخلاص NaCl.', '', 3800);
+              }
+              if (Math.random() < (s.valve === 1 ? 0.25 : 0.75)) {
+                s.drops.push({ x: 420, y: 268, vy: 220 });
+                if (s.valve === 1) Sound.drop(1.1);
+              }
+            }
+            s.drops = s.drops.filter(d => { d.y += d.vy * dt; return d.y < 395; });
+            if (s.chaos && Math.random() < dt * 10) {
+              s.sparks.push({ x: 695 + (Math.random() - 0.5) * 40, y: 245, vx: (Math.random() - 0.5) * 140, vy: -70 - Math.random() * 80, life: 0.5 });
+            }
+            s.sparks = s.sparks.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 320 * dt; p.life -= dt; return p.life > 0; });
+          } else {
+            Sound.setSizzle(0.6);
+            if (s.evapProg < 1) {
+              s.evapProg = Math.min(1, s.evapProg + dt * 0.16);
+              if (Math.random() < dt * 14) {
+                s.steam.push({ x: 480 + (Math.random() - 0.5) * 90, y: 295, vx: (Math.random() - 0.5) * 20, vy: -50 - Math.random() * 35, r: 10, life: 1.3 });
+              }
+              if (s.evapProg >= 1) {
+                Sound.chime();
+                showCanvasToast('🧂 تبخّر الماء بالكامل وبقيت بلورات ملح الطعام النقي NaCl!', '', 3800);
+              }
+            }
+            s.steam = s.steam.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.r += 14 * dt; p.life -= dt; return p.life > 0; });
+          }
+        },
+        draw(c, s, vw, vh, sec) {
+          drawLabBench(c);
+          const pH = calcTitrationPH(s.hclVol);
+
+          if (s.stage === 'titrate') {
+            // Stand
+            c.fillStyle = '#334155'; drawRoundRect(c, 265, 452, 260, 22, 6); c.fill();
+            c.fillStyle = '#64748b'; drawRoundRect(c, 285, 50, 14, 404, 4); c.fill();
+            c.fillStyle = '#94a3b8'; drawRoundRect(c, 295, 130, 125, 12, 4); c.fill();
+
+            // Graduated Glass Burette (HCl)
+            const hclFrac = Math.max(0.05, 1 - s.hclVol / 50);
+            c.fillStyle = 'rgba(226,232,240,0.22)';
+            c.fillRect(408, 65 + (1 - hclFrac) * 165, 24, hclFrac * 165);
+            c.strokeStyle = 'rgba(226,232,240,0.8)'; c.lineWidth = 2.4;
+            c.strokeRect(408, 60, 24, 175);
+            c.beginPath(); c.moveTo(414, 235); c.lineTo(420, 272); c.lineTo(426, 235); c.stroke();
+
+            // Stopcock Valve (click to toggle)
+            c.fillStyle = s.valve === 0 ? '#ef4444' : '#10b981';
+            drawRoundRect(c, 400, 238, 40, 14, 5); c.fill();
+            c.fillStyle = '#cbd5e1'; c.font = 'bold 11px Tahoma, sans-serif'; c.textAlign = 'left';
+            c.fillText('HCl (سحاحة)', 442, 115);
+
+            // Falling acid drops
+            c.fillStyle = '#e0f2fe';
+            s.drops.forEach(d => { c.beginPath(); c.ellipse(d.x, d.y, 3, 5.5, 0, 0, Math.PI * 2); c.fill(); });
+
+            // Indicator color based on pH
+            let flCol = 'rgba(236, 72, 153, 0.62)'; // Phenolphthalein pink
+            if (s.indicator === 'phen') {
+              flCol = pH > 8.2 ? 'rgba(236, 72, 153, 0.65)' : (pH > 7.2 ? 'rgba(244, 114, 182, 0.28)' : 'rgba(226, 232, 240, 0.24)');
+            } else {
+              flCol = pH > 7.6 ? 'rgba(37, 99, 235, 0.62)' : (pH >= 6.4 ? 'rgba(139, 92, 246, 0.62)' : 'rgba(239, 68, 68, 0.62)');
+            }
+
+            // Erlenmeyer Conical Flask
+            c.save();
+            c.beginPath();
+            c.moveTo(395, 315); c.lineTo(445, 315); c.lineTo(445, 345);
+            c.lineTo(492, 444); c.quadraticCurveTo(492, 456, 480, 456);
+            c.lineTo(360, 456); c.quadraticCurveTo(348, 456, 348, 444);
+            c.lineTo(395, 345); c.closePath();
+            c.save(); c.clip();
+            c.fillStyle = flCol; c.fillRect(340, 385 - s.hclVol * 0.7, 160, 100);
+            c.restore();
+            c.strokeStyle = 'rgba(226,232,240,0.8)'; c.lineWidth = 3; c.stroke();
+            c.restore();
+
+            // Digital pH Meter
+            c.fillStyle = '#1e293b'; c.strokeStyle = '#64748b'; c.lineWidth = 2.4;
+            drawRoundRect(c, 615, 200, 210, 150, 14); c.fill(); c.stroke();
+            c.fillStyle = '#090d16'; drawRoundRect(c, 635, 240, 170, 62, 8); c.fill();
+            c.fillStyle = '#cbd5e1'; c.font = 'bold 12.5px Tahoma, sans-serif'; c.textAlign = 'center';
+            c.fillText('مقياس الحموضة الرقمي pH', 720, 224);
+            c.fillStyle = Math.abs(pH - 7) < 0.6 ? '#34d399' : (pH > 7 ? '#60a5fa' : '#f87171');
+            c.font = '900 32px monospace';
+            c.fillText('pH ' + pH.toFixed(1), 720, 282);
+            c.fillStyle = '#94a3b8'; c.font = 'bold 12px Tahoma, sans-serif';
+            c.fillText(Math.abs(pH - 7) < 0.6 ? 'متعادل ✓' : (pH > 7 ? 'وسط أساسي (NaOH)' : 'وسط حمضي (HCl)'), 720, 330);
+
+            s.sparks.forEach(p => { c.fillStyle = '#fde047'; c.beginPath(); c.arc(p.x, p.y, 3.2, 0, Math.PI * 2); c.fill(); });
+          } else {
+            // Stage 2: Evaporating Dish over Bunsen Burner
+            drawBunsenBurner(c, 480, 478, s.evapProg < 1 ? 0.9 : 0.25, sec);
+            // Tripod stand
+            c.strokeStyle = '#64748b'; c.lineWidth = 6;
+            c.beginPath(); c.moveTo(395, 326); c.lineTo(565, 326); c.moveTo(410, 326); c.lineTo(390, 478); c.moveTo(550, 326); c.lineTo(570, 478); c.stroke();
+
+            // Porcelain Evaporating Dish
+            c.fillStyle = '#f8fafc'; c.strokeStyle = '#cbd5e1'; c.lineWidth = 3;
+            c.beginPath(); c.arc(480, 275, 86, Math.PI * 0.14, Math.PI * 0.86); c.closePath(); c.fill(); c.stroke();
+
+            // Remaining water evaporating
+            if (s.evapProg < 0.95) {
+              c.fillStyle = `rgba(56, 189, 248, ${(1 - s.evapProg) * 0.5})`;
+              c.fillRect(415, 294 + s.evapProg * 22, 130, 24 * (1 - s.evapProg));
+            }
+            // Gleaming white cubic NaCl crystals appearing
+            if (s.evapProg > 0.35) {
+              const cnt = Math.round(((s.evapProg - 0.35) / 0.65) * 28);
+              c.fillStyle = '#ffffff'; c.strokeStyle = '#94a3b8'; c.lineWidth = 1;
+              for (let i = 0; i < cnt; i++) {
+                const cx = 428 + ((i * 19) % 104), cy = 304 + (i % 3) * 5;
+                c.fillRect(cx, cy, 8, 8); c.strokeRect(cx, cy, 8, 8);
+              }
+            }
+
+            s.steam.forEach(p => {
+              c.fillStyle = `rgba(241,245,249,${Math.max(0, p.life * 0.35)})`;
+              c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill();
+            });
+          }
+        },
+        info(s) {
+          const pH = calcTitrationPH(s.hclVol);
+          return {
+            eq: 'HCl + NaOH  →  NaCl + H₂O',
+            metrics: [
+              { label: 'حجم HCl المضاف', val: s.hclVol.toFixed(1) + ' mL' },
+              { label: 'قيمة pH', val: pH.toFixed(1), cls: Math.abs(pH - 7) < 0.6 ? 'emerald' : 'amber' },
+              { label: 'المرحلة', val: s.stage === 'titrate' ? 'المعايرة' : 'التبخير ' + Math.round(s.evapProg * 100) + '%', cls: 'blue' }
+            ],
+            obs: s.stage === 'evaporate'
+              ? 'بتبخير المحلول المتعادل يتصاعد بخار الماء وتبقى بلورات كلوريد الصوديوم NaCl البيضاء المكعبة.'
+              : 'يتغيّر لون المشعر فجأة عند نقطة التعادل (pH = 7، عند 25 mL) حيث يتحول الحمض والأساس إلى ملح وماء.',
+            chaos: 'غليان فجائي ناشر للحرارة ورذاذ مع شرر في مقياس pH بسبب فتح الصنبور بحمض مركز!'
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 7: ذوبان الأملاح في الماء — ص 151
+      ----------------------------------------------------------------------- */
+      {
+        id: 'u4_solub',
+        page: 'ص 151',
+        short: 'ذوبان الأملاح',
+        title: 'ذوبان الأملاح في الماء (مقارنة الأملاح الذوابة وشحيحة الذوبان)',
+        hint: '🔬 أضف الأملاح للأنابيب الأربعة واضغط "رجّ الأنابيب" ثم فعّل "العدسة المجهرية"!',
+        tip: 'الأملاح الذوابة (NaCl, KNO₃) تفككها جزيئات الماء القطبية إلى أيونات حرة، ويزداد ذوبان KNO₃ بوضوح مع ارتفاع الحرارة؛ أما CaCO₃ وAgCl فشحيحة الذوبان وتبقى مترسبة.',
+        init() {
+          return {
+            temp: 25,       // 10 .. 90 °C
+            added: true,
+            shaken: 0,
+            micro: false,
+            stopperY: 132, stopperVy: 0, stopperShot: false
+          };
+        },
+        controls(s) {
+          return [
+            { type: 'range', key: 'temp', label: 'درجة حرارة الماء (T)', min: 10, max: 90, step: 5, unit: '°C' },
+            { type: 'btn', action: 'shake', label: '🧪 رجّ وتحريك الأنابيب الأربعة', cls: 'btn-emerald' },
+            { type: 'toggle', key: 'micro', label: '🔬 العدسة المجهرية (تفكك الشبكة البلورية)' }
+          ];
+        },
+        onAction(s, act) {
+          if (act === 'shake') { s.shaken = 1.0; Sound.clink(); }
+        },
+        onChaosToggle(s) {
+          if (s.chaos) {
+            s.temp = 100; s.stopperShot = true; s.stopperVy = -580; Sound.pop(true);
+            showCanvasToast('💥 تسخين مفرط لأنبوب مغلق! طارت السدادة المطاطية بقوة بفعل ضغط البخار!', 'danger', 3800);
+          } else {
+            s.stopperShot = false; s.stopperY = 132; s.stopperVy = 0; s.temp = 25;
+          }
+        },
+        update(s, dt) {
+          if (s.shaken > 0) s.shaken = Math.max(0, s.shaken - dt * 1.4);
+          if (s.stopperShot) {
+            s.stopperVy += 520 * dt;
+            s.stopperY += s.stopperVy * dt;
+          }
+          Sound.setSizzle(s.temp > 65 || s.chaos ? 0.45 : 0);
+        },
+        draw(c, s, vw, vh, sec) {
+          drawLabBench(c);
+          const salts = [
+            { name: 'NaCl', ar: 'ذواب جداً', sol: 1.0, col: '#f8fafc' },
+            { name: 'KNO₃', ar: 'يزداد بالحرارة', sol: Math.min(1, 0.35 + ((s.temp - 10) / 80) * 0.65), col: '#e0f2fe' },
+            { name: 'CaCO₃', ar: 'غير ذواب', sol: 0.02, col: '#f1f5f9' },
+            { name: 'AgCl', ar: 'شحيح الذوبان', sol: 0.01, col: '#e2e8f0' }
+          ];
+
+          // Wooden Test Tube Rack
+          c.fillStyle = '#78350f'; c.strokeStyle = '#451a03'; c.lineWidth = 2;
+          drawRoundRect(c, 155, 225, 650, 16, 5); c.fill(); c.stroke();
+          drawRoundRect(c, 145, 445, 670, 26, 6); c.fill(); c.stroke();
+
+          salts.forEach((sl, idx) => {
+            const x = 220 + idx * 155 + (s.shaken > 0 ? Math.sin(sec * 38 + idx) * 7 * s.shaken : 0);
+            const y = 148;
+            drawTestTube(c, x, y, 56, 285, 0.68, `rgba(56, 189, 248, ${0.22 + (s.temp - 10) * 0.002})`, sl.name);
+
+            // Undissolved solid pile at bottom
+            const rem = 1 - sl.sol;
+            if (rem > 0.05) {
+              const ph = 8 + rem * 38;
+              c.fillStyle = sl.col;
+              c.beginPath();
+              c.arc(x + 28, y + 257, 25, 0, Math.PI);
+              c.fillRect(x + 4, y + 257 - ph * 0.5, 48, ph * 0.5);
+              c.fill();
+            }
+
+            // Status pill above tube
+            c.fillStyle = sl.sol > 0.7 ? 'rgba(5,150,105,0.9)' : (sl.sol > 0.25 ? 'rgba(217,119,6,0.9)' : 'rgba(225,29,72,0.85)');
+            drawRoundRect(c, x - 20, 108, 96, 24, 7); c.fill();
+            c.fillStyle = '#ffffff'; c.font = 'bold 11px Tahoma, sans-serif'; c.textAlign = 'center';
+            c.fillText(sl.ar, x + 28, 124);
+          });
+
+          // Flying Rubber Stopper in Chaos Mode
+          if (s.stopperShot || s.chaos) {
+            c.fillStyle = '#1e293b'; c.strokeStyle = '#94a3b8'; c.lineWidth = 2;
+            drawRoundRect(c, 226, s.stopperY, 44, 24, 4); c.fill(); c.stroke();
+          }
+
+          // Heating glow beneath rack if temp > 40°C
+          if (s.temp > 40) {
+            const hg = c.createRadialGradient(480, 465, 20, 480, 465, 280);
+            hg.addColorStop(0, `rgba(249, 115, 22, ${((s.temp - 40) / 60) * 0.4})`);
+            hg.addColorStop(1, 'rgba(249, 115, 22, 0)');
+            c.fillStyle = hg; c.fillRect(140, 390, 680, 90);
+          }
+
+          // Microscopic Lens Overlay
+          if (s.micro) {
+            c.save();
+            c.fillStyle = 'rgba(9, 13, 22, 0.94)'; c.strokeStyle = '#38bdf8'; c.lineWidth = 3;
+            drawRoundRect(c, 150, 56, 660, 360, 18); c.fill(); c.stroke();
+            c.fillStyle = '#38bdf8'; c.font = '900 15px Tahoma, sans-serif'; c.textAlign = 'center';
+            c.fillText('🔬 العدسة المجهرية: مقارنة تفكك الشبكة البلورية في الماء', 480, 88);
+
+            // Left: Soluble NaCl dissociating into Na+ and Cl- surrounded by H2O
+            c.fillStyle = '#34d399'; c.font = 'bold 13px Tahoma, sans-serif';
+            c.fillText('ملح ذواب (NaCl): جزيئات الماء تفصل الأيونات الحرة', 315, 118);
+            for (let i = 0; i < 8; i++) {
+              const ix = 215 + ((i * 53 + sec * 32) % 200);
+              const iy = 165 + Math.sin(sec * 2.2 + i) * 70 + 80;
+              const isNa = i % 2 === 0;
+              c.fillStyle = isNa ? '#f59e0b' : '#10b981';
+              c.beginPath(); c.arc(ix, iy, 13, 0, Math.PI * 2); c.fill();
+              c.fillStyle = '#0f172a'; c.font = 'bold 11px monospace';
+              c.fillText(isNa ? 'Na⁺' : 'Cl⁻', ix, iy + 4);
+            }
+
+            // Divider
+            c.strokeStyle = 'rgba(148,163,184,0.3)'; c.lineWidth = 2;
+            c.beginPath(); c.moveTo(480, 110); c.lineTo(480, 395); c.stroke();
+
+            // Right: Insoluble AgCl intact crystal lattice at bottom
+            c.fillStyle = '#f87171'; c.font = 'bold 13px Tahoma, sans-serif';
+            c.fillText('ملح غير ذواب (AgCl): شبكة بلورية متماسكة في القعر', 645, 118);
+            for (let r = 0; r < 3; r++) {
+              for (let col = 0; col < 5; col++) {
+                const lx = 575 + col * 34 + Math.sin(sec * 12 + r + col) * 1.2;
+                const ly = 305 + r * 30;
+                const isAg = (r + col) % 2 === 0;
+                c.fillStyle = isAg ? '#cbd5e1' : '#059669';
+                c.beginPath(); c.arc(lx, ly, 13, 0, Math.PI * 2); c.fill();
+                c.fillStyle = '#0f172a'; c.font = 'bold 10px monospace';
+                c.fillText(isAg ? 'Ag⁺' : 'Cl⁻', lx, ly + 3);
+              }
+            }
+            c.restore();
+          }
+        },
+        info(s) {
+          return {
+            eq: `NaCl(s) —H₂O→ Na⁺(aq) + Cl⁻(aq)   |   T = ${s.temp}°C`,
+            metrics: [
+              { label: 'حرارة الماء', val: s.temp + ' °C', cls: 'amber' },
+              { label: 'ذوبان KNO₃', val: Math.round(35 + ((s.temp - 10) / 80) * 65) + '%', cls: 'emerald' },
+              { label: 'ذوبان AgCl / CaCO₃', val: '< 1% (راسب)', cls: 'rose' }
+            ],
+            obs: 'تختلف الأملاح بشدة في قابليتها للذوبان في الماء: NaCl وKNO₃ ذوابة، بينما CaCO₃ وAgCl شحيحة الذوبان وتترسب في القعر.',
+            chaos: 'غليان عنيف داخل الأنبوب المغلق قذف السدادة المطاطية للأعلى بصوت فرقعة قوي!'
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 8: تحضير راسب كلوريد الفضة وفصله بالترشيح — ص 152–153
+      ----------------------------------------------------------------------- */
+      {
+        id: 'u4_agcl',
+        page: 'ص 152–153',
+        short: 'ترسيب وترشيح AgCl',
+        title: 'تحضير راسب كلوريد الفضة (AgCl) وفصله بالترشيح',
+        hint: '🧪 المرحلة 1: اسكب AgNO₃ للترسيب • المرحلة 2: رشّح الخليط عبر القمع وورق الترشيح!',
+        tip: 'يفصل ورق الترشيح الراسب الصلب الأبيض (AgCl) ويبقيه في القمع بينما يمر الرشاح الصافي (محلول NaNO₃) للأسفل. تعريض AgCl للضوء يغمّق لونه للرمادي البنفسجي!',
+        init() {
+          return {
+            stage: 1, // 1: precipitation, 2: filtration
+            precipDone: false, pour1: 0,
+            filtering: false, filtProg: 0,
+            uvLight: false, uvDark: 0,
+            paperTorn: false, drips: []
+          };
+        },
+        controls(s) {
+          const list = [
+            { type: 'seg', key: 'stage', label: 'مرحلة التجربة', options: [
+              { value: 1, label: 'المرحلة 1: الترسيب' },
+              { value: 2, label: 'المرحلة 2: الترشيح' }
+            ]}
+          ];
+          if (s.stage === 1) {
+            list.push({ type: 'btn', action: 'doPrecip', label: '🧪 سكب نترات الفضة AgNO₃ فوق NaCl', cls: 'btn-emerald' });
+          } else {
+            list.push({ type: 'btn', action: 'doFilter', label: '🔽 سكب الخليط في قمع الترشيح', cls: 'btn-blue' });
+            list.push({ type: 'toggle', key: 'uvLight', label: '☀️ تعريض راسب AgCl للضوء (اختبار حساسية الضوء)' });
+          }
+          return list;
+        },
+        onAction(s, act, refresh) {
+          if (act === 'doPrecip') {
+            s.pour1 = 0.01; Sound.pour();
+          } else if (act === 'doFilter') {
+            s.filtering = true; s.filtProg = 0; Sound.pour();
+          }
+        },
+        onChaosToggle(s) {
+          if (s.chaos) {
+            s.stage = 2; s.paperTorn = true; s.filtering = true; s.filtProg = 0.1; Sound.crack();
+            showCanvasToast('💥 سكب سريع جداً مزّق ورقة الترشيح المبللة فتسرب الراسب العكر إلى الدورق السفلي!', 'danger', 4200);
+          } else {
+            s.paperTorn = false;
+          }
+        },
+        update(s, dt) {
+          if (s.stage === 1 && s.pour1 > 0 && s.pour1 < 1) {
+            s.pour1 = Math.min(1, s.pour1 + dt * 0.55);
+            if (s.pour1 >= 0.45 && !s.precipDone) {
+              s.precipDone = true; Sound.chime();
+              showCanvasToast('✨ تكوّن راسب أبيض متجبّن من كلوريد الفضة AgCl↓ — انتقل للمرحلة 2 للترشيح!', '', 3600);
+            }
+          }
+          if (s.stage === 2) {
+            if (s.filtering && s.filtProg < 1) {
+              s.filtProg = Math.min(1, s.filtProg + dt * (s.paperTorn ? 0.5 : 0.2));
+              if (Math.random() < 0.35) {
+                s.drips.push({ x: 480, y: 278, vy: 185 });
+                Sound.drop(1.3);
+              }
+              if (s.filtProg >= 1) {
+                s.filtering = false;
+                if (!s.paperTorn) Sound.chime();
+              }
+            }
+            s.drips = s.drips.filter(d => { d.y += d.vy * dt; return d.y < 430; });
+            if (s.uvLight && s.filtProg > 0.25) {
+              s.uvDark = Math.min(1, s.uvDark + dt * 0.25);
+            }
+          }
+        },
+        draw(c, s, vw, vh, sec) {
+          drawLabBench(c);
+          if (s.stage === 1) {
+            // Pouring AgNO3 into NaCl
+            c.save(); c.translate(370, 150);
+            c.rotate(s.pour1 > 0 && s.pour1 < 1 ? Math.sin(s.pour1 * Math.PI) * 0.68 : 0);
+            drawBeaker(c, -55, -65, 100, 120, Math.max(0.1, 0.75 * (1 - s.pour1 * 0.8)), 'rgba(226,232,240,0.32)', sec, 'AgNO₃');
+            c.restore();
+            if (s.pour1 > 0.1 && s.pour1 < 0.9) {
+              c.strokeStyle = 'rgba(226,232,240,0.75)'; c.lineWidth = 6;
+              c.beginPath(); c.moveTo(418, 165); c.lineTo(475, 315); c.stroke();
+            }
+            drawBeaker(c, 390, 230, 200, 235, s.precipDone ? 0.78 : 0.48, s.precipDone ? 'rgba(241,245,249,0.62)' : 'rgba(186,230,253,0.24)', sec, 'NaCl → راسب AgCl أبيض');
+            if (s.precipDone) {
+              c.fillStyle = '#ffffff';
+              drawRoundRect(c, 396, 425, 188, 36, 6); c.fill();
+            }
+          } else {
+            // Stage 2: Conical Funnel + White Filter Paper + Receiving Flask
+            // Stand ring
+            c.fillStyle = '#334155'; drawRoundRect(c, 265, 452, 240, 22, 6); c.fill();
+            c.fillStyle = '#64748b'; drawRoundRect(c, 285, 95, 14, 360, 4); c.fill();
+            c.fillStyle = '#94a3b8'; drawRoundRect(c, 295, 220, 140, 10, 4); c.fill();
+
+            // Receiving Flask at bottom
+            const filtCol = s.paperTorn ? 'rgba(241, 245, 249, 0.68)' : 'rgba(186, 230, 253, 0.34)';
+            drawBeaker(c, 405, 315, 150, 152, s.filtProg * 0.72, filtCol, sec, s.paperTorn ? 'رشاح عكر (فشل الترشيح!)' : 'رشاح صافٍ (NaNO₃)');
+
+            // Glass Funnel
+            c.strokeStyle = 'rgba(226,232,240,0.82)'; c.lineWidth = 3;
+            c.beginPath();
+            c.moveTo(410, 155); c.lineTo(472, 235); c.lineTo(472, 295);
+            c.moveTo(550, 155); c.lineTo(488, 235); c.lineTo(488, 295);
+            c.stroke();
+
+            // White Conical Filter Paper inside funnel
+            c.fillStyle = '#f8fafc';
+            c.beginPath(); c.moveTo(418, 158); c.lineTo(542, 158); c.lineTo(480, 232); c.closePath(); c.fill();
+            if (s.paperTorn) {
+              c.strokeStyle = '#ef4444'; c.lineWidth = 3;
+              c.beginPath(); c.moveTo(474, 212); c.lineTo(486, 232); c.stroke();
+            }
+
+            // Accumulated AgCl Residue on Filter Paper (photoreduces to violet-grey under UV!)
+            if (s.filtProg > 0.1 && !s.paperTorn) {
+              const d = s.uvDark;
+              c.fillStyle = `rgb(${Math.round(248 - d * 125)}, ${Math.round(250 - d * 145)}, ${Math.round(252 - d * 95)})`;
+              c.beginPath();
+              c.moveTo(445, 195); c.lineTo(515, 195); c.lineTo(480, 230); c.closePath(); c.fill();
+              c.fillStyle = '#cbd5e1'; c.font = 'bold 12px Tahoma, sans-serif'; c.textAlign = 'left';
+              c.fillText(d > 0.4 ? 'راسب AgCl (اسودّ بالضوء!)' : 'راسب AgCl أبيض', 560, 200);
+            }
+
+            // UV light rays
+            if (s.uvLight) {
+              c.strokeStyle = 'rgba(167, 139, 250, 0.55)'; c.lineWidth = 3;
+              for (let k = -2; k <= 2; k++) {
+                c.beginPath(); c.moveTo(480 + k * 25, 36); c.lineTo(480 + k * 14, 175); c.stroke();
+              }
+            }
+
+            // Falling filtrate drops
+            c.fillStyle = s.paperTorn ? '#ffffff' : '#bae6fd';
+            s.drips.forEach(d => { c.beginPath(); c.ellipse(d.x, d.y, 3.2, 5.5, 0, 0, Math.PI * 2); c.fill(); });
+          }
+        },
+        info(s) {
+          return {
+            eq: 'AgNO₃ + NaCl  →  AgCl↓ (راسب أبيض) + NaNO₃',
+            metrics: [
+              { label: 'المرحلة', val: s.stage === 1 ? '1: الترسيب' : '2: الترشيح' },
+              { label: 'الراسب في القمع', val: s.paperTorn ? 'تسرّب للأسفل!' : 'AgCl صلب', cls: s.paperTorn ? 'rose' : 'emerald' },
+              { label: 'حساسية الضوء', val: s.uvDark > 0.3 ? 'تلوّن بنفسجي-رمادي' : 'أبيض نقي', cls: 'amber' }
+            ],
+            obs: s.stage === 1
+              ? 'يتشكل راسب أبيض كثيف من كلوريد الفضة عند إضافة AgNO₃ إلى NaCl.'
+              : 'يحجز ورق الترشيح الراسب الصلب AgCl ويمرر الرشاح الصافي NaNO₃؛ وعند تعريض AgCl للضوء يتفكك ضوئياً ويغمّق لونه.',
+            chaos: 'تمزّقت ورقة الترشيح المبللة بسبب السكب السريع فتسرّب الراسب العكر إلى الدورق السفلي!'
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 9: الناقلية الكهربائية للأملاح — ص 154
+      ----------------------------------------------------------------------- */
+      {
+        id: 'u4_cond',
+        page: 'ص 154',
+        short: 'الناقلية الكهربائية للأملاح',
+        title: 'الناقلية الكهربائية للأملاح (صلب — ماء مقطر — محلول — مصهور)',
+        hint: '💡 بدّل بين الحالات الأربع وأغلق القاطعة، وفعّل "العدسة المجهرية" لرؤية حركة الأيونات!',
+        tip: 'الملح الصلب لا ينقل الكهرباء لأن أيوناته مقيدة في الشبكة البلورية؛ أما محلوله المائي ومصهره فينقلان التيار بقوة لاحتوائهما على أيونات حرة الحركة (Na⁺ وCl⁻).',
+        init() {
+          const ions = [];
+          for (let i = 0; i < 18; i++) {
+            ions.push({ x: 375 + (i % 6) * 40, y: 315 + Math.floor(i / 6) * 38, charge: i % 2 === 0 ? 1 : -1 });
+          }
+          return {
+            stateType: 'aq', // 'solid' | 'water' | 'aq' | 'molten'
+            closed: true,
+            conc: 65,        // % concentration for aq
+            micro: false,
+            ions,
+            bulbBlown: false, sparks: [], smoke: [], cl2: []
+          };
+        },
+        controls(s) {
+          const list = [
+            { type: 'seg', key: 'stateType', label: 'حالة العيّنة المختبرة', options: [
+              { value: 'solid', label: 'ملح صلب NaCl(s)' },
+              { value: 'water', label: 'ماء مقطر H₂O' },
+              { value: 'aq', label: 'محلول ملحي NaCl(aq)' },
+              { value: 'molten', label: 'ملح مصهور (801°C)' }
+            ]},
+            { type: 'toggle', key: 'closed', label: '🔒 إغلاق القاطعة الكهربائية' },
+            { type: 'toggle', key: 'micro', label: '🔬 العدسة المجهرية (حركة الأيونات)' }
+          ];
+          if (s.stateType === 'aq') {
+            list.push({ type: 'range', key: 'conc', label: 'تركيز المحلول الملحي', min: 10, max: 100, step: 5, unit: '%' });
+          }
+          if (s.bulbBlown) {
+            list.push({ type: 'btn', action: 'fixBulb', label: '💡 استبدال المصباح المحترق', cls: 'btn-emerald' });
+          }
+          return list;
+        },
+        onAction(s, act, refresh) {
+          if (act === 'fixBulb') { s.bulbBlown = false; s.chaos = false; s.sparks = []; s.cl2 = []; refresh(); }
+        },
+        onChaosToggle(s, refresh) {
+          if (s.chaos) {
+            s.stateType = 'aq'; s.closed = true; s.conc = 100; s.bulbBlown = true;
+            Sound.pop(true); Sound.crack();
+            for (let i = 0; i < 32; i++) {
+              const a = Math.random() * Math.PI * 2, sp = 75 + Math.random() * 200;
+              s.sparks.push({ x: 480, y: 112, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.65 });
+            }
+            showCanvasToast('💥 جهد عالٍ في محلول ملحي مركز! تصاعدت أبخرة الكلور وانفجر المصباح!', 'danger', 4200);
+            refresh();
+          }
+        },
+        update(s, dt) {
+          const mA = getCondCurrent(s);
+          Sound.setHum(mA > 5 ? Math.min(0.8, mA / 320) : 0);
+          Sound.setSizzle(s.stateType === 'molten' ? 0.55 : 0);
+
+          // Move free ions toward opposite electrodes in aq / molten
+          if (s.stateType === 'aq' || s.stateType === 'molten') {
+            const drift = s.closed && !s.bulbBlown ? 65 : 14;
+            s.ions.forEach(ion => {
+              // Cathode (-) is left (395), Anode (+) is right (565)
+              ion.x += (ion.charge > 0 ? -drift : drift) * dt;
+              if (ion.x < 375) ion.x = 580;
+              if (ion.x > 580) ion.x = 375;
+            });
+          }
+
+          if (s.chaos) {
+            if (Math.random() < dt * 10) {
+              s.cl2.push({ x: 545 + (Math.random() - 0.5) * 20, y: 265, vy: -45 - Math.random() * 30, r: 9, life: 1.4 });
+            }
+          }
+          s.sparks = s.sparks.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 320 * dt; p.life -= dt; return p.life > 0; });
+          s.cl2 = s.cl2.filter(p => { p.y += p.vy * dt; p.r += 12 * dt; p.life -= dt; return p.life > 0; });
+        },
+        draw(c, s, vw, vh, sec) {
+          drawLabBench(c);
+          const mA = getCondCurrent(s);
+          const glow = s.bulbBlown ? 0 : Math.min(1, mA / 260);
+
+          // Circuit wires
+          c.strokeStyle = '#dc2626'; c.lineWidth = 5;
+          c.beginPath(); c.moveTo(190, 210); c.lineTo(190, 120); c.lineTo(448, 120); c.stroke();
+          c.beginPath(); c.moveTo(512, 120); c.lineTo(765, 120); c.lineTo(765, 225); c.stroke();
+          c.strokeStyle = '#1e293b';
+          c.beginPath(); c.moveTo(190, 285); c.lineTo(190, 350); c.lineTo(422, 350); c.lineTo(422, 275); c.stroke();
+          c.beginPath(); c.moveTo(765, 305); c.lineTo(765, 350); c.lineTo(538, 350); c.lineTo(538, 275); c.stroke();
+
+          // Battery (left)
+          c.fillStyle = '#334155'; c.strokeStyle = '#64748b'; c.lineWidth = 2;
+          drawRoundRect(c, 150, 210, 80, 76, 10); c.fill(); c.stroke();
+          c.fillStyle = '#f8fafc'; c.font = 'bold 12px Tahoma, sans-serif'; c.textAlign = 'center';
+          c.fillText('بطارية 12V', 190, 252);
+
+          // Digital Ammeter (right)
+          c.fillStyle = '#1e293b'; c.strokeStyle = '#64748b'; c.lineWidth = 2;
+          drawRoundRect(c, 692, 225, 146, 82, 12); c.fill(); c.stroke();
+          c.fillStyle = '#090d16'; drawRoundRect(c, 706, 250, 118, 44, 6); c.fill();
+          c.fillStyle = '#34d399'; c.font = '900 20px monospace';
+          c.fillText(Math.round(mA) + ' mA', 765, 279);
+          c.fillStyle = '#cbd5e1'; c.font = 'bold 11px Tahoma, sans-serif';
+          c.fillText('مقياس أمبير', 765, 243);
+
+          // Incandescent Bulb (top center)
+          c.save(); c.translate(480, 112);
+          if (glow > 0.04) {
+            const bl = c.createRadialGradient(0, 0, 5, 0, 0, 85 + glow * 65);
+            bl.addColorStop(0, `rgba(255,248,200,${0.9 * glow})`);
+            bl.addColorStop(0.4, `rgba(251,191,36,${0.45 * glow})`);
+            bl.addColorStop(1, 'rgba(251,146,60,0)');
+            c.fillStyle = bl; c.beginPath(); c.arc(0, 0, 145, 0, Math.PI * 2); c.fill();
+          }
+          c.fillStyle = s.bulbBlown ? 'rgba(71,85,105,0.5)' : `rgba(255,242,180,${0.15 + glow * 0.45})`;
+          c.strokeStyle = 'rgba(226,232,240,0.75)'; c.lineWidth = 2.4;
+          c.beginPath(); c.arc(0, 0, 30, 0, Math.PI * 2); c.fill(); c.stroke();
+          c.restore();
+
+          // Molten state Bunsen burner below beaker
+          if (s.stateType === 'molten') {
+            drawBunsenBurner(c, 480, 520, 0.9, sec);
+          }
+
+          // Graphite Electrodes dipping into Beaker
+          c.fillStyle = '#334155';
+          c.fillRect(415, 255, 14, 150);
+          c.fillRect(531, 255, 14, 150);
+          c.fillStyle = '#38bdf8'; c.font = 'bold 14px monospace'; c.textAlign = 'center';
+          c.fillText('−', 422, 248); c.fillStyle = '#f87171'; c.fillText('+', 538, 248);
+
+          // Sample Beaker
+          const liqCol = s.stateType === 'molten'
+            ? 'rgba(249, 115, 22, 0.72)'
+            : (s.stateType === 'solid' ? 'rgba(0,0,0,0)' : 'rgba(56, 189, 248, 0.34)');
+          drawBeaker(c, 360, 250, 240, 200, s.stateType === 'solid' ? 0 : 0.72, liqCol, sec, '');
+
+          if (s.stateType === 'solid') {
+            c.fillStyle = '#f1f5f9';
+            drawRoundRect(c, 368, 378, 224, 66, 6); c.fill();
+          }
+
+          // Microscopic Ionic View inside beaker
+          if (s.micro) {
+            if (s.stateType === 'water') {
+              c.fillStyle = '#93c5fd'; c.font = 'bold 13px Tahoma, sans-serif'; c.textAlign = 'center';
+              c.fillText('جزيئات H₂O متعادلة — لا توجد أيونات حرة!', 480, 355);
+            } else {
+              s.ions.forEach((ion, i) => {
+                const ix = s.stateType === 'solid' ? 395 + (i % 6) * 34 + Math.sin(sec * 16 + i) * 1.4 : ion.x;
+                const iy = s.stateType === 'solid' ? 394 + Math.floor(i / 6) * 20 : ion.y;
+                c.fillStyle = ion.charge > 0 ? '#f59e0b' : '#10b981';
+                c.beginPath(); c.arc(ix, iy, 10, 0, Math.PI * 2); c.fill();
+                c.fillStyle = '#0f172a'; c.font = 'bold 9.5px monospace'; c.textAlign = 'center';
+                c.fillText(ion.charge > 0 ? 'Na⁺' : 'Cl⁻', ix, iy + 3);
+              });
+            }
+          }
+
+          // Chaos Chlorine Gas Fumes & Sparks
+          s.cl2.forEach(p => { c.fillStyle = `rgba(163, 230, 53, ${Math.max(0, p.life * 0.45)})`; c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill(); });
+          s.sparks.forEach(p => { c.fillStyle = '#fde047'; c.beginPath(); c.arc(p.x, p.y, 3.2, 0, Math.PI * 2); c.fill(); });
+        },
+        info(s) {
+          const mA = getCondCurrent(s);
+          const labels = {
+            solid: 'NaCl(s) صلب — أيونات مقيدة في الشبكة (0 mA)',
+            water: 'H₂O نقي — خالٍ من الأيونات الحرة (0 mA)',
+            aq: 'NaCl(aq) → Na⁺ + Cl⁻ (أيونات حرة ناقلة)',
+            molten: 'NaCl(l) مصهور (801°C) → Na⁺ + Cl⁻ (ناقل قوي)'
+          };
+          return {
+            eq: labels[s.stateType],
+            metrics: [
+              { label: 'شدة التيار I', val: Math.round(mA) + ' mA', cls: mA > 10 ? 'emerald' : 'rose' },
+              { label: 'حالة المصباح', val: s.bulbBlown ? 'محترق 💥' : (mA > 10 ? 'مضيء 💡' : 'منطفئ'), cls: 'amber' }
+            ],
+            obs: mA > 10
+              ? 'يضيء المصباح بقوة لأن الأيونات الحرة (Na⁺ وCl⁻) تتحرك نحو القطبين المخالفين وتنقل التيار الكهربائي.'
+              : 'لا يضيء المصباح لعدم وجود أيونات حرة الحركة تنقل الشحنات الكهربائية بين القطبين.',
+            chaos: 'جهد مفرط أدى لتصاعد غاز الكلور الأخضر المصفر واحتراق المصباح الكهربائي!'
+          };
+        }
+      }
+    ];
+
+    /* =========================================================================
+       4. CHEMICAL COMPUTATION HELPERS
+    ========================================================================= */
+    function calcTitrationPH(vol) {
+      if (vol < 24.5) return Math.max(8.5, 13.0 - (vol / 24.5) * 4.2);
+      if (vol <= 25.5) return 7.0;
+      return Math.max(1.2, 5.2 - ((vol - 25.5) / 24.5) * 4.0);
+    }
+
+    function getCondCurrent(s) {
+      if (!s.closed || s.bulbBlown) return 0;
+      if (s.stateType === 'solid' || s.stateType === 'water') return 0;
+      if (s.stateType === 'molten') return 310;
+      return 45 + (s.conc / 100) * 235;
+    }
+
+    /* =========================================================================
+       5. RUNTIME, TABS, CONTROLS & 60FPS ANIMATION LOOP
+    ========================================================================= */
+    let curIdx = 0, curExp = EXPERIMENTS[0], state = {}, lastTs = 0;
+
+    function renderTabs() {
+      document.getElementById('exp-tabs').innerHTML = EXPERIMENTS.map((e, i) => `
+        <button type="button" class="exp-tab ${i === curIdx ? 'active' : ''}" onclick="selectExp(${i})">
+          <span>${i + 1}. ${e.short}</span>
+          <span class="exp-tab-page">${e.page}</span>
+        </button>`).join('');
+    }
+
+    function renderControls() {
+      const panel = document.getElementById('controls-panel');
+      const defs = typeof curExp.controls === 'function' ? curExp.controls(state) : (curExp.controls || []);
+      panel.innerHTML = defs.map(c => {
+        if (c.type === 'range') {
+          return `
+            <div class="ctrl-box">
+              <div class="ctrl-row">
+                <span>${c.label}</span>
+                <span class="ctrl-val" id="val-${c.key}">${state[c.key]} ${c.unit || ''}</span>
+              </div>
+              <input id="rng-${c.key}" type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${state[c.key]}"
+                oninput="onRange('${c.key}', Number(this.value), '${c.unit || ''}')" />
+            </div>`;
+        }
+        if (c.type === 'seg') {
+          return `
+            <div class="ctrl-box">
+              <div class="ctrl-row"><span>${c.label}</span></div>
+              <div class="seg-group">
+                ${c.options.map(o => `<button type="button" class="seg-btn ${state[c.key] === o.value ? 'active' : ''}" onclick="onSeg('${c.key}', ${JSON.stringify(o.value).replace(/"/g, '&quot;')})">${o.label}</button>`).join('')}
+              </div>
+            </div>`;
+        }
+        if (c.type === 'toggle') {
+          const isOn = Boolean(state[c.key]);
+          return `
+            <button type="button" class="btn-toggle ${isOn ? 'on' : ''}" onclick="onToggle('${c.key}')">
+              <span>${c.label}</span>
+              <span class="pill-mini">${isOn ? 'مفعّل' : 'متوقف'}</span>
+            </button>`;
+        }
+        if (c.type === 'btn') {
+          return `<button type="button" class="btn btn-full ${c.cls || 'btn-emerald'}" onclick="onAction('${c.action}')">${c.label}</button>`;
+        }
+        return '';
+      }).join('');
+
+      document.getElementById('chaos-btn').classList.toggle('active', Boolean(state.chaos));
+      document.getElementById('chaos-pill').textContent = state.chaos ? 'مفعّل ⚡' : 'متوقف';
+    }
+
+    window.selectExp = function (idx) {
+      Sound.silenceAll();
+      Sound.click(640);
+      curIdx = (idx + EXPERIMENTS.length) % EXPERIMENTS.length;
+      curExp = EXPERIMENTS[curIdx];
+      state = curExp.init();
+      state.chaos = false;
+
+      document.getElementById('exp-page').textContent = curExp.page;
+      document.getElementById('exp-title').textContent = curExp.title;
+      document.getElementById('canvas-hint').textContent = curExp.hint;
+      document.getElementById('tip-box').innerHTML = '<strong>استنتاج علمي:</strong> ' + curExp.tip;
+      document.getElementById('canvas-toast').classList.remove('show');
+
+      renderTabs();
+      renderControls();
+      resizeCanvas();
+    };
+
+    window.stepExp = dir => window.selectExp(curIdx + dir);
+    window.onRange = (key, val, unit) => {
+      Sound.unlock();
+      state[key] = val;
+      const lbl = document.getElementById('val-' + key);
+      if (lbl) lbl.textContent = val + ' ' + unit;
+    };
+    window.onSeg = (key, val) => {
+      Sound.click();
+      state[key] = val;
+      if (curExp.onParamChange) curExp.onParamChange(state, key, val);
+      renderControls();
+    };
+    window.onToggle = key => {
+      Sound.click();
+      state[key] = !state[key];
+      renderControls();
+    };
+    window.onAction = act => {
+      Sound.click();
+      if (curExp.onAction) curExp.onAction(state, act, renderControls);
+    };
+    window.toggleChaos = () => {
+      Sound.click(340);
+      state.chaos = !state.chaos;
+      if (curExp.onChaosToggle) curExp.onChaosToggle(state, renderControls);
+      renderControls();
+    };
+    window.resetCurrent = () => {
+      Sound.silenceAll();
+      Sound.click(520);
+      state = curExp.init();
+      state.chaos = false;
+      document.getElementById('canvas-toast').classList.remove('show');
+      renderControls();
+    };
+
+    window.toggleSound = () => {
+      const next = !Sound.isEnabled();
+      Sound.setEnabled(next);
+      if (next) Sound.click();
+      const btn = document.getElementById('sound-btn');
+      btn.className = 'tool-btn ' + (next ? 'active-sound' : 'muted-sound');
+      document.getElementById('ico-vol-on').classList.toggle('hidden', !next);
+      document.getElementById('ico-vol-off').classList.toggle('hidden', next);
+      document.getElementById('sound-lbl').textContent = next ? 'الصوت مفعّل' : 'مكتوم';
+    };
+
+    window.toggleTheme = () => {
+      Sound.click();
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('ico-moon').classList.toggle('hidden', isDark);
+      document.getElementById('ico-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('theme-lbl').textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+    };
+
+    window.toggleProjector = on => {
+      Sound.click();
+      document.body.classList.toggle('projector-mode', on);
+      document.getElementById('exit-proj-btn').classList.toggle('hidden', !on);
+      setTimeout(resizeCanvas, 60);
+    };
+
+    // Unified Pointer Events
+    canvas.addEventListener('pointerdown', e => {
+      Sound.unlock();
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      if (curExp.onPointerDown && curExp.onPointerDown(state, toVirtual(e.clientX, e.clientY), renderControls)) {
+        canvas.classList.add('dragging');
+      }
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (curExp.onPointerMove) curExp.onPointerMove(state, toVirtual(e.clientX, e.clientY));
+    });
+    const endPtr = () => {
+      canvas.classList.remove('dragging');
+      if (curExp.onPointerUp) curExp.onPointerUp(state);
+    };
+    canvas.addEventListener('pointerup', endPtr);
+    canvas.addEventListener('pointercancel', endPtr);
+
+    function frame(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.04, Math.max(0.001, (ts - lastTs) / 1000));
+      lastTs = ts;
+      const sec = ts / 1000;
+
+      ctx.fillStyle = '#070b14';
+      ctx.fillRect(0, 0, cw, ch);
+
+      ctx.save();
+      ctx.translate(vOx, vOy);
+      ctx.scale(vScale, vScale);
+      if (curExp.update) curExp.update(state, dt, sec, renderControls);
+      if (curExp.draw) curExp.draw(ctx, state, VW, VH, sec);
+      ctx.restore();
+
+      if (curExp.info) {
+        const inf = curExp.info(state);
+        document.getElementById('eq-box').textContent = inf.eq || '';
+        document.getElementById('obs-box').textContent = inf.obs || '';
+        document.getElementById('metrics-row').innerHTML = (inf.metrics || []).map(m =>
+          `<div class="metric-chip"><span>${m.label}:</span><span class="metric-val ${m.cls || ''}">${m.val}</span></div>`
+        ).join('');
+        const cb = document.getElementById('chaos-banner');
+        if (state.chaos && inf.chaos) {
+          cb.textContent = '⚠️ ' + inf.chaos;
+          cb.classList.remove('hidden');
+        } else {
+          cb.classList.add('hidden');
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    function boot() {
+      resizeCanvas();
+      window.selectExp(0);
+      requestAnimationFrame(frame);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+  })();
+  </script>
+</body>
+</html>
