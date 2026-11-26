@@ -1,0 +1,2533 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>مختبر أ. عبد العزيز طُهماز | الفيزياء والكيمياء — الصف التاسع</title>
+  <meta name="description" content="المختبر الافتراضي التفاعلي للصف التاسع (المنهاج السوري) بإشراف الأستاذ عبد العزيز طُهماز — 34 تجربة فيزياء وكيمياء بمحاكاة واقعية، معادلات لحظية، أسئلة دورات، وبطاقات QR للنوطة." />
+  <meta name="application-name" content="مختبر أ. عبد العزيز طُهماز" />
+  <meta name="apple-mobile-web-app-title" content="مختبر أ. عبد العزيز طُهماز" />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- Open Graph & Google Site Name Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="مختبر أ. عبد العزيز طُهماز" />
+  <meta property="og:title" content="مختبر أ. عبد العزيز طُهماز | الفيزياء والكيمياء — الصف التاسع" />
+  <meta property="og:description" content="المختبر الافتراضي التفاعلي لمنهاج الصف التاسع — 34 تجربة فيزياء وكيمياء بمحاكاة واقعية مع أسئلة الدورات وبطاقات QR." />
+  <meta property="og:image" content="./logo-512.png" />
+  <meta property="og:locale" content="ar_SY" />
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="مختبر أ. عبد العزيز طُهماز | الفيزياء والكيمياء — الصف التاسع" />
+  <meta name="twitter:description" content="المختبر الافتراضي التفاعلي للصف التاسع — 34 تجربة فيزياء وكيمياء بمحاكاة واقعية." />
+  <meta name="twitter:image" content="./logo-512.png" />
+
+  <!-- Icons & PWA Manifest -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%233b82f6' stroke-width='3.5' transform='rotate(30 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%2310b981' stroke-width='3.5' transform='rotate(-30 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' fill='none' stroke='%2360a5fa' stroke-width='2.5' transform='rotate(90 32 32)'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./logo-512.png" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <!-- Structured Data (JSON-LD) for Google Site Name -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "مختبر أ. عبد العزيز طُهماز",
+    "alternateName": ["مختبر الأستاذ عبد العزيز طُهماز", "مختبر أ.عبد العزيز طُهماز"],
+    "description": "المختبر الافتراضي التفاعلي لمادة الفيزياء والكيمياء للصف التاسع — المنهاج السوري.",
+    "inLanguage": "ar"
+  }
+  </script>
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — CRISP SCIENTIFIC LIGHT MODE (DEFAULT) & DARK MODE
+    ========================================================================= */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+
+      --navy: #0f172a;
+      --phys: #2563eb;
+      --phys-hover: #1d4ed8;
+      --phys-soft: #eff6ff;
+      --chem: #059669;
+      --chem-hover: #047857;
+      --chem-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-hover: #b45309;
+      --amber-soft: #fffbeb;
+      --cyan: #0284c7;
+      --cyan-soft: #f0f9ff;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.16);
+      --radius: 16px;
+      --font: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+
+      --phys: #3b82f6;
+      --phys-hover: #2563eb;
+      --phys-soft: rgba(59, 130, 246, 0.16);
+      --chem: #10b981;
+      --chem-hover: #059669;
+      --chem-soft: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --amber-hover: #d97706;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.16);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.16);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body { display: flex; flex-direction: column; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; }
+    svg { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+    .hidden { display: none !important; }
+    .container { width: 100%; max-width: 1260px; margin: 0 auto; padding: 0 15px; }
+    .stack-lg { display: flex; flex-direction: column; gap: 20px; }
+    .stack-md { display: flex; flex-direction: column; gap: 12px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+
+    /* =========================================================================
+       2. HEADER
+    ========================================================================= */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    html.dark .site-header { background: rgba(17, 24, 39, 0.94); }
+
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; min-height: 66px; padding: 8px 0;
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 12px; min-width: 0; cursor: pointer; }
+    .brand-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      border: 2px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0; box-shadow: var(--shadow-sm);
+    }
+    .brand-avatar img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .brand-title { font-size: 16px; font-weight: 900; color: var(--text); line-height: 1.25; user-select: none; }
+    .brand-sub { font-size: 12px; font-weight: 700; color: var(--text-soft); }
+
+    .header-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text-muted); transition: 0.16s ease;
+    }
+    .icon-btn:hover { background: var(--phys-soft); color: var(--phys); border-color: var(--phys); }
+
+    /* =========================================================================
+       3. MAIN CONTENT, ANNOUNCEMENT, HERO & FILTER TABS
+    ========================================================================= */
+    main.app-main { flex: 1; padding: 18px 0 36px; }
+
+    .ad-banner {
+      background: linear-gradient(135deg, var(--amber-soft), var(--surface));
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      border-radius: var(--radius); padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; box-shadow: var(--shadow-sm);
+    }
+    .ad-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 220px; }
+    .ad-img { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
+    .ad-icon {
+      width: 42px; height: 42px; border-radius: 12px; background: var(--amber); color: #ffffff;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .ad-tag { font-size: 11px; font-weight: 800; color: var(--amber); }
+    .ad-text { font-size: 14px; font-weight: 700; color: var(--text); }
+    .ad-cta { padding: 8px 14px; border-radius: 10px; background: var(--amber); color: #ffffff; font-size: 12.5px; font-weight: 800; }
+
+    .hero-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px; box-shadow: var(--shadow-sm);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .hero-info { flex: 1; min-width: 260px; max-width: 660px; display: flex; flex-direction: column; gap: 7px; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+      padding: 4px 12px; border-radius: 999px;
+      background: var(--phys-soft); color: var(--phys); font-size: 12px; font-weight: 800;
+    }
+    .hero-title { font-size: 23px; font-weight: 900; line-height: 1.3; }
+    .hero-desc { font-size: 13.5px; color: var(--text-muted); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: 100%; max-width: 470px; }
+
+    .pdf-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 16px; border-radius: 12px;
+      background: var(--chem); color: #ffffff; font-size: 13px; font-weight: 800;
+      box-shadow: var(--shadow-sm); transition: 0.16s ease;
+    }
+    .pdf-btn:hover { background: var(--chem-hover); transform: translateY(-1px); }
+
+    .search-box { position: relative; flex: 1; min-width: 210px; }
+    .search-input {
+      width: 100%; padding: 11px 38px 11px 12px; border-radius: 12px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      font-size: 13.5px; font-weight: 600; outline: none; transition: 0.16s ease;
+    }
+    .search-input:focus { border-color: var(--phys); background: var(--surface); box-shadow: 0 0 0 3px var(--phys-soft); }
+    .search-icon { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--text-soft); pointer-events: none; }
+
+    /* Unit Filter Tabs */
+    .unit-tabs { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .unit-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text-muted); font-size: 12.5px; font-weight: 800; transition: 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--phys); color: var(--phys); }
+    .tab-btn.active { background: var(--phys); color: #ffffff; border-color: var(--phys); }
+
+    /* =========================================================================
+       4. EXPERIMENTS CATALOG GRID
+    ========================================================================= */
+    .unit-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .unit-title-wrap { display: flex; align-items: center; gap: 9px; }
+    .unit-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+    .unit-title { font-size: 17px; font-weight: 900; }
+    .unit-count { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--text-soft); }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 14px; }
+    .exp-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; text-align: right;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      box-shadow: var(--shadow-sm); transition: 0.18s ease;
+    }
+    .exp-card:hover { transform: translateY(-2px); border-color: var(--phys); box-shadow: var(--shadow-md); }
+    .exp-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .b-u1 { background: var(--phys-soft); color: var(--phys); }
+    .b-u2 { background: var(--amber-soft); color: var(--amber); }
+    .b-u3 { background: var(--cyan-soft); color: var(--cyan); }
+    .b-u4 { background: var(--chem-soft); color: var(--chem); }
+    .b-u5 { background: var(--purple-soft); color: var(--purple); }
+    .b-page { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+    .b-num { background: var(--surface-alt); color: var(--text-soft); font-family: ui-monospace, Consolas, monospace; }
+
+    .exp-title { font-size: 14.5px; font-weight: 800; line-height: 1.45; }
+    .exp-desc { font-size: 12.5px; color: var(--text-soft); line-height: 1.5; }
+    .exp-cta {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 9px; border-top: 1px solid var(--border);
+      font-size: 12.5px; font-weight: 800; color: var(--phys);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 800; transition: 0.15s ease;
+    }
+    .btn-neutral { background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); }
+    .btn-neutral:hover { background: var(--border); }
+    .btn-primary { background: var(--phys); color: #ffffff; }
+    .btn-primary:hover { background: var(--phys-hover); }
+    .btn-chem { background: var(--chem); color: #ffffff; }
+    .btn-chem:hover { background: var(--chem-hover); }
+    .btn-amber { background: var(--amber); color: #ffffff; }
+    .btn-amber:hover { background: var(--amber-hover); }
+    .btn-rose { background: var(--rose-soft); border: 1px solid rgba(225, 29, 72, 0.35); color: var(--rose); }
+    .btn-rose.active { background: var(--rose); color: #ffffff; }
+
+    /* =========================================================================
+       5. UNIFIED EXPERIMENT WORKSPACE (BUILT-IN UNIT 1 + IFRAME UNITS 2–5)
+    ========================================================================= */
+    .ws-topbar {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px 15px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .ws-title-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ws-title { font-size: 15.5px; font-weight: 900; }
+    .ws-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    /* Unit 1 Canvas Workspace Grid */
+    .ws-grid { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(295px, 1fr); gap: 14px; align-items: start; }
+    @media (max-width: 940px) { .ws-grid { grid-template-columns: 1fr; } }
+
+    .stage-card {
+      background: #0d1526; border: 1.5px solid var(--border-strong);
+      border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-md);
+    }
+    .canvas-wrap {
+      position: relative; width: 100%; height: 475px; min-height: 300px;
+      background: #0d1526; touch-action: none; user-select: none; -webkit-user-select: none;
+    }
+    @media (max-width: 640px) { .canvas-wrap { height: 325px; } }
+    #lab-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+    #lab-canvas.dragging { cursor: grabbing; }
+    .canvas-hint {
+      position: absolute; top: 10px; right: 10px; padding: 6px 11px; border-radius: 9px;
+      background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc; font-size: 11.5px; font-weight: 700; pointer-events: none; max-width: 92%;
+    }
+
+    .formula-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-sm);
+    }
+    .formula-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .formula-code {
+      font-family: ui-monospace, Consolas, monospace; font-size: 14.5px; font-weight: 800;
+      color: var(--phys); background: var(--phys-soft); padding: 5px 11px; border-radius: 9px; direction: ltr;
+    }
+    .status-pill { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; background: var(--chem-soft); color: var(--chem); }
+    .status-pill.danger { background: var(--rose-soft); color: var(--rose); }
+    .obs-text { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+    .chaos-box {
+      padding: 10px 12px; border-radius: 10px; background: var(--rose-soft);
+      border: 1px solid rgba(225, 29, 72, 0.35); color: var(--rose); font-size: 12.5px; font-weight: 800;
+    }
+
+    .controls-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 13px; box-shadow: var(--shadow-sm);
+    }
+    .ctrl-group {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 10px 11px; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border);
+    }
+    .ctrl-label-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; }
+    .ctrl-val { color: var(--phys); font-weight: 800; font-family: ui-monospace, Consolas, monospace; direction: ltr; }
+    input[type="range"] { width: 100%; height: 7px; accent-color: var(--phys); cursor: pointer; }
+    .seg-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg-btn {
+      flex: 1; min-width: 74px; padding: 8px 9px; border-radius: 9px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 800; color: var(--text-muted); transition: 0.15s ease;
+    }
+    .seg-btn.active { background: var(--phys); color: #ffffff; border-color: var(--phys); }
+
+    /* External Unit Iframe Workspace (Units 2–5) */
+    .iframe-shell {
+      background: var(--surface); border: 1.5px solid var(--border-strong);
+      border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-md);
+      display: flex; flex-direction: column;
+    }
+    .unit-iframe {
+      width: 100%;
+      height: 82vh;
+      min-height: 760px;
+      border: 0;
+      display: block;
+      background: #0d1526;
+    }
+    @media (max-width: 640px) {
+      .unit-iframe { min-height: 680px; }
+    }
+    .iframe-note-bar {
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12.5px; font-weight: 700; color: var(--text-muted);
+    }
+    .iframe-fallback {
+      padding: 42px 22px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      background: var(--surface);
+    }
+    .iframe-fallback-icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: var(--amber-soft); color: var(--amber);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Projector / Classroom Mode */
+    body.projector-mode .site-header,
+    body.projector-mode .site-footer,
+    body.projector-mode #ws-topbar-el,
+    body.projector-mode #site-ad-banner { display: none !important; }
+    body.projector-mode main.app-main { padding: 8px 0; }
+    body.projector-mode .container { max-width: 100%; padding: 0 10px; }
+    body.projector-mode .canvas-wrap { height: 74vh; }
+    body.projector-mode .unit-iframe { height: 94vh; min-height: 90vh; }
+
+    .exit-proj-btn {
+      position: fixed; bottom: 16px; left: 16px; z-index: 60;
+      padding: 11px 16px; border-radius: 12px; background: var(--phys); color: #ffffff;
+      font-size: 13px; font-weight: 800; box-shadow: var(--shadow-lg);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+
+    /* =========================================================================
+       6. FOOTER
+    ========================================================================= */
+    .site-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 16px 0; margin-top: auto; }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .footer-copy { font-size: 12.5px; font-weight: 700; color: var(--text-soft); }
+    .footer-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 9px; font-size: 12px; font-weight: 800;
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      transition: 0.15s ease;
+    }
+    .social-btn:hover { border-color: var(--phys); color: var(--phys); }
+    .lock-btn {
+      width: 34px; height: 34px; border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text-soft); opacity: 0.48; transition: 0.16s ease;
+    }
+    .lock-btn:hover { opacity: 1; background: var(--surface-alt); color: var(--phys); }
+
+    /* =========================================================================
+       7. MODALS & TOASTS
+    ========================================================================= */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(15, 23, 42, 0.68); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-box {
+      width: 100%; max-width: 630px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 18px; box-shadow: var(--shadow-lg);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .modal-title { font-size: 16.5px; font-weight: 900; }
+    .field-label { font-size: 12.5px; font-weight: 800; color: var(--text-muted); }
+    .field-input, .field-select {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      font-size: 13px; color: var(--text); outline: none;
+    }
+    .field-input:focus, .field-select:focus { border-color: var(--phys); background: var(--surface); }
+
+    .admin-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .adm-tab {
+      padding: 7px 12px; border-radius: 9px; font-size: 12px; font-weight: 800; white-space: nowrap;
+      background: var(--surface-alt); color: var(--text-muted);
+    }
+    .adm-tab.active { background: var(--phys); color: #ffffff; }
+    .adm-panel { display: flex; flex-direction: column; gap: 10px; }
+    .adm-divider { height: 1px; background: var(--border); margin: 4px 0; }
+
+    .quiz-item { padding: 12px; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px; }
+    .quiz-opt { width: 100%; text-align: right; padding: 9px 12px; border-radius: 9px; background: var(--surface); border: 1px solid var(--border); font-size: 13px; font-weight: 700; transition: 0.14s ease; }
+    .quiz-opt:hover { border-color: var(--phys); }
+    .quiz-opt.correct { background: var(--chem-soft); border-color: var(--chem); color: var(--chem); }
+    .quiz-opt.wrong { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+    .quiz-exp { font-size: 12.5px; color: var(--text-muted); padding: 7px 10px; border-radius: 8px; background: var(--surface); border-right: 3px solid var(--phys); }
+
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; z-index: 100;
+      padding: 11px 16px; border-radius: 12px; background: #0f172a; color: #ffffff;
+      font-size: 13px; font-weight: 800; box-shadow: var(--shadow-lg); max-width: 340px;
+    }
+    .toast.success { background: var(--chem); }
+    .toast.error { background: var(--rose); }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Exit Classroom / Projector Mode Button -->
+  <button id="exit-projector-btn" class="exit-proj-btn hidden" type="button" onclick="toggleProjectorMode(false)">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    <span>إنهاء وضع القاعة</span>
+  </button>
+
+  <!-- SITE HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrap" onclick="handleBrandClick()">
+        <div class="brand-avatar">
+          <img id="site-avatar-img" alt="أ. عبد العزيز طُهماز" />
+          <svg id="site-avatar-fallback" width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <ellipse cx="32" cy="32" rx="22" ry="9" stroke="#60a5fa" stroke-width="3.5" transform="rotate(30 32 32)"/>
+            <ellipse cx="32" cy="32" rx="22" ry="9" stroke="#34d399" stroke-width="3.5" transform="rotate(-30 32 32)"/>
+            <ellipse cx="32" cy="32" rx="22" ry="9" stroke="#93c5fd" stroke-width="2.5" transform="rotate(90 32 32)"/>
+            <circle cx="32" cy="32" r="5.5" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">مختبر أ. عبد العزيز طُهماز</div>
+          <div class="brand-sub">الفيزياء والكيمياء — الصف التاسع</div>
+        </div>
+      </div>
+
+      <div class="header-tools">
+        <button id="hdr-sound-btn" class="icon-btn" type="button" onclick="toggleGlobalSound()" title="تشغيل / كتم الصوت" aria-label="تشغيل أو كتم الصوت">
+          <svg id="icon-vol-on" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07m2.83-9.9a9 9 0 010 12.73"/></svg>
+          <svg id="icon-vol-off" class="hidden" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm11 4l-6 6m0-6l6 6"/></svg>
+        </button>
+        <button class="icon-btn" type="button" onclick="toggleDarkMode()" title="تبديل الوضع الليلي / النهاري" aria-label="تبديل الوضع الليلي والنهاري">
+          <svg id="icon-moon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+          <svg id="icon-sun" class="hidden" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION -->
+  <main class="app-main">
+    <div class="container stack-lg">
+      <!-- Dynamic Announcement Banner (managed via Admin Panel) -->
+      <div id="site-ad-banner" class="hidden"></div>
+
+      <!-- ==================== HOME / CATALOG VIEW ==================== -->
+      <section id="home-view" class="stack-lg">
+        <div class="hero-card">
+          <div class="hero-info">
+            <div class="hero-pill">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v5.5L5.2 18.2A2 2 0 007 21h10a2 2 0 001.8-2.8L14 8.5V3"/></svg>
+              <span>34 تجربة منهجية تفاعلية • 5 وحدات دراسية</span>
+            </div>
+            <h1 class="hero-title">المختبر الافتراضي التفاعلي للصف التاسع</h1>
+            <p class="hero-desc">استكشف جميع تجارب الفيزياء والكيمياء في كتاب الصف التاسع بمحاكاة واقعية تفاعلية باللمس والماوس، مع القوانين اللحظية، المؤثرات الصوتية، أسئلة الدورات، وبطاقات QR للنوطة.</p>
+          </div>
+          <div class="hero-actions">
+            <a id="hero-pdf-btn" href="#" target="_blank" rel="noopener noreferrer" class="pdf-btn hidden">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+              <span id="hero-pdf-label">تحميل نوطة الأستاذ PDF</span>
+            </a>
+            <div class="search-box">
+              <input id="search-input" class="search-input" type="search" oninput="handleSearch(this.value)" placeholder="ابحث باسم التجربة أو رقم الصفحة..." />
+              <svg class="search-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div id="unit-tabs" class="unit-tabs" role="tablist" aria-label="تصفية حسب الوحدة"></div>
+        <div id="experiments-grid" class="stack-lg"></div>
+      </section>
+
+      <!-- ==================== UNIFIED WORKSPACE VIEW ==================== -->
+      <section id="workspace-view" class="stack-md hidden">
+        <div id="ws-topbar-el" class="ws-topbar">
+          <div class="ws-title-group">
+            <button class="btn btn-neutral" type="button" onclick="goHome()">→ الفهرس</button>
+            <span id="ws-unit-tag" class="badge"></span>
+            <span id="ws-page-tag" class="badge b-page"></span>
+            <h2 id="ws-title" class="ws-title"></h2>
+          </div>
+          <div class="ws-actions">
+            <button class="btn btn-neutral" type="button" onclick="stepExperiment(-1)">السابقة</button>
+            <button class="btn btn-neutral" type="button" onclick="stepExperiment(1)">التالية</button>
+            <button class="btn btn-amber" type="button" onclick="openQuizModal()">
+              <span>أسئلة الدورات</span>
+              <span id="ws-quiz-count" style="background:rgba(255,255,255,0.26);padding:1px 6px;border-radius:6px;">0</span>
+            </button>
+            <button class="btn btn-chem" type="button" onclick="openQRModal()">بطاقة QR للنوطة</button>
+            <a id="ws-open-newtab" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-neutral hidden">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6m4-3h6v6m-11 5L21 3"/></svg>
+              <span>فتح بملء الشاشة</span>
+            </a>
+            <button class="btn btn-primary" type="button" onclick="toggleProjectorMode(true)">وضع القاعة</button>
+          </div>
+        </div>
+
+        <!-- Built-in Unit 1 Canvas Workspace -->
+        <div id="unit1-workspace" class="ws-grid hidden">
+          <div class="stack-md">
+            <div class="stage-card">
+              <div id="canvas-container" class="canvas-wrap">
+                <canvas id="lab-canvas"></canvas>
+                <div id="canvas-hint" class="canvas-hint hidden"></div>
+              </div>
+            </div>
+            <div class="formula-card">
+              <div class="formula-row">
+                <div id="formula-bar" class="formula-code"></div>
+                <span id="live-badge" class="status-pill">حالة مستقرة</span>
+              </div>
+              <p id="observation-text" class="obs-text"></p>
+              <div id="chaos-alert" class="chaos-box hidden"></div>
+            </div>
+          </div>
+
+          <div class="controls-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <h3 style="font-size:15px;font-weight:900;">أدوات التحكم والتفاعل</h3>
+              <button class="btn btn-neutral" style="padding:5px 10px;font-size:12px;" type="button" onclick="resetExperiment()">↺ إعادة ضبط</button>
+            </div>
+            <div id="controls-panel" class="stack-md"></div>
+            <button id="chaos-btn" class="btn btn-rose" style="justify-content:space-between;padding:10px 13px;" type="button" onclick="toggleChaos()">
+              <span>⚡ وضع التخريب (Chaos)</span>
+              <span id="chaos-pill">متوقف</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- External Units 2–5 Responsive Iframe Workspace -->
+        <div id="external-workspace" class="iframe-shell hidden">
+          <iframe id="unit-iframe" class="unit-iframe" title="مختبر الوحدة التفاعلي" loading="eager"></iframe>
+          <div id="iframe-fallback" class="iframe-fallback hidden">
+            <div class="iframe-fallback-icon">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+            </div>
+            <h3 style="font-size:16px;font-weight:900;">ملف هذه الوحدة غير موجود بجانب index.html بعد</h3>
+            <p id="fallback-file-msg" class="obs-text" style="max-width:460px;"></p>
+            <a id="fallback-direct-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">محاولة فتح الملف مباشرة</a>
+          </div>
+          <div class="iframe-note-bar">
+            <span id="iframe-note-text">تلميح: في حال لم تنتقل الوحدة تلقائياً، اختر تبويب التجربة المطلوبة من الشريط العلوي داخل المختبر.</span>
+            <a id="iframe-note-open" href="#" target="_blank" rel="noopener noreferrer" style="color:var(--phys);font-weight:800;">فتح في نافذة مستقلة ←</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">© 2026 مختبر أ. عبد العزيز طُهماز — الفيزياء والكيمياء (الصف التاسع)</div>
+      <div class="footer-right">
+        <div id="footer-socials" class="footer-right"></div>
+        <button class="lock-btn" type="button" onclick="openPinModal()" title="لوحة الإدارة" aria-label="لوحة الإدارة">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 118 0v4"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== QUIZ MODAL ==================== -->
+  <div id="quiz-modal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('quiz-modal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">أسئلة الدورات — <span id="quiz-exp-name"></span></h3>
+        <button class="btn btn-neutral" type="button" onclick="closeModal('quiz-modal')">✕</button>
+      </div>
+      <div id="quiz-list" class="stack-md"></div>
+    </div>
+  </div>
+
+  <!-- ==================== QR CARD MODAL ==================== -->
+  <div id="qr-modal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('qr-modal')">
+    <div class="modal-box" style="max-width:430px;align-items:center;text-align:center;">
+      <div class="modal-head" style="width:100%;">
+        <h3 class="modal-title">بطاقة QR للنوطة الورقية</h3>
+        <button class="btn btn-neutral" type="button" onclick="closeModal('qr-modal')">✕</button>
+      </div>
+      <canvas id="qr-card-canvas" width="440" height="560" style="width:100%;max-width:340px;border-radius:14px;border:1px solid var(--border);"></canvas>
+      <button class="btn btn-chem" style="width:100%;padding:11px;" type="button" onclick="downloadQRCard()">تحميل البطاقة PNG للطباعة</button>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN LOGIN MODAL (ZERO PIN HINTS) ==================== -->
+  <div id="pin-modal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('pin-modal')">
+    <div class="modal-box" style="max-width:360px;">
+      <div class="modal-head">
+        <h3 class="modal-title">دخول لوحة التحكم</h3>
+        <button class="btn btn-neutral" type="button" onclick="closeModal('pin-modal')">✕</button>
+      </div>
+      <input id="pin-input" class="field-input" type="password" inputmode="numeric" autocomplete="off" onkeydown="if(event.key==='Enter')verifyAdminPin()" />
+      <button class="btn btn-primary" style="width:100%;padding:10px;" type="button" onclick="verifyAdminPin()">دخول</button>
+    </div>
+  </div>
+
+  <!-- ==================== SECRET ADMIN PANEL MODAL ==================== -->
+  <div id="admin-modal" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal('admin-modal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">لوحة تحكم مختبر أ. عبد العزيز طُهماز</h3>
+        <button class="btn btn-neutral" type="button" onclick="closeModal('admin-modal')">✕</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="adm-tab active" type="button" onclick="switchAdminTab('quiz', this)">أسئلة الدورات</button>
+        <button class="adm-tab" type="button" onclick="switchAdminTab('brand', this)">الهوية والنوطة</button>
+        <button class="adm-tab" type="button" onclick="switchAdminTab('ads', this)">الإعلانات</button>
+        <button class="adm-tab" type="button" onclick="switchAdminTab('social', this)">التواصل الاجتماعي</button>
+        <button class="adm-tab" type="button" onclick="switchAdminTab('security', this)">الأمان والمزامنة</button>
+      </div>
+
+      <!-- Tab 1: Exam Questions -->
+      <div id="adm-tab-quiz" class="adm-panel">
+        <select id="adm-exp-select" class="field-select" onchange="renderAdminQuestions()"></select>
+        <input id="adm-q-text" class="field-input" type="text" placeholder="نص سؤال الدورة..." />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input id="adm-opt-0" class="field-input" type="text" placeholder="الخيار 1" />
+          <input id="adm-opt-1" class="field-input" type="text" placeholder="الخيار 2" />
+          <input id="adm-opt-2" class="field-input" type="text" placeholder="الخيار 3" />
+          <input id="adm-opt-3" class="field-input" type="text" placeholder="الخيار 4" />
+        </div>
+        <select id="adm-q-correct" class="field-select">
+          <option value="0">الإجابة الصحيحة: الخيار 1</option>
+          <option value="1">الإجابة الصحيحة: الخيار 2</option>
+          <option value="2">الإجابة الصحيحة: الخيار 3</option>
+          <option value="3">الإجابة الصحيحة: الخيار 4</option>
+        </select>
+        <input id="adm-q-exp" class="field-input" type="text" placeholder="توضيح الإجابة (اختياري)..." />
+        <button class="btn btn-primary" type="button" onclick="addAdminQuestion()">+ إضافة السؤال</button>
+        <div id="adm-q-list" class="stack-sm"></div>
+      </div>
+
+      <!-- Tab 2: Brand & PDF -->
+      <div id="adm-tab-brand" class="adm-panel hidden">
+        <label class="field-label">صورة الأستاذ / الشعار (رابط مباشر)</label>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:46px;height:46px;border-radius:50%;overflow:hidden;border:1px solid var(--border);background:var(--surface-alt);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <img id="adm-avatar-preview" alt="معاينة" style="display:none;width:100%;height:100%;object-fit:cover;" />
+            <span id="adm-avatar-empty" style="font-size:11px;color:var(--text-soft);">معاينة</span>
+          </div>
+          <input id="adm-avatar-url" class="field-input" type="url" dir="ltr" oninput="previewAdminAvatar(this.value)" placeholder="https://example.com/photo.jpg" />
+          <button class="btn btn-neutral" type="button" onclick="clearAvatarInput()">مسح</button>
+        </div>
+        <label class="field-label" style="margin-top:4px;">رابط تحميل نوطة الأستاذ (PDF)</label>
+        <input id="adm-pdf-url" class="field-input" type="url" dir="ltr" placeholder="رابط Google Drive أو رابط PDF مباشر" />
+        <input id="adm-pdf-label" class="field-input" type="text" placeholder="عنوان الزر (افتراضي: تحميل نوطة الأستاذ PDF)" />
+        <button class="btn btn-chem" type="button" onclick="saveBrandAndPdf()">حفظ الهوية والنوطة</button>
+      </div>
+
+      <!-- Tab 3: Ads -->
+      <div id="adm-tab-ads" class="adm-panel hidden">
+        <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;cursor:pointer;">
+          <input id="adm-ad-enabled" type="checkbox" style="width:17px;height:17px;" />
+          <span>تفعيل بانر الإعلانات أعلى الصفحة</span>
+        </label>
+        <input id="adm-ad-text" class="field-input" type="text" placeholder="نص الإعلان أو التنبيه للطلاب..." />
+        <input id="adm-ad-img" class="field-input" type="url" dir="ltr" placeholder="رابط صورة الإعلان (اختياري)" />
+        <input id="adm-ad-link" class="field-input" type="url" dir="ltr" placeholder="رابط الوجهة عند الضغط (اختياري)" />
+        <button class="btn btn-amber" type="button" onclick="saveAdSettings()">حفظ إعدادات الإعلان</button>
+      </div>
+
+      <!-- Tab 4: Social Links -->
+      <div id="adm-tab-social" class="adm-panel hidden">
+        <input id="adm-fb" class="field-input" type="url" dir="ltr" placeholder="رابط فيسبوك (https://facebook.com/...)" />
+        <input id="adm-ig" class="field-input" type="url" dir="ltr" placeholder="رابط إنستغرام (https://instagram.com/...)" />
+        <input id="adm-wa" class="field-input" type="tel" dir="ltr" placeholder="رقم الواتساب مع الرمز الدولي (مثال: 9639xxxxxxxx)" />
+        <button class="btn btn-primary" type="button" onclick="saveSocialLinks()">حفظ روابط التواصل</button>
+      </div>
+
+      <!-- Tab 5: Security, Firebase Sync & Backup -->
+      <div id="adm-tab-security" class="adm-panel hidden">
+        <label class="field-label">تغيير رمز الدخول السري</label>
+        <input id="adm-pin-cur" class="field-input" type="password" inputmode="numeric" placeholder="الرمز الحالي" />
+        <input id="adm-pin-new" class="field-input" type="password" inputmode="numeric" placeholder="الرمز الجديد (4 أرقام على الأقل)" />
+        <input id="adm-pin-cfm" class="field-input" type="password" inputmode="numeric" placeholder="تأكيد الرمز الجديد" />
+        <button class="btn btn-rose active" type="button" onclick="changeAdminPin()">تغيير رمز الدخول</button>
+
+        <div class="adm-divider"></div>
+        <label class="field-label">المزامنة السحابية عبر Firebase Realtime Database (اختياري)</label>
+        <input id="adm-fb-db" class="field-input" type="url" dir="ltr" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button class="btn btn-primary" type="button" onclick="saveAndPushFirebase()">حفظ ورفع للسحابة ☁️</button>
+          <button class="btn btn-neutral" type="button" onclick="pullFromFirebase(true)">جلب من السحابة ↻</button>
+        </div>
+
+        <div class="adm-divider"></div>
+        <label class="field-label">نسخ احتياطي واستعادة (JSON)</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button class="btn btn-chem" type="button" onclick="exportBackupJSON()">تصدير نسخة JSON</button>
+          <label class="btn btn-neutral" style="cursor:pointer;">
+            <span>استيراد نسخة JSON</span>
+            <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackupJSON(this)" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* =========================================================================
+       0. SAFE PWA SERVICE WORKER REGISTRATION
+    ========================================================================= */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+
+    /* =========================================================================
+       1. SAFE STORAGE WRAPPER (NEVER CRASHES IN SANDBOXED IFRAMES)
+    ========================================================================= */
+    const memStore = {};
+    const safeStorage = {
+      get(k, fallback) {
+        try {
+          const v = window.localStorage.getItem(k);
+          return v !== null ? v : (k in memStore ? memStore[k] : (fallback !== undefined ? fallback : null));
+        } catch (e) {
+          return k in memStore ? memStore[k] : (fallback !== undefined ? fallback : null);
+        }
+      },
+      set(k, v) {
+        memStore[k] = String(v);
+        try { window.localStorage.setItem(k, String(v)); } catch (e) {}
+      }
+    };
+
+    /* =========================================================================
+       2. SYNTHESIZED WEB AUDIO ENGINE (LAZY INIT ON FIRST USER INTERACTION)
+    ========================================================================= */
+    const Sound = (function () {
+      let ac = null, enabled = true;
+      let humOsc = null, humGain = null;
+
+      function unlock() {
+        if (!enabled) return null;
+        try {
+          if (!ac) {
+            const Ctor = window.AudioContext || window.webkitAudioContext;
+            if (!Ctor) return null;
+            ac = new Ctor();
+          }
+          if (ac.state === 'suspended') ac.resume().catch(function () {});
+          if (!humOsc) {
+            humOsc = ac.createOscillator();
+            const lp = ac.createBiquadFilter();
+            humGain = ac.createGain();
+            humOsc.type = 'sawtooth'; humOsc.frequency.value = 60;
+            lp.type = 'lowpass'; lp.frequency.value = 260;
+            humGain.gain.value = 0;
+            humOsc.connect(lp); lp.connect(humGain); humGain.connect(ac.destination);
+            humOsc.start();
+          }
+          return ac;
+        } catch (e) { return null; }
+      }
+
+      function silence() {
+        try {
+          if (ac && humGain) humGain.gain.setTargetAtTime(0, ac.currentTime, 0.04);
+        } catch (e) {}
+      }
+
+      function click(pitch) {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(pitch || 860, t);
+          o.frequency.exponentialRampToValueAtTime(185, t + 0.04);
+          g.gain.setValueAtTime(0.12, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+          o.connect(g); g.connect(c.destination);
+          o.start(t); o.stop(t + 0.05);
+        } catch (e) {}
+      }
+
+      function spark(loud) {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime, dur = loud ? 0.22 : 0.07;
+          const len = Math.floor(c.sampleRate * dur);
+          const buf = c.createBuffer(1, len, c.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * (loud ? 0.05 : 0.015)));
+          const src = c.createBufferSource(); src.buffer = buf;
+          const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = loud ? 900 : 1800;
+          const g = c.createGain();
+          g.gain.setValueAtTime(loud ? 0.36 : 0.09, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          src.connect(hp); hp.connect(g); g.connect(c.destination);
+          src.start(t);
+        } catch (e) {}
+      }
+
+      function pop() {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(360, t);
+          o.frequency.exponentialRampToValueAtTime(48, t + 0.16);
+          g.gain.setValueAtTime(0.4, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+          o.connect(g); g.connect(c.destination);
+          o.start(t); o.stop(t + 0.19);
+          spark(true);
+        } catch (e) {}
+      }
+
+      function hum(level, freq) {
+        if (!enabled || !ac || !humGain) return;
+        try {
+          const lv = Math.max(0, Math.min(1, level));
+          const t = ac.currentTime;
+          humOsc.frequency.setTargetAtTime(freq || (55 + lv * 105), t, 0.04);
+          humGain.gain.setTargetAtTime(lv > 0.02 ? lv * 0.055 : 0, t, 0.05);
+        } catch (e) {}
+      }
+
+      return {
+        unlock, silence, click, spark, pop, hum,
+        setEnabled(v) { enabled = !!v; if (!enabled) silence(); },
+        isEnabled() { return enabled; }
+      };
+    })();
+
+    /* =========================================================================
+       3. OFFLINE REAL SCANNABLE QR CODE GENERATOR (ISO 18004, BYTE MODE, EC L)
+    ========================================================================= */
+    const QR = (function () {
+      const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x; LOG[x] = i;
+        x <<= 1; if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+      const gfMul = (a, b) => (a === 0 || b === 0 ? 0 : EXP[LOG[a] + LOG[b]]);
+
+      function rsGen(deg) {
+        let poly = [1];
+        for (let i = 0; i < deg; i++) {
+          const next = new Array(poly.length + 1).fill(0);
+          for (let j = 0; j < poly.length; j++) {
+            next[j] ^= poly[j];
+            next[j + 1] ^= gfMul(poly[j], EXP[i]);
+          }
+          poly = next;
+        }
+        return poly;
+      }
+
+      function rsEncode(data, ecLen) {
+        const gen = rsGen(ecLen), res = new Uint8Array(ecLen);
+        for (let i = 0; i < data.length; i++) {
+          const factor = data[i] ^ res[0];
+          for (let j = 0; j < ecLen - 1; j++) res[j] = res[j + 1] ^ gfMul(gen[j + 1], factor);
+          res[ecLen - 1] = gfMul(gen[ecLen], factor);
+        }
+        return res;
+      }
+
+      // Versions 1..6 (EC Level L) — up to 134 bytes
+      const SPECS = [
+        [1, 21, 19, 7, 1, []],
+        [2, 25, 34, 10, 1, [6, 18]],
+        [3, 29, 55, 15, 1, [6, 22]],
+        [4, 33, 80, 20, 1, [6, 26]],
+        [5, 37, 108, 26, 1, [6, 30]],
+        [6, 41, 136, 18, 2, [6, 34]]
+      ];
+
+      function encode(text) {
+        const bytes = Array.from(new TextEncoder().encode(text));
+        const spec = SPECS.find(s => bytes.length <= s[2] - 2) || SPECS[SPECS.length - 1];
+        const [ver, size, dataCW, ecLen, blocks, align] = spec;
+        const payload = bytes.slice(0, dataCW - 2);
+
+        const bits = [];
+        const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        pushBits(4, 4); // Byte mode
+        pushBits(payload.length, 8);
+        payload.forEach(b => pushBits(b, 8));
+        pushBits(0, Math.min(4, dataCW * 8 - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const cw = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+          cw.push(b);
+        }
+        const pads = [0xec, 0x11];
+        for (let i = 0; cw.length < dataCW; i++) cw.push(pads[i % 2]);
+
+        const bSize = dataCW / blocks, dataBlocks = [], ecBlocks = [];
+        for (let b = 0; b < blocks; b++) {
+          const slice = cw.slice(b * bSize, (b + 1) * bSize);
+          dataBlocks.push(slice);
+          ecBlocks.push(rsEncode(slice, ecLen));
+        }
+        const finalCW = [];
+        for (let i = 0; i < bSize; i++) for (let b = 0; b < blocks; b++) finalCW.push(dataBlocks[b][i]);
+        for (let i = 0; i < ecLen; i++) for (let b = 0; b < blocks; b++) finalCW.push(ecBlocks[b][i]);
+
+        const mat = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+        const resv = Array.from({ length: size }, () => new Uint8Array(size));
+        const setMod = (r, c, v) => {
+          if (r >= 0 && r < size && c >= 0 && c < size) { mat[r][c] = v ? 1 : 0; resv[r][c] = 1; }
+        };
+
+        const placeFinder = (r0, c0) => {
+          for (let dr = -1; dr <= 7; dr++) {
+            for (let dc = -1; dc <= 7; dc++) {
+              const inB = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+              const dark = inB && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+              setMod(r0 + dr, c0 + dc, dark);
+            }
+          }
+        };
+        placeFinder(0, 0);
+        placeFinder(0, size - 7);
+        placeFinder(size - 7, 0);
+
+        if (align.length === 2) {
+          const ar = align[1], ac = align[1];
+          for (let dr = -2; dr <= 2; dr++) {
+            for (let dc = -2; dc <= 2; dc++) {
+              setMod(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+            }
+          }
+        }
+
+        for (let i = 8; i < size - 8; i++) {
+          if (!resv[6][i]) setMod(6, i, i % 2 === 0);
+          if (!resv[i][6]) setMod(i, 6, i % 2 === 0);
+        }
+        setMod(4 * ver + 9, 8, 1);
+
+        for (let i = 0; i < 9; i++) { if (i !== 6) { resv[8][i] = 1; resv[i][8] = 1; } }
+        for (let i = 0; i < 8; i++) { resv[8][size - 1 - i] = 1; resv[size - 1 - i][8] = 1; }
+
+        const allBits = [];
+        finalCW.forEach(b => { for (let i = 7; i >= 0; i--) allBits.push((b >> i) & 1); });
+        let bi = 0, up = true;
+        for (let col = size - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          for (let i = 0; i < size; i++) {
+            const r = up ? size - 1 - i : i;
+            for (let dc = 0; dc < 2; dc++) {
+              const c = col - dc;
+              if (!resv[r][c]) {
+                const bit = bi < allBits.length ? allBits[bi++] : 0;
+                mat[r][c] = ((r + c) % 2 === 0) ? (bit ^ 1) : bit;
+              }
+            }
+          }
+          up = !up;
+        }
+
+        // Format info for EC Level L (01) + Mask 0 (000) -> 0x77C4
+        const fmt = 0x77c4;
+        const fBit = i => (fmt >> (14 - i)) & 1;
+        const r1 = [8, 8, 8, 8, 8, 8, 8, 8, 7, 5, 4, 3, 2, 1, 0];
+        const c1 = [0, 1, 2, 3, 4, 5, 7, 8, 8, 8, 8, 8, 8, 8, 8];
+        for (let i = 0; i < 15; i++) mat[r1[i]][c1[i]] = fBit(i);
+        for (let i = 0; i < 7; i++) mat[size - 1 - i][8] = fBit(i);
+        for (let i = 7; i < 15; i++) mat[8][size - 15 + i] = fBit(i);
+
+        return { size, mat };
+      }
+
+      return { encode };
+    })();
+
+    /* =========================================================================
+       4. COMPLETE 34-EXPERIMENT CATALOG (#exp-1 TO #exp-34)
+    ========================================================================= */
+    const UNITS = [
+      { id: 'u1', name: 'الوحدة الأولى: الكهرباء والمغناطيسية', short: 'الكهرباء والمغناطيسية', color: '#2563eb', badge: 'b-u1', file: null },
+      { id: 'u2', name: 'الوحدة الثانية: الميكانيك والطاقة', short: 'الميكانيك والطاقة', color: '#d97706', badge: 'b-u2', file: './unit2_mechanics_lab.html' },
+      { id: 'u3', name: 'الوحدة الثالثة: الأمواج والاهتزازات', short: 'الأمواج والاهتزازات', color: '#0284c7', badge: 'b-u3', file: './unit3_waves_lab.html' },
+      { id: 'u4', name: 'الوحدة الرابعة: الكيمياء اللاعضوية', short: 'الكيمياء اللاعضوية', color: '#059669', badge: 'b-u4', file: './unit4_inorganic_lab.html' },
+      { id: 'u5', name: 'الوحدة الخامسة: الكيمياء العضوية', short: 'الكيمياء العضوية', color: '#7c3aed', badge: 'b-u5', file: './unit5_organic_lab.html' }
+    ];
+
+    const EXPERIMENTS = [
+      // UNIT 1 (Built-in High-Realism Canvas: #exp-1 .. #exp-6)
+      { num: 1, unit: 'u1', page: 'ص 9', title: 'تجربة أورستد (الحقل المغناطيسي المتولّد عن التيار الكهربائي)', desc: 'سلك نحاسي فوق بوصلة بإبرة مهتزة متخامدة وقاطعة كهربائية تفاعلية وبطارية.', hint: 'انقر على القاطعة الكهربائية أو عدّل شدة التيار والأقطاب' },
+      { num: 2, unit: 'u1', page: 'ص 10', title: 'الحقل المغناطيسي لتيار مستقيم لا نهائي الطول', desc: 'سلك عمودي يخترق مستوياً شفافاً ببرادة حديد دائرية وبوصلة قابلة للسحب لقياس B.', hint: 'اسحب البوصلة حول السلك لقياس شدة الحقل B واتجاهه المماسي' },
+      { num: 3, unit: 'u1', page: 'ص 11', title: 'الحقل المغناطيسي لتيار دائري — ملف', desc: 'ملف نحاسي دائري يخترق مستوياً ببرادة حديد وبوصلة مركزية وحساب B والوجهين N/S.', hint: 'عدّل شدة التيار وعدد اللفات N ونصف القطر R' },
+      { num: 4, unit: 'u1', page: 'ص 13', title: 'الحقل المغناطيسي لتيار حلزوني — وشيعة', desc: 'وشيعة نحاسية ثلاثية الأبعاد مع نواة حديدية قابلة للسحب لمضاعفة شدة الحقل B.', hint: 'اسحب نواة الحديد اللين إلى داخل الوشيعة لمضاعفة شدة الحقل' },
+      { num: 5, unit: 'u1', page: 'ص 21', title: 'تجربة دولاب بارلو', desc: 'دولاب نحاسي مسنّن يلامس حوض الزئبق داخل مغناطيس نضوي يدور بعزم قوة لابلاس.', hint: 'شغّل التيار واعكس قطبية التيار أو المغناطيس لعكس جهة الدوران' },
+      { num: 6, unit: 'u1', page: 'ص 26', title: 'تجربة التحريض الكهرطيسي', desc: 'وشيعة بطبقتين يمر المغناطيس داخلها مع مقياس غلفاني متخامد ومصباح متوهج.', hint: 'اسحب المغناطيس ذهاباً وإياباً داخل جوف الوشيعة النحاسية' },
+
+      // UNIT 2 (./unit2_mechanics_lab.html: #exp-7 .. #exp-13)
+      { num: 7, unit: 'u2', page: 'ص 38', title: 'عزم القوة — تأثير شدة القوة', desc: 'تأثير تغيّر شدة القوة F على عزم الدوران حول محور ثابت عند ثبات الذراع.' },
+      { num: 8, unit: 'u2', page: 'ص 39', title: 'عزم القوة — تأثير ذراع القوة', desc: 'تأثير بُعد حامل القوة d عن محور الدوران Δ في توليد عزم التدوير.' },
+      { num: 9, unit: 'u2', page: 'ص 46', title: 'العوامل المؤثرة في عزم المزدوجة', desc: 'دراسة عزم المزدوجة Γ = d × F وتأثير شدة القوتين وقطر المقود.' },
+      { num: 10, unit: 'u2', page: 'ص 53', title: 'تحديد مركز ثقل الجسم الصلب تجريبياً', desc: 'تعيين مركز الثقل C لصفيحة غير منتظمة عبر تقاطع الشواقل واختبار التوازن.' },
+      { num: 11, unit: 'u2', page: 'ص 58', title: 'أنواع توازن الجسم الصلب', desc: 'مقارنة التوازن المستقر والقلق والمطلق عند إزاحة الجسم عن وضع توازنه.' },
+      { num: 12, unit: 'u2', page: 'ص 68', title: 'الطاقة الكامنة الثقالية — تأثير الكتلة', desc: 'مقارنة عمق الأثر في الرمل لكرات مختلفة الكتلة تسقط من الارتفاع نفسه.' },
+      { num: 13, unit: 'u2', page: 'ص 69', title: 'الطاقة الكامنة الثقالية — تأثير الارتفاع', desc: 'تأثير ارتفاع الجسم h على طاقته الكامنة الثقالية Ep = m·g·h.' },
+
+      // UNIT 3 (./unit3_waves_lab.html: #exp-14 .. #exp-18)
+      { num: 14, unit: 'u3', page: 'ص 93', title: 'توليد موجة في حبل مرن', desc: 'انتشار موجة جيبية ونبضات في حبل مرن بطرف ثابت أو حر مع شرائط ملونة.' },
+      { num: 15, unit: 'u3', page: 'ص 93', title: 'توليد موجة على سطح الماء', desc: 'حوض أمواج مائية علوي ومقطع جانبي لحركة قطعة الفلين الشاقولية في مكانها.' },
+      { num: 16, unit: 'u3', page: 'ص 95', title: 'دراسة الموجات العرضية', desc: 'توضيح التعامد (90°) بين اهتزاز الجزيئات وانتشار الموجة وتعيين القمم والقيعان.' },
+      { num: 17, unit: 'u3', page: 'ص 95', title: 'دراسة الموجات الطولية باستخدام نابض', desc: 'انتشار التضاغطات والتخلخلات على طول نابض مرن بموازاة اتجاه الانتشار.' },
+      { num: 18, unit: 'u3', page: 'ص 96', title: 'الناقوس الزجاجي — انتقال الأمواج', desc: 'تفريغ الناقوس من الهواء وسماع اختفاء الصوت في الخلاء بينما يبقى الضوء ساطعاً.' },
+
+      // UNIT 4 (./unit4_inorganic_lab.html: #exp-19 .. #exp-27)
+      { num: 19, unit: 'u4', page: 'ص 110', title: 'تحضير محلول ودراسة تركيزه', desc: 'تأثير كتلة المذاب وحجم المذيب على التركيز الغرامي والمولي والإشباع.' },
+      { num: 20, unit: 'u4', page: 'ص 133', title: 'تفاعلات الاتحاد', desc: 'احتراق شريط المغنيزيوم بوميض أبيض واتحاد الحديد مع الكبريت بالحرارة.' },
+      { num: 21, unit: 'u4', page: 'ص 136', title: 'تحليل الماء كهربائياً — وعاء فولتا', desc: 'تفكك الماء إلى H₂ وO₂ بنسبة 2:1 دقيقة مع اختبار عود الثقاب المشتعل.' },
+      { num: 22, unit: 'u4', page: 'ص 137', title: 'تفاعلات الإزاحة', desc: 'تفاعل الزنك مع حمض كلور الماء وإزاحة الحديد للنحاس من كبريتات النحاس.' },
+      { num: 23, unit: 'u4', page: 'ص 140', title: 'تفاعلات التبادل الثنائي', desc: 'تشكّل الراسب الأبيض BaSO₄ وراسب المطر الذهبي PbI₂ عند مزج المحاليل.' },
+      { num: 24, unit: 'u4', page: 'ص 147', title: 'تحضير الأملاح — المعايرة والتبخير', desc: 'معايرة HCl بـ NaOH بمقياس pH وتبخير المحلول المتعادل لاستخلاص NaCl.' },
+      { num: 25, unit: 'u4', page: 'ص 151', title: 'ذوبان الأملاح في الماء', desc: 'مقارنة ذوبان الأملاح الذوابة وشحيحة الذوبان مع الحرارة والعدسة المجهرية.' },
+      { num: 26, unit: 'u4', page: 'ص 152–153', title: 'ترسيب وترشيح كلوريد الفضة', desc: 'ترسيب AgCl الأبيض وفصله بالترشيح واختبار حساسيته للضوء.' },
+      { num: 27, unit: 'u4', page: 'ص 154', title: 'الناقلية الكهربائية للأملاح', desc: 'مقارنة ناقلية الملح الصلب والماء المقطر والمحلول والمصهور بالعدسة المجهرية.' },
+
+      // UNIT 5 (./unit5_organic_lab.html: #exp-28 .. #exp-34)
+      { num: 28, unit: 'u5', page: 'ص 163', title: 'الكشف عن الكربون — احتراق الخبز', desc: 'تسخين قطعة الخبز بلهب الموقد وملاحظة تفحّمها إلى كربون أسود مسامي.' },
+      { num: 29, unit: 'u5', page: 'ص 163', title: 'الكشف عن الكربون — تسخين السكر', desc: 'انصهار السكر لكراميل وتكاثف قطرات H₂O وتفحّمه إلى كربون أسود.' },
+      { num: 30, unit: 'u5', page: 'ص 166', title: 'مقارنة الناقلية الكهربائية للعضوية واللاعضوية', desc: 'مقارنة الأيونات الحرة في اللاعضوية مقابل الجزيئات المتعادلة في العضوية.' },
+      { num: 31, unit: 'u5', page: 'ص 165', title: 'نماذج الإيتان والإيتيلين والإستيلين 3D', desc: 'نماذج ثلاثية الأبعاد قابلة للتدوير لمقارنة الرابطة الأحادية والثنائية والثلاثية.' },
+      { num: 32, unit: 'u5', page: 'ص 172', title: 'نماذج الألكانات 3D', desc: 'بناء الهيدروكربونات المشبعة CₙH₂ₙ₊₂ ثلاثية الأبعاد بهندسة 109.5°.' },
+      { num: 33, unit: 'u5', page: 'ص 178', title: 'نماذج الألكنات 3D', desc: 'بناء الألكنات CₙH₂ₙ ثلاثية الأبعاد مع تحريك موقع الرابطة الثنائية واختبار البروم.' },
+      { num: 34, unit: 'u5', page: 'ص 180', title: 'نماذج الألكينات 3D', desc: 'بناء الألكينات CₙH₂ₙ₋₂ الخطية 180° مع تحريك الرابطة الثلاثية.' }
+    ];
+
+    /* =========================================================================
+       5. STATE, PERSISTENCE & OPTIONAL FIREBASE REST SYNC
+    ========================================================================= */
+    const KEYS = {
+      pin: 'tahmaz_lab_pin',
+      quiz: 'tahmaz_lab_quiz_v2',
+      social: 'tahmaz_lab_social',
+      extras: 'tahmaz_lab_extras',
+      dark: 'tahmaz_lab_dark',
+      fbUrl: 'tahmaz_lab_fb_url'
+    };
+
+    const SAMPLE_QUIZ = {
+      1: [{
+        q: 'في تجربة أورستد، عند عكس قطبي البطارية الموصولة بالسلك المستقيم فإن إبرة البوصلة:',
+        opts: ['تنحرف بالجهة المعاكسة', 'تبقى ساكنة تماماً', 'تدور دورة كاملة مستمرة', 'تفقد مغنطتها'],
+        c: 0,
+        exp: 'عكس قطبي البطارية يعكس جهة التيار الكهربائي، فتنعكس جهة الحقل المغناطيسي المتولّد عنه.'
+      }],
+      5: [{
+        q: 'ينعكس اتجاه دوران دولاب بارلو عند:',
+        opts: ['عكس جهة التيار فقط أو عكس قطبي المغناطيس فقط', 'عكس جهة التيار وقطبي المغناطيس معاً', 'زيادة شدة التيار الكهربائي', 'استبدال القرص النحاسي بآخر أكبر'],
+        c: 0,
+        exp: 'حسب قاعدة اليد اليمنى، عكس أحد العاملين يعكس جهة قوة لابلاس، أما عكسهما معاً فيبقيها نفسها.'
+      }],
+      6: [{
+        q: 'يتولّد تيار كهربائي متحرّض في دارة وشيعة مغلقة فقط عندما:',
+        opts: ['يتغيّر التدفق المغناطيسي الذي يجتاز الوشيعة', 'يبقى المغناطيس ساكناً داخل الوشيعة', 'نستخدم سلكاً عازلاً بدل النحاس', 'نفتح قاطعة الدارة الكهربائية'],
+        c: 0,
+        exp: 'يشترط قانون فاراداي حدوث تغيّر في التدفق المغناطيسي (ΔΦ/Δt ≠ 0) لتوليد تيار متحرّض.'
+      }],
+      21: [{
+        q: 'في تجربة تحليل الماء كهربائياً (وعاء فولتا)، نسبة حجم غاز الهيدروجين إلى حجم غاز الأوكسجين هي:',
+        opts: ['2 : 1 (الهيدروجين ضعف الأوكسجين)', '1 : 2 (الأوكسجين ضعف الهيدروجين)', '1 : 1 (متساويان بالحجم)', '3 : 1'],
+        c: 0,
+        exp: 'حسب المعادلة 2H₂O → 2H₂↑ + O₂↑، ينطلق حجمان من الهيدروجين عند المهبط مقابل حجم واحد من الأوكسجين عند المصعد.'
+      }]
+    };
+
+    let quizDB = {};
+    let socialLinks = { facebook: '', instagram: '', whatsapp: '' };
+    let siteExtras = { avatarUrl: '', pdfUrl: '', pdfLabel: '', adEnabled: false, adText: '', adImage: '', adLink: '' };
+    let firebaseUrl = '';
+
+    function loadState() {
+      try { quizDB = Object.assign({}, SAMPLE_QUIZ, JSON.parse(safeStorage.get(KEYS.quiz, '{}'))); } catch (e) { quizDB = Object.assign({}, SAMPLE_QUIZ); }
+      try { socialLinks = Object.assign(socialLinks, JSON.parse(safeStorage.get(KEYS.social, '{}'))); } catch (e) {}
+      try { siteExtras = Object.assign(siteExtras, JSON.parse(safeStorage.get(KEYS.extras, '{}'))); } catch (e) {}
+      firebaseUrl = safeStorage.get(KEYS.fbUrl, '') || '';
+      if (safeStorage.get(KEYS.dark, '0') === '1') {
+        document.documentElement.classList.add('dark');
+        updateThemeIcons();
+      }
+    }
+
+    const getPin = () => safeStorage.get(KEYS.pin, '1234');
+    const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    const normUrl = u => { const s = String(u || '').trim(); return !s ? '' : (/^https?:\/\//i.test(s) ? s : 'https://' + s); };
+
+    let toastTimer = null;
+    function toast(msg, type) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'toast ' + (type || '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    async function pushToFirebase(silent) {
+      const base = String(firebaseUrl || '').trim().replace(/\/+$/, '');
+      if (!base) return;
+      try {
+        const res = await fetch(base + '/tahmaz_lab_data.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ quizDB, socialLinks, siteExtras })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (!silent) toast('تمت المزامنة والرفع إلى Firebase بنجاح ☁️', 'success');
+      } catch (e) {
+        if (!silent) toast('تعذر الرفع إلى Firebase — تحقق من الرابط والصلاحيات', 'error');
+      }
+    }
+
+    window.pullFromFirebase = async function (showMsg) {
+      const inp = document.getElementById('adm-fb-db');
+      const raw = (inp && inp.value.trim()) || firebaseUrl;
+      const base = String(raw || '').trim().replace(/\/+$/, '');
+      if (!base) { if (showMsg) toast('أدخل رابط قاعدة بيانات Firebase أولاً', 'error'); return; }
+      try {
+        const res = await fetch(base + '/tahmaz_lab_data.json');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && typeof data === 'object') {
+          if (data.quizDB) { quizDB = Object.assign({}, SAMPLE_QUIZ, data.quizDB); safeStorage.set(KEYS.quiz, JSON.stringify(quizDB)); }
+          if (data.socialLinks) { socialLinks = Object.assign(socialLinks, data.socialLinks); safeStorage.set(KEYS.social, JSON.stringify(socialLinks)); }
+          if (data.siteExtras) { siteExtras = Object.assign(siteExtras, data.siteExtras); safeStorage.set(KEYS.extras, JSON.stringify(siteExtras)); }
+          renderSiteExtras(); renderFooterSocials();
+          if (currentExpNum) updateQuizBadge();
+          if (showMsg) toast('تم جلب البيانات من السحابة بنجاح ✓', 'success');
+        }
+      } catch (e) {
+        if (showMsg) toast('تعذر الجلب من Firebase', 'error');
+      }
+    };
+
+    /* =========================================================================
+       6. HEADER, EXTRAS, FOOTER & CATALOG RENDERING
+    ========================================================================= */
+    function updateThemeIcons() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('icon-moon').classList.toggle('hidden', dark);
+      document.getElementById('icon-sun').classList.toggle('hidden', !dark);
+    }
+
+    window.toggleDarkMode = function () {
+      Sound.click();
+      document.documentElement.classList.toggle('dark');
+      safeStorage.set(KEYS.dark, document.documentElement.classList.contains('dark') ? '1' : '0');
+      updateThemeIcons();
+    };
+
+    window.toggleGlobalSound = function () {
+      const next = !Sound.isEnabled();
+      Sound.setEnabled(next);
+      if (next) Sound.click();
+      document.getElementById('icon-vol-on').classList.toggle('hidden', !next);
+      document.getElementById('icon-vol-off').classList.toggle('hidden', next);
+      toast(next ? 'تم تفعيل الصوت 🔊' : 'تم كتم الصوت 🔇');
+    };
+
+    let brandClicks = 0, brandTimer = null;
+    window.handleBrandClick = function () {
+      brandClicks++;
+      clearTimeout(brandTimer);
+      brandTimer = setTimeout(() => { brandClicks = 0; }, 1400);
+      if (brandClicks >= 5) { brandClicks = 0; openPinModal(); return; }
+      goHome();
+    };
+
+    function renderSiteExtras() {
+      // Teacher Avatar (hidden unless valid URL loads)
+      const img = document.getElementById('site-avatar-img');
+      const fb = document.getElementById('site-avatar-fallback');
+      const url = String(siteExtras.avatarUrl || '').trim();
+      img.style.display = 'none'; fb.style.display = 'inline-block';
+      if (url) {
+        img.onload = () => { img.style.display = 'block'; fb.style.display = 'none'; };
+        img.onerror = () => { img.style.display = 'none'; fb.style.display = 'inline-block'; };
+        img.src = url;
+      } else {
+        img.removeAttribute('src');
+      }
+
+      // Announcement Banner
+      const adEl = document.getElementById('site-ad-banner');
+      if (siteExtras.adEnabled && (siteExtras.adText || siteExtras.adImage)) {
+        const href = normUrl(siteExtras.adLink);
+        const media = siteExtras.adImage
+          ? `<img class="ad-img" src="${esc(siteExtras.adImage)}" alt="إعلان" onerror="this.style.display='none'" />`
+          : `<div class="ad-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm8.07 2.93a10 10 0 010 8.14"/></svg></div>`;
+        const inner = `
+          <div class="ad-banner">
+            <div class="ad-left">
+              ${media}
+              <div>
+                <div class="ad-tag">إعلان وتنبيه للطلاب</div>
+                <div class="ad-text">${esc(siteExtras.adText)}</div>
+              </div>
+            </div>
+            ${href ? `<span class="ad-cta">عرض التفاصيل ←</span>` : ''}
+          </div>`;
+        adEl.innerHTML = href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${inner}</a>` : inner;
+        adEl.classList.remove('hidden');
+      } else {
+        adEl.innerHTML = ''; adEl.classList.add('hidden');
+      }
+
+      // PDF Booklet Button
+      const pdfBtn = document.getElementById('hero-pdf-btn');
+      const pdfHref = normUrl(siteExtras.pdfUrl);
+      if (pdfHref) {
+        pdfBtn.href = pdfHref;
+        document.getElementById('hero-pdf-label').textContent = siteExtras.pdfLabel || 'تحميل نوطة الأستاذ PDF';
+        pdfBtn.classList.remove('hidden');
+      } else {
+        pdfBtn.classList.add('hidden');
+      }
+    }
+
+    function renderFooterSocials() {
+      const wrap = document.getElementById('footer-socials');
+      let html = '';
+      if (socialLinks.facebook) {
+        html += `<a class="social-btn" href="${esc(normUrl(socialLinks.facebook))}" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          <span>فيسبوك</span></a>`;
+      }
+      if (socialLinks.instagram) {
+        html += `<a class="social-btn" href="${esc(normUrl(socialLinks.instagram))}" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          <span>إنستغرام</span></a>`;
+      }
+      if (socialLinks.whatsapp) {
+        const digits = String(socialLinks.whatsapp).replace(/[^\d]/g, '');
+        if (digits) {
+          html += `<a class="social-btn" style="color:var(--chem);" href="https://wa.me/${digits}" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+            <span>واتساب</span></a>`;
+        }
+      }
+      wrap.innerHTML = html;
+    }
+
+    let activeUnit = 'all', searchQ = '', currentExpNum = null;
+
+    function renderUnitTabs() {
+      const el = document.getElementById('unit-tabs');
+      let html = `<button class="tab-btn ${activeUnit === 'all' ? 'active' : ''}" type="button" onclick="setUnit('all')">الكل (${EXPERIMENTS.length})</button>`;
+      UNITS.forEach((u, idx) => {
+        const cnt = EXPERIMENTS.filter(e => e.unit === u.id).length;
+        html += `<button class="tab-btn ${activeUnit === u.id ? 'active' : ''}" type="button" onclick="setUnit('${u.id}')">الوحدة ${idx + 1}: ${u.short} (${cnt})</button>`;
+      });
+      el.innerHTML = html;
+    }
+    window.setUnit = u => { Sound.click(); activeUnit = u; renderUnitTabs(); renderCatalog(); };
+    window.handleSearch = q => { searchQ = String(q || '').trim().toLowerCase(); renderCatalog(); };
+
+    function renderCatalog() {
+      const grid = document.getElementById('experiments-grid');
+      const units = activeUnit === 'all' ? UNITS : UNITS.filter(u => u.id === activeUnit);
+      let html = '', found = 0;
+
+      units.forEach(u => {
+        const list = EXPERIMENTS.filter(e => e.unit === u.id && (!searchQ || e.title.toLowerCase().includes(searchQ) || e.page.toLowerCase().includes(searchQ) || e.desc.toLowerCase().includes(searchQ) || String(e.num) === searchQ));
+        if (!list.length) return;
+        found += list.length;
+        html += `
+          <div>
+            <div class="unit-header">
+              <div class="unit-title-wrap">
+                <span class="unit-dot" style="background:${u.color};"></span>
+                <h2 class="unit-title">${u.name}</h2>
+              </div>
+              <span class="unit-count">${list.length} تجارب</span>
+            </div>
+            <div class="cards-grid">
+              ${list.map(e => `
+                <button class="exp-card" type="button" onclick="openExperiment(${e.num})">
+                  <div class="stack-sm">
+                    <div class="exp-card-top">
+                      <span class="badge ${u.badge}">${u.short}</span>
+                      <span class="badge b-page">${e.page}</span>
+                      <span class="badge b-num">#${e.num}</span>
+                    </div>
+                    <div class="exp-title">${e.title}</div>
+                    <div class="exp-desc">${e.desc}</div>
+                  </div>
+                  <div class="exp-cta">
+                    <span>افتح التجربة التفاعلية</span>
+                    <span>←</span>
+                  </div>
+                </button>`).join('')}
+            </div>
+          </div>`;
+      });
+
+      grid.innerHTML = found ? html : `<div class="hero-card" style="justify-content:center;font-weight:800;color:var(--text-soft);">لا توجد تجارب مطابقة للبحث.</div>`;
+    }
+
+    /* =========================================================================
+       7. CANVAS DRAWING PRIMITIVES & BUILT-IN UNIT 1 SIMULATIONS (1–6)
+    ========================================================================= */
+    function drawRoundRect(c, x, y, w, h, r) {
+      const rad = Math.max(0, Math.min(r, w * 0.5, h * 0.5));
+      c.beginPath();
+      c.moveTo(x + rad, y); c.lineTo(x + w - rad, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + rad);
+      c.lineTo(x + w, y + h - rad);
+      c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      c.lineTo(x + rad, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - rad);
+      c.lineTo(x, y + rad);
+      c.quadraticCurveTo(x, y, x + rad, y);
+      c.closePath();
+    }
+
+    function drawLabBench(c, vw, vh) {
+      const bg = c.createRadialGradient(vw * 0.5, vh * 0.22, 30, vw * 0.5, vh * 0.45, vw * 0.78);
+      bg.addColorStop(0, '#1e2c48'); bg.addColorStop(0.62, '#10192d'); bg.addColorStop(1, '#070b14');
+      c.fillStyle = bg; c.fillRect(0, 0, vw, vh);
+      c.strokeStyle = 'rgba(148,163,184,0.05)'; c.lineWidth = 1;
+      for (let x = 0; x < vw; x += 40) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, vh); c.stroke(); }
+      for (let y = 0; y < vh; y += 40) { c.beginPath(); c.moveTo(0, y); c.lineTo(vw, y); c.stroke(); }
+      const by = vh - 84;
+      const wg = c.createLinearGradient(0, by, 0, vh);
+      wg.addColorStop(0, '#3a2a1e'); wg.addColorStop(0.16, '#473426'); wg.addColorStop(0.6, '#2b1f16'); wg.addColorStop(1, '#140e0a');
+      c.fillStyle = wg; c.fillRect(0, by, vw, 84);
+      c.fillStyle = 'rgba(255,228,196,0.18)'; c.fillRect(0, by, vw, 2);
+    }
+
+    function drawBrassCompass(c, x, y, r, angle, label) {
+      c.save(); c.translate(x, y);
+      c.fillStyle = 'rgba(0,0,0,0.42)'; c.beginPath(); c.arc(3, 5, r + 4, 0, Math.PI * 2); c.fill();
+      const rim = c.createLinearGradient(-r, -r, r, r);
+      rim.addColorStop(0, '#fde68a'); rim.addColorStop(0.45, '#b45309'); rim.addColorStop(1, '#451a03');
+      c.fillStyle = rim; c.beginPath(); c.arc(0, 0, r + 4, 0, Math.PI * 2); c.fill();
+      const face = c.createRadialGradient(-r * 0.2, -r * 0.2, 2, 0, 0, r);
+      face.addColorStop(0, '#ffffff'); face.addColorStop(1, '#cbd5e1');
+      c.fillStyle = face; c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill();
+
+      c.strokeStyle = '#64748b'; c.lineWidth = 1.2;
+      for (let i = 0; i < 12; i++) {
+        const a = (i / 12) * Math.PI * 2;
+        c.beginPath(); c.moveTo(Math.cos(a) * (r - 6), Math.sin(a) * (r - 6)); c.lineTo(Math.cos(a) * (r - 1.5), Math.sin(a) * (r - 1.5)); c.stroke();
+      }
+      if (r >= 32) {
+        c.fillStyle = '#334155'; c.font = 'bold 10px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText('N', 0, -r + 13); c.fillText('S', 0, r - 13); c.fillText('E', r - 13, 0); c.fillText('W', -r + 13, 0);
+      }
+      c.save(); c.rotate(angle);
+      c.fillStyle = '#dc2626'; c.beginPath(); c.moveTo(r - 7, 0); c.lineTo(0, -r * 0.16); c.lineTo(0, r * 0.16); c.closePath(); c.fill();
+      c.fillStyle = '#2563eb'; c.beginPath(); c.moveTo(-(r - 7), 0); c.lineTo(0, -r * 0.16); c.lineTo(0, r * 0.16); c.closePath(); c.fill();
+      c.fillStyle = '#1e293b'; c.beginPath(); c.arc(0, 0, Math.max(2.5, r * 0.1), 0, Math.PI * 2); c.fill();
+      c.restore();
+
+      const gl = c.createLinearGradient(-r, -r, r * 0.4, r * 0.4);
+      gl.addColorStop(0, 'rgba(255,255,255,0.42)'); gl.addColorStop(0.5, 'rgba(255,255,255,0.05)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = gl; c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill();
+      if (label) {
+        c.fillStyle = '#e2e8f0'; c.font = 'bold 12px Tahoma, sans-serif'; c.textAlign = 'center';
+        c.fillText(label, 0, r + 20);
+      }
+      c.restore();
+    }
+
+    function drawCopperWire(c, pts, glowRatio, flowPhase, active) {
+      c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+      c.strokeStyle = 'rgba(0,0,0,0.4)'; c.lineWidth = 10;
+      c.beginPath(); pts.forEach((p, i) => i === 0 ? c.moveTo(p[0], p[1] + 4) : c.lineTo(p[0], p[1] + 4)); c.stroke();
+      const r = Math.round(217 + glowRatio * 38), g = Math.round(119 - glowRatio * 75), b = Math.round(32 - glowRatio * 20);
+      c.strokeStyle = `rgb(${r},${g},${b})`; c.lineWidth = 7;
+      c.beginPath(); pts.forEach((p, i) => i === 0 ? c.moveTo(p[0], p[1]) : c.lineTo(p[0], p[1])); c.stroke();
+      c.strokeStyle = glowRatio > 0.3 ? `rgba(255,200,120,${0.4 + glowRatio * 0.5})` : 'rgba(255,245,220,0.38)'; c.lineWidth = 2; c.stroke();
+
+      if (active) {
+        c.fillStyle = '#93c5fd';
+        for (let s = 0; s < pts.length - 1; s++) {
+          const [x1, y1] = pts[s], [x2, y2] = pts[s + 1];
+          const len = Math.hypot(x2 - x1, y2 - y1), sp = 42, cnt = Math.max(1, Math.floor(len / sp));
+          for (let k = 0; k < cnt; k++) {
+            const frac = ((k * sp + (flowPhase % sp) + sp) % len) / len;
+            c.beginPath(); c.arc(x1 + (x2 - x1) * frac, y1 + (y2 - y1) * frac, 3, 0, Math.PI * 2); c.fill();
+          }
+        }
+      }
+      c.restore();
+    }
+
+    const UNIT1_SIMS = {
+      // 1. Oersted Experiment (ص 9)
+      1: {
+        init() {
+          return { I: 5, dir: 1, closed: false, fuseMelted: false, heat: 0, needleAng: -Math.PI / 2, needleVel: 0, phase: 0, smoke: [], sparks: [] };
+        },
+        controls(s) {
+          const list = [
+            { type: 'range', key: 'I', label: 'شدة التيار الكهربائي (I)', min: 0, max: 10, step: 0.5, unit: 'A' },
+            { type: 'seg', key: 'dir', label: 'قطبية البطارية', options: [{ value: 1, label: 'يمين ← (+ / −)' }, { value: -1, label: 'يسار → (− / +)' }] },
+            { type: 'btn', action: 'toggleSwitch', label: s.closed ? '🔓 فتح القاطعة الكهربائية' : '🔒 إغلاق القاطعة الكهربائية', cls: s.closed ? 'btn-amber' : 'btn-primary' }
+          ];
+          if (s.fuseMelted) list.push({ type: 'btn', action: 'fixFuse', label: '🔧 استبدال المصهر المنصهر', cls: 'btn-chem' });
+          return list;
+        },
+        onAction(s, act, refresh) {
+          if (act === 'toggleSwitch') { s.closed = !s.closed; refresh(); }
+          if (act === 'fixFuse') { s.fuseMelted = false; s.heat = 0; refresh(); }
+        },
+        onPointerDown(s, pt, refresh) {
+          if (pt.x > 640 && pt.x < 790 && pt.y > 320 && pt.y < 435) {
+            Sound.click(); s.closed = !s.closed; refresh(); return true;
+          }
+          return false;
+        },
+        update(s, dt, sec, refresh) {
+          const effI = (s.closed && !s.fuseMelted) ? (s.chaos ? 25 : s.I) : 0;
+          if (s.chaos && s.closed && !s.fuseMelted) {
+            s.heat = Math.min(1.2, s.heat + dt * 0.45);
+            if (Math.random() < dt * 10) s.smoke.push({ x: 350 + Math.random() * 260, y: 205, vx: (Math.random() - 0.5) * 18, vy: -35 - Math.random() * 30, r: 8 + Math.random() * 7, life: 1.2 });
+            if (s.heat >= 1.0) {
+              s.fuseMelted = true; Sound.pop();
+              for (let i = 0; i < 28; i++) {
+                const a = Math.random() * Math.PI * 2, sp = 70 + Math.random() * 190;
+                s.sparks.push({ x: 540, y: 392, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40, life: 0.6 + Math.random() * 0.3 });
+              }
+              refresh();
+            }
+          } else {
+            s.heat = Math.max(0, s.heat - dt * 0.5);
+          }
+          const target = -Math.PI / 2 + Math.atan(effI * 0.34) * s.dir;
+          const acc = 110 * (target - s.needleAng) - 7.5 * s.needleVel;
+          s.needleVel += acc * dt; s.needleAng += s.needleVel * dt;
+          s.phase += effI * s.dir * dt * 22;
+          s.smoke = s.smoke.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.r += 12 * dt; p.life -= dt; return p.life > 0; });
+          s.sparks = s.sparks.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 380 * dt; p.life -= dt; return p.life > 0; });
+          Sound.hum(effI / 18, 60 + effI * 4);
+        },
+        draw(c, s) {
+          const effI = (s.closed && !s.fuseMelted) ? (s.chaos ? 25 : s.I) : 0;
+          drawCopperWire(c, [[190, 385], [190, 210], [740, 210], [740, 385]], Math.min(1, s.heat), s.phase, effI > 0);
+          drawCopperWire(c, [[245, 385], [510, 385]], 0, -s.phase, effI > 0);
+          drawCopperWire(c, [[570, 385], [665, 385]], 0, -s.phase, effI > 0);
+          c.fillStyle = '#475569';
+          drawRoundRect(c, 180, 200, 20, 234, 4); c.fill();
+          drawRoundRect(c, 730, 200, 20, 234, 4); c.fill();
+
+          // Fuse holder
+          c.fillStyle = '#1e293b'; drawRoundRect(c, 505, 372, 70, 26, 6); c.fill();
+          c.strokeStyle = 'rgba(226,232,240,0.6)'; c.lineWidth = 2; c.stroke();
+          if (!s.fuseMelted) {
+            c.strokeStyle = s.heat > 0.3 ? '#fb7185' : '#cbd5e1'; c.lineWidth = 2.5;
+            c.beginPath(); c.moveTo(514, 385); c.lineTo(566, 385); c.stroke();
+          }
+          c.fillStyle = '#94a3b8'; c.font = 'bold 11px Tahoma, sans-serif'; c.textAlign = 'center';
+          c.fillText(s.fuseMelted ? 'مصهر منصهر!' : 'مصهر أمان', 540, 415);
+
+          // Battery
+          const bg = c.createLinearGradient(135, 335, 255, 435);
+          bg.addColorStop(0, '#334155'); bg.addColorStop(1, '#0f172a');
+          c.fillStyle = bg; c.strokeStyle = '#64748b'; c.lineWidth = 2;
+          drawRoundRect(c, 130, 336, 126, 98, 12); c.fill(); c.stroke();
+          c.fillStyle = s.closed && !s.fuseMelted ? '#10b981' : '#475569';
+          c.beginPath(); c.arc(154, 356, 6, 0, Math.PI * 2); c.fill();
+          c.fillStyle = '#f8fafc'; c.font = 'bold 13px Tahoma, sans-serif';
+          c.fillText('بطارية DC', 198, 360);
+          c.fillStyle = s.dir > 0 ? '#ef4444' : '#3b82f6'; c.font = '900 18px monospace';
+          c.fillText(s.dir > 0 ? '+' : '−', 175, 404);
+          c.fillStyle = s.dir > 0 ? '#3b82f6' : '#ef4444';
+          c.fillText(s.dir > 0 ? '−' : '+', 222, 404);
+
+          // Interactive knife switch
+          c.fillStyle = '#1e293b'; c.strokeStyle = '#64748b'; c.lineWidth = 2;
+          drawRoundRect(c, 652, 372, 118, 42, 8); c.fill(); c.stroke();
+          c.fillStyle = '#eab308';
+          c.beginPath(); c.arc(672, 388, 6, 0, Math.PI * 2); c.fill();
+          c.beginPath(); c.arc(744, 388, 6, 0, Math.PI * 2); c.fill();
+          c.save(); c.translate(672, 388); c.rotate(s.closed ? 0 : -0.68);
+          c.strokeStyle = '#fbbf24'; c.lineWidth = 6; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(0, 0); c.lineTo(74, 0); c.stroke();
+          c.fillStyle = '#ef4444'; drawRoundRect(c, 62, -6, 18, 12, 4); c.fill();
+          c.restore();
+          c.fillStyle = '#cbd5e1'; c.font = 'bold 11px Tahoma, sans-serif';
+          c.fillText(s.closed ? 'قاطعة مغلقة (انقر للفتح)' : 'قاطعة مفتوحة (انقر للإغلاق)', 712, 430);
+
+          drawBrassCompass(c, 465, 296, 62, s.needleAng, 'البوصلة المغناطيسية');
+          s.smoke.forEach(p => { c.fillStyle = `rgba(203,213,225,${Math.max(0, p.life * 0.35)})`; c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill(); });
+          s.sparks.forEach(p => { c.fillStyle = `rgba(253,224,71,${Math.min(1, p.life * 1.8)})`; c.beginPath(); c.arc(p.x, p.y, 3, 0, Math.PI * 2); c.fill(); });
+        },
+        info(s) {
+          const effI = (s.closed && !s.fuseMelted) ? (s.chaos ? 25 : s.I) : 0;
+          const deg = Math.abs((s.needleAng + Math.PI / 2) * 57.3);
+          return {
+            formula: `I = ${effI.toFixed(1)} A  |  انحراف الإبرة θ = ${deg.toFixed(1)}°`,
+            obs: s.fuseMelted ? 'انصهر مصهر الأمان وانقطع التيار الكهربائي لحماية الدارة!'
+              : (s.closed ? 'مرور التيار في السلك يولّد حقلاً مغناطيسياً يحرف إبرة البوصلة، وعكس القطبية يعكس جهة الانحراف.' : 'أغلق القاطعة الكهربائية لملاحظة انحراف إبرة البوصلة تحت السلك.'),
+            chaos: 'تيار مفرط (25A)! توهّج السلك النحاسي وانصهر المصهر مع تصاعد الدخان والشرر.'
+          };
+        }
+      },
+
+      // 2. Infinite Straight Wire (ص 10)
+      2: {
+        init() {
+          const filings = [];
+          for (let i = 0; i < 110; i++) {
+            const ang = Math.random() * Math.PI * 2, rad = 44 + Math.random() * 145;
+            filings.push({ x: 480 + Math.cos(ang) * rad, y: 268 + Math.sin(ang) * rad * 0.52, rAng: Math.random() * Math.PI });
+          }
+          return { I: 6, dir: 1, cx: 655, cy: 268, dragging: false, filings, align: 0, phase: 0, sparks: [] };
+        },
+        controls: [
+          { type: 'range', key: 'I', label: 'شدة التيار المستقيم (I)', min: 0, max: 12, step: 0.5, unit: 'A' },
+          { type: 'seg', key: 'dir', label: 'اتجاه التيار في السلك', options: [{ value: 1, label: 'نحو الأعلى ↑' }, { value: -1, label: 'نحو الأسفل ↓' }] }
+        ],
+        onPointerDown(s, pt) { if (Math.hypot(pt.x - s.cx, pt.y - s.cy) < 42) { s.dragging = true; return true; } return false; },
+        onPointerMove(s, pt) { if (!s.dragging) return; s.cx = Math.max(255, Math.min(705, pt.x)); s.cy = Math.max(178, Math.min(358, pt.y)); },
+        onPointerUp(s) { s.dragging = false; },
+        update(s, dt) {
+          const effI = s.chaos ? 24 : s.I;
+          s.align += ((effI > 0.2 ? Math.min(1, effI / 5) : 0) - s.align) * Math.min(1, dt * 4);
+          s.phase += effI * s.dir * dt * 20;
+          if (s.chaos && Math.random() < dt * 14) {
+            Sound.spark(false);
+            s.sparks.push({ x: 480 + (Math.random() - 0.5) * 14, y: 240 + (Math.random() - 0.5) * 90, vx: (Math.random() - 0.5) * 160, vy: (Math.random() - 0.5) * 120, life: 0.45 });
+          }
+          s.sparks = s.sparks.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; return p.life > 0; });
+          Sound.hum(effI / 18, 65 + effI * 4);
+        },
+        draw(c, s) {
+          const effI = s.chaos ? 24 : s.I, wx = 480, wy = 268;
+          c.fillStyle = 'rgba(226,232,240,0.14)'; c.strokeStyle = 'rgba(148,163,184,0.45)'; c.lineWidth = 2;
+          c.beginPath(); c.moveTo(270, 168); c.lineTo(690, 168); c.lineTo(765, 368); c.lineTo(195, 368); c.closePath(); c.fill(); c.stroke();
+          if (effI > 0.2) {
+            for (let r = 52; r <= 184; r += 44) {
+              c.strokeStyle = `rgba(96,165,250,${Math.min(0.65, (effI / 12) * 0.5)})`; c.lineWidth = 1.8; c.setLineDash([7, 5]);
+              c.beginPath(); c.ellipse(wx, wy, r, r * 0.52, 0, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+            }
+          }
+          c.strokeStyle = '#cbd5e1'; c.lineWidth = 2;
+          s.filings.forEach(f => {
+            const dx = f.x - wx, dy = (f.y - wy) / 0.52;
+            const ang = f.rAng + (Math.atan2(dy, dx) + Math.PI / 2 - f.rAng) * s.align;
+            c.beginPath(); c.moveTo(f.x - Math.cos(ang) * 5, f.y - Math.sin(ang) * 3); c.lineTo(f.x + Math.cos(ang) * 5, f.y + Math.sin(ang) * 3); c.stroke();
+          });
+          drawCopperWire(c, [[wx, 440], [wx, 68]], s.chaos ? 0.85 : 0, -s.phase, effI > 0);
+          c.fillStyle = '#facc15'; c.font = 'bold 14px sans-serif'; c.textAlign = 'center';
+          c.fillText(s.dir > 0 ? 'I ↑' : 'I ↓', wx + 28, 104);
+          const dx = s.cx - wx, dy = (s.cy - wy) / 0.52;
+          const ang = effI > 0.2 ? (Math.atan2(dy, dx) + (s.dir > 0 ? -Math.PI / 2 : Math.PI / 2)) : -Math.PI / 2;
+          drawBrassCompass(c, s.cx, s.cy, 27, ang, 'اسحب البوصلة');
+          s.sparks.forEach(p => { c.fillStyle = '#38bdf8'; c.beginPath(); c.arc(p.x, p.y, 3.2, 0, Math.PI * 2); c.fill(); });
+        },
+        info(s) {
+          const effI = s.chaos ? 24 : s.I;
+          const dMeters = Math.max(24, Math.hypot(s.cx - 480, (s.cy - 268) / 0.52)) / 1600;
+          const B_uT = (2e-7 * effI / dMeters) * 1e6;
+          return {
+            formula: `B = 2×10⁻⁷ · (I / d) = ${B_uT.toFixed(1)} µT   (d = ${(dMeters * 100).toFixed(1)} cm)`,
+            obs: 'تصطف برادة الحديد بدوائر متحدة المركز حول السلك، وتنطبق إبرة البوصلة على المماس وتزداد B كلما اقتربنا من السلك.',
+            chaos: 'قوس كهربائي وشرر حول السلك بسبب شدة التيار العالية جداً!'
+          };
+        }
+      },
+
+      // 3. Circular Coil Loop (ص 11)
+      3: {
+        init() {
+          const filings = [];
+          for (let i = 0; i < 85; i++) filings.push({ x: 260 + Math.random() * 440, y: 245 + Math.random() * 145, rAng: Math.random() * Math.PI });
+          return { I: 5, N: 25, R: 8, dir: 1, filings, align: 0, sparks: [] };
+        },
+        controls: [
+          { type: 'range', key: 'I', label: 'شدة التيار (I)', min: 0, max: 10, step: 0.5, unit: 'A' },
+          { type: 'range', key: 'N', label: 'عدد اللفات (N)', min: 5, max: 60, step: 5, unit: 'لفة' },
+          { type: 'range', key: 'R', label: 'نصف القطر (R)', min: 4, max: 14, step: 1, unit: 'cm' },
+          { type: 'seg', key: 'dir', label: 'جهة التيار في الملف', options: [{ value: 1, label: 'الوجه الأمامي N' }, { value: -1, label: 'الوجه الأمامي S' }] }
+        ],
+        update(s, dt) {
+          const effI = s.chaos ? 20 : s.I;
+          s.align += ((effI > 0.2 ? 1 : 0) - s.align) * Math.min(1, dt * 4);
+          if (s.chaos && Math.random() < dt * 12) {
+            Sound.spark(false);
+            s.sparks.push({ x: 480 + (Math.random() - 0.5) * 160, y: 220 + (Math.random() - 0.5) * 140, vx: (Math.random() - 0.5) * 120, vy: -40 - Math.random() * 80, life: 0.6 });
+          }
+          s.sparks = s.sparks.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; return p.life > 0; });
+          Sound.hum(effI / 18, 62 + effI * 4);
+        },
+        draw(c, s) {
+          const cx = 480, cy = 265, rad = 55 + s.R * 7, effI = s.chaos ? 20 : s.I;
+          c.fillStyle = 'rgba(226,232,240,0.14)'; c.strokeStyle = 'rgba(148,163,184,0.45)'; c.lineWidth = 2;
+          c.beginPath(); c.moveTo(230, 235); c.lineTo(730, 235); c.lineTo(790, 400); c.lineTo(170, 400); c.closePath(); c.fill(); c.stroke();
+          c.strokeStyle = s.chaos ? '#ef4444' : '#9a3412'; c.lineWidth = 10 + Math.min(8, s.N / 10);
+          c.beginPath(); c.arc(cx, cy, rad, Math.PI, Math.PI * 2); c.stroke();
+          c.strokeStyle = '#cbd5e1'; c.lineWidth = 1.8;
+          s.filings.forEach(f => {
+            const target = Math.abs(f.x - cx) < rad * 0.7 ? Math.PI / 2 : Math.atan2(f.y - 315, f.x - cx);
+            const ang = f.rAng + (target - f.rAng) * s.align;
+            c.beginPath(); c.moveTo(f.x - Math.cos(ang) * 5, f.y - Math.sin(ang) * 3); c.lineTo(f.x + Math.cos(ang) * 5, f.y + Math.sin(ang) * 3); c.stroke();
+          });
+          if (effI > 0.2) {
+            c.strokeStyle = `rgba(56,189,248,${Math.min(0.8, (effI * s.N) / 250)})`; c.lineWidth = 2.2;
+            for (let off = -28; off <= 28; off += 14) { c.beginPath(); c.moveTo(cx + off, 120); c.lineTo(cx + off, 405); c.stroke(); }
+          }
+          const cg = c.createLinearGradient(cx - rad, cy, cx + rad, cy);
+          cg.addColorStop(0, '#f59e0b'); cg.addColorStop(0.5, s.chaos ? '#ef4444' : '#fb923c'); cg.addColorStop(1, '#9a3412');
+          c.strokeStyle = cg; c.lineWidth = 10 + Math.min(8, s.N / 10);
+          c.beginPath(); c.arc(cx, cy, rad, 0, Math.PI); c.stroke();
+          drawBrassCompass(c, cx, 315, 32, effI > 0.2 ? (s.dir > 0 ? -Math.PI / 2 : Math.PI / 2) : 0, s.dir > 0 ? 'الوجه الشمالي N' : 'الوجه الجنوبي S');
+          s.sparks.forEach(p => { c.fillStyle = '#fbbf24'; c.beginPath(); c.arc(p.x, p.y, 3, 0, Math.PI * 2); c.fill(); });
+        },
+        info(s) {
+          const effI = s.chaos ? 20 : s.I;
+          const B_mT = (2 * Math.PI * 1e-7 * s.N * effI / (s.R / 100)) * 1e3;
+          return {
+            formula: `B = 2π×10⁻⁷ · (N·I / R) = ${B_mT.toFixed(2)} mT`,
+            obs: 'خطوط الحقل في مركز الملف الدائري مستقيمة ومتوازية، وتزداد B بزيادة N وI وبنقصان نصف القطر R.',
+            chaos: 'توهّج واحتراق المادة العازلة حول أسلاك الملف النحاسي بسبب التيار العالي!'
+          };
+        }
+      },
+
+      // 4. Solenoid + Draggable Soft-Iron Core (ص 13)
+      4: {
+        init() { return { I: 5, N: 120, L: 20, coreX: 745, dragging: false, sparks: [] }; },
+        controls: [
+          { type: 'range', key: 'I', label: 'شدة التيار (I)', min: 0, max: 10, step: 0.5, unit: 'A' },
+          { type: 'range', key: 'N', label: 'عدد اللفات (N)', min: 40, max: 240, step: 20, unit: 'لفة' },
+          { type: 'range', key: 'L', label: 'طول الوشيعة (L)', min: 12, max: 32, step: 2, unit: 'cm' }
+        ],
+        onPointerDown(s, pt) { if (Math.abs(pt.x - s.coreX) < 105 && Math.abs(pt.y - 260) < 38) { s.dragging = true; return true; } return false; },
+        onPointerMove(s, pt) { if (!s.dragging) return; s.coreX = Math.max(415, Math.min(770, pt.x)); },
+        onPointerUp(s) { s.dragging = false; },
+        update(s, dt) {
+          const effI = s.chaos ? 18 : s.I;
+          if (!s.dragging && effI > 1 && s.coreX > 425 && s.coreX < 680) s.coreX -= effI * 6 * dt;
+          if (s.chaos && Math.random() < dt * 12) {
+            Sound.spark(false);
+            s.sparks.push({ x: 300 + Math.random() * 230, y: 210 + Math.random() * 100, vx: (Math.random() - 0.5) * 110, vy: -40 - Math.random() * 70, life: 0.5 });
+          }
+          s.sparks = s.sparks.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; return p.life > 0; });
+          Sound.hum(effI / 18, 58 + effI * 4);
+        },
+        draw(c, s) {
+          const cx = 415, cy = 260, len = s.L * 9.2, r = 56;
+          const loops = Math.max(7, Math.min(20, Math.round(s.N / 12)));
+          const sx = cx - len / 2, step = len / (loops - 1), effI = s.chaos ? 18 : s.I;
+          const insertion = Math.max(0, Math.min(1, 1 - (s.coreX - cx) / 260));
+
+          c.fillStyle = '#1e293b'; drawRoundRect(c, sx - 16, 360, len + 32, 24, 6); c.fill();
+          c.strokeStyle = '#7c2d12'; c.lineWidth = 7.5;
+          for (let i = 0; i < loops; i++) { c.beginPath(); c.ellipse(sx + i * step, cy, 12, r, 0, Math.PI * 0.5, Math.PI * 1.5); c.stroke(); }
+
+          if (effI > 0.2) {
+            const alpha = Math.min(0.9, 0.22 + insertion * 0.55 + effI * 0.04);
+            c.strokeStyle = `rgba(56,189,248,${alpha})`; c.lineWidth = 1.8 + insertion * 1.5;
+            for (let off = -32; off <= 32; off += 16) { c.beginPath(); c.moveTo(sx - 65, cy + off); c.lineTo(sx + len + 65, cy + off); c.stroke(); }
+            c.setLineDash([6, 4]);
+            c.beginPath(); c.ellipse(cx, cy - 92, len * 0.65, 58, 0, 0, Math.PI * 2); c.stroke();
+            c.beginPath(); c.ellipse(cx, cy + 92, len * 0.65, 58, 0, 0, Math.PI * 2); c.stroke();
+            c.setLineDash([]);
+          }
+
+          const ig = c.createLinearGradient(0, cy - 26, 0, cy + 26);
+          ig.addColorStop(0, '#94a3b8'); ig.addColorStop(0.45, '#e2e8f0'); ig.addColorStop(1, '#334155');
+          c.fillStyle = ig; c.strokeStyle = '#64748b'; c.lineWidth = 2;
+          drawRoundRect(c, s.coreX - 96, cy - 24, 192, 48, 8); c.fill(); c.stroke();
+          c.fillStyle = '#0f172a'; c.font = 'bold 13px Tahoma, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.fillText('نواة حديد لين (اسحب)', s.coreX, cy);
+
+          for (let i = 0; i < loops; i++) {
+            const x = sx + i * step;
+            const cg = c.createLinearGradient(x, cy - r, x, cy + r);
+            cg.addColorStop(0, '#fde68a'); cg.addColorStop(0.5, s.chaos ? '#ef4444' : '#ea580c'); cg.addColorStop(1, '#7c2d12');
+            c.strokeStyle = cg; c.lineWidth = 7.5;
+            c.beginPath(); c.ellipse(x, cy, 12, r, 0, -Math.PI * 0.5, Math.PI * 0.5); c.stroke();
+          }
+
+          c.fillStyle = '#ef4444'; c.font = '900 18px sans-serif'; c.fillText('N', sx - 32, cy - 58);
+          c.fillStyle = '#3b82f6'; c.fillText('S', sx + len + 32, cy - 58);
+          drawBrassCompass(c, cx, 118, 22, effI > 0.2 ? 0 : -Math.PI / 2);
+          drawBrassCompass(c, sx - 76, cy, 22, effI > 0.2 ? Math.PI : -Math.PI / 2);
+          s.sparks.forEach(p => { c.fillStyle = '#facc15'; c.beginPath(); c.arc(p.x, p.y, 3, 0, Math.PI * 2); c.fill(); });
+        },
+        info(s) {
+          const effI = s.chaos ? 18 : s.I;
+          const insertion = Math.max(0, Math.min(1, 1 - (s.coreX - 415) / 260));
+          const mu = 1 + insertion * 499;
+          const B_mT = (4 * Math.PI * 1e-7 * (s.N / (s.L / 100)) * effI * mu) * 1e3;
+          return {
+            formula: `B = 4π×10⁻⁷ · (N/L)·I ${insertion > 0.05 ? '· μr' : ''} = ${B_mT.toFixed(1)} mT`,
+            obs: insertion > 0.15 ? 'إدخال نواة الحديد اللين يضاعف شدة الحقل المغناطيسي المنتظم داخل الوشيعة بشكل هائل.'
+              : 'الحقل داخل الوشيعة منتظم (خطوط مستقيمة متوازية). اسحب نواة الحديد إلى داخل الوشيعة!',
+            chaos: 'سخونة شديدة وشرر كهربائي في لفات الوشيعة النحاسية!'
+          };
+        }
+      },
+
+      // 5. Barlow's Wheel (ص 21)
+      5: {
+        init() { return { I: 5, dir: 1, mag: 1, ang: 0, omega: 0, sparks: [], drops: [] }; },
+        controls: [
+          { type: 'range', key: 'I', label: 'شدة التيار الكهربائي (I)', min: 0, max: 10, step: 0.5, unit: 'A' },
+          { type: 'seg', key: 'dir', label: 'جهة التيار في القرص', options: [{ value: 1, label: 'للأسفل ↓' }, { value: -1, label: 'للأعلى ↑' }] },
+          { type: 'seg', key: 'mag', label: 'أقطاب المغناطيس النضوي', options: [{ value: 1, label: 'N أمامي / S خلفي' }, { value: -1, label: 'S أمامي / N خلفي' }] }
+        ],
+        update(s, dt) {
+          const effI = s.chaos ? 24 : s.I;
+          s.omega += (effI * s.dir * s.mag * 1.15 - s.omega * 0.72) * dt;
+          s.ang += s.omega * dt;
+          if (Math.abs(s.omega) > 0.4 && Math.random() < dt * (s.chaos ? 32 : 10)) {
+            if (s.chaos && Math.random() < 0.35) Sound.spark(false);
+            s.sparks.push({ x: 480 + (Math.random() - 0.5) * 16, y: 368, vx: -s.omega * 18 + (Math.random() - 0.5) * 80, vy: -45 - Math.random() * 90, col: s.chaos ? '#38bdf8' : '#fde047', life: 0.4 });
+            if (s.chaos) s.drops.push({ x: 480 + (Math.random() - 0.5) * 28, y: 374, vx: -s.omega * 14 + (Math.random() - 0.5) * 90, vy: -80 - Math.random() * 80, life: 0.7 });
+          }
+          s.sparks = s.sparks.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 260 * dt; p.life -= dt; return p.life > 0; });
+          s.drops = s.drops.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 380 * dt; p.life -= dt; return p.life > 0; });
+          Sound.hum(Math.min(1, Math.abs(s.omega) / 14), 50 + Math.abs(s.omega) * 8);
+        },
+        draw(c, s, vw, vh, sec) {
+          const cx = 480 + (s.chaos ? Math.sin(sec * 42) * 4 : 0), cy = 248 + (s.chaos ? Math.cos(sec * 38) * 3 : 0), r = 114;
+          c.fillStyle = '#334155'; drawRoundRect(c, 320, 412, 320, 24, 6); c.fill();
+          c.fillStyle = '#b45309'; drawRoundRect(c, 348, 224, 22, 190, 5); c.fill();
+          c.fillStyle = '#d97706'; drawRoundRect(c, 348, 238, 145, 18, 5); c.fill();
+          c.fillStyle = s.mag > 0 ? '#1d4ed8' : '#b91c1c'; drawRoundRect(c, 425, 290, 110, 90, 12); c.fill();
+          c.fillStyle = '#1e293b'; drawRoundRect(c, 412, 366, 136, 46, 8); c.fill();
+          const mg = c.createLinearGradient(420, 372, 540, 396);
+          mg.addColorStop(0, '#94a3b8'); mg.addColorStop(0.5, '#f8fafc'); mg.addColorStop(1, '#64748b');
+          c.fillStyle = mg; drawRoundRect(c, 420, 372, 120, 24, 5); c.fill();
+
+          c.save(); c.translate(cx, cy); c.rotate(s.ang);
+          const wg = c.createRadialGradient(-25, -25, 10, 0, 0, r);
+          wg.addColorStop(0, '#fed7aa'); wg.addColorStop(0.55, '#d97706'); wg.addColorStop(1, '#7c2d12');
+          c.fillStyle = wg; c.beginPath();
+          for (let i = 0; i < 32; i++) {
+            const a = (i / 32) * Math.PI * 2, rad = i % 2 === 0 ? r + 13 : r - 6;
+            i === 0 ? c.moveTo(Math.cos(a) * rad, Math.sin(a) * rad) : c.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+          }
+          c.closePath(); c.fill(); c.strokeStyle = '#7c2d12'; c.lineWidth = 2; c.stroke();
+          c.fillStyle = '#fef3c7'; c.beginPath(); c.arc(0, 0, 14, 0, Math.PI * 2); c.fill();
+          c.restore();
+
+          const fp = c.createLinearGradient(435, 300, 525, 365);
+          if (s.mag > 0) { fp.addColorStop(0, '#f87171'); fp.addColorStop(1, '#991b1b'); }
+          else { fp.addColorStop(0, '#60a5fa'); fp.addColorStop(1, '#1e3a8a'); }
+          c.fillStyle = fp; drawRoundRect(c, 442, 302, 76, 52, 8); c.fill();
+          c.fillStyle = '#ffffff'; c.font = '900 22px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.fillText(s.mag > 0 ? 'N' : 'S', 480, 328);
+          if (s.I > 0 || s.chaos) {
+            c.fillStyle = '#38bdf8'; c.font = 'bold 14px sans-serif'; c.fillText(s.dir > 0 ? 'I ↓' : 'I ↑', 515, 290);
+            c.fillStyle = '#34d399'; c.fillText(s.omega >= 0 ? 'F ⟵ (قوة لابلاس)' : '(قوة لابلاس) ⟶ F', 480, 108);
+          }
+          s.sparks.forEach(p => { c.fillStyle = p.col; c.beginPath(); c.arc(p.x, p.y, 3, 0, Math.PI * 2); c.fill(); });
+          s.drops.forEach(p => { c.fillStyle = '#e2e8f0'; c.beginPath(); c.arc(p.x, p.y, 4, 0, Math.PI * 2); c.fill(); });
+        },
+        info(s) {
+          const effI = s.chaos ? 24 : s.I, F = effI * 0.12 * 0.45;
+          return {
+            formula: `F = I · L · B = ${F.toFixed(2)} N   |   ω = ${s.omega.toFixed(1)} rad/s`,
+            obs: 'يدور دولاب بارلو باستمرار بتأثير قوة لابلاس الكهرطيسية، وتنعكس جهة الدوران بعكس جهة التيار أو أقطاب المغناطيس.',
+            chaos: 'دوران خطير وقوس بلازما أزرق مع تطاير قطرات الزئبق بسبب التيار المفرط!'
+          };
+        }
+      },
+
+      // 6. Faraday Electromagnetic Induction (ص 26)
+      6: {
+        init() {
+          return {
+            N: 100, pol: 1, flipAnim: 1, auto: false, magX: 700, magY: 318, dragging: false, dragOx: 0,
+            prevFlux: 0.12, emf: 0, I: 0, needleAng: 0, needleVel: 0, phase: 0, burned: false, heat: 0, sparks: [], smoke: []
+          };
+        },
+        controls(s) {
+          const list = [
+            { type: 'range', key: 'N', label: 'عدد لفات الوشيعة (N)', min: 20, max: 200, step: 10, unit: 'لفة' },
+            { type: 'btn', action: 'flip', label: '🔄 عكس قطبي المغناطيس (N ↔ S)', cls: 'btn-primary' },
+            { type: 'btn', action: 'auto', label: s.auto ? '⏹ إيقاف التحريك التلقائي' : '▶ تحريك تلقائي للمغناطيس', cls: s.auto ? 'btn-amber' : 'btn-neutral' }
+          ];
+          if (s.burned) list.push({ type: 'btn', action: 'fixBulb', label: '💡 استبدال المصباح المحترق', cls: 'btn-chem' });
+          return list;
+        },
+        onAction(s, act, refresh) {
+          if (act === 'flip') s.pol *= -1;
+          if (act === 'auto') { s.auto = !s.auto; refresh(); }
+          if (act === 'fixBulb') { s.burned = false; s.heat = 0; refresh(); }
+        },
+        onPointerDown(s, pt) {
+          if (Math.abs(pt.x - s.magX) < 95 && Math.abs(pt.y - s.magY) < 42) { s.dragging = true; s.dragOx = pt.x - s.magX; return true; }
+          return false;
+        },
+        onPointerMove(s, pt) { if (!s.dragging) return; s.magX = Math.max(120, Math.min(840, pt.x - s.dragOx)); },
+        onPointerUp(s) { s.dragging = false; },
+        update(s, dt, sec, refresh) {
+          s.flipAnim += (s.pol - s.flipAnim) * Math.min(1, dt * 12);
+          if (s.auto && !s.dragging) s.magX = 460 + Math.sin(sec * (s.chaos ? 4.4 : 2.3)) * 225;
+          const dx = (s.magX - 335) / 115;
+          const flux = (s.flipAnim * 3) / Math.pow(1 + dx * dx, 1.5);
+          const dPhi = (flux - s.prevFlux) / Math.max(dt, 0.008);
+          s.prevFlux = flux;
+
+          s.emf += (-(s.N / 100) * dPhi * 115 * (s.chaos ? 2.5 : 1) - s.emf) * Math.min(1, dt * 14);
+          s.I += ((s.burned ? 0 : s.emf / 42) - s.I) * Math.min(1, dt * 16);
+
+          const targetAng = Math.max(-0.9, Math.min(0.9, (s.I / 10) * 0.88));
+          const acc = 145 * (targetAng - s.needleAng) - 11 * s.needleVel;
+          s.needleVel += acc * dt; s.needleAng += s.needleVel * dt;
+          s.phase += s.I * dt * 18;
+
+          const absI = Math.abs(s.I);
+          if (!s.burned) {
+            if (s.chaos && absI > 6.8) s.heat += (absI - 5) * dt * 0.55;
+            else s.heat = Math.max(0, s.heat - dt * 0.4);
+            if (s.chaos && s.heat >= 1) {
+              s.burned = true; Sound.pop();
+              for (let i = 0; i < 32; i++) {
+                const a = Math.random() * Math.PI * 2, sp = 70 + Math.random() * 210;
+                s.sparks.push({ x: 745, y: 158, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 40, life: 0.65 });
+              }
+              refresh();
+            }
+          } else if (Math.random() < dt * 4) {
+            s.smoke.push({ x: 745 + (Math.random() - 0.5) * 12, y: 148, vx: (Math.random() - 0.5) * 14, vy: -30, r: 7, life: 1.1 });
+          }
+          s.sparks = s.sparks.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 380 * dt; p.life -= dt; return p.life > 0; });
+          s.smoke = s.smoke.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.r += 14 * dt; p.life -= dt; return p.life > 0; });
+          Sound.hum(Math.min(1, absI / 9), 58 + absI * 12);
+        },
+        draw(c, s) {
+          const cx = 335, cy = 318, w = 206, r = 56, loops = Math.max(6, Math.min(20, Math.round(s.N / 10)));
+          const sx = cx - w / 2, step = w / (loops - 1), active = Math.abs(s.I) > 0.25 && !s.burned;
+          drawCopperWire(c, [[sx, 374], [sx, 418], [135, 418], [135, 190], [285, 190]], 0, s.phase, active);
+          drawCopperWire(c, [[445, 190], [635, 190], [720, 212]], 0, s.phase, active);
+          drawCopperWire(c, [[770, 212], [855, 212], [855, 428], [sx + w, 428], [sx + w, 374]], 0, s.phase, active);
+
+          // Galvanometer
+          c.save(); c.translate(365, 130);
+          c.fillStyle = '#1e293b'; c.strokeStyle = '#64748b'; c.lineWidth = 2.5;
+          drawRoundRect(c, -92, -80, 184, 146, 14); c.fill(); c.stroke();
+          c.fillStyle = '#f8fafc'; drawRoundRect(c, -78, -66, 156, 98, 10); c.fill();
+          c.strokeStyle = '#334155'; c.lineWidth = 2;
+          c.beginPath(); c.arc(0, 22, 68, -Math.PI / 2 - 0.88, -Math.PI / 2 + 0.88); c.stroke();
+          c.save(); c.translate(0, 22); c.rotate(s.needleAng);
+          c.strokeStyle = '#dc2626'; c.lineWidth = 2.8; c.beginPath(); c.moveTo(0, 8); c.lineTo(0, -62); c.stroke();
+          c.fillStyle = '#0f172a'; c.beginPath(); c.arc(0, 0, 6, 0, Math.PI * 2); c.fill();
+          c.restore();
+          c.fillStyle = '#cbd5e1'; c.font = 'bold 12px Tahoma, sans-serif'; c.textAlign = 'center';
+          c.fillText('مقياس غلفاني (G)', 0, 50);
+          c.restore();
+
+          // Bulb
+          c.save(); c.translate(745, 168);
+          const glow = s.burned ? 0 : Math.min(1, Math.abs(s.I) / 6);
+          if (glow > 0.04) {
+            const bl = c.createRadialGradient(0, -14, 6, 0, -14, 90 + glow * 60);
+            bl.addColorStop(0, `rgba(255,248,210,${0.85 * glow})`); bl.addColorStop(0.4, `rgba(251,191,36,${0.45 * glow})`); bl.addColorStop(1, 'rgba(251,146,60,0)');
+            c.fillStyle = bl; c.beginPath(); c.arc(0, -14, 145, 0, Math.PI * 2); c.fill();
+          }
+          c.fillStyle = '#1e293b'; drawRoundRect(c, -36, 38, 72, 20, 6); c.fill();
+          c.fillStyle = '#b45309'; drawRoundRect(c, -14, 18, 28, 22, 4); c.fill();
+          c.fillStyle = s.burned ? 'rgba(71,85,105,0.45)' : `rgba(255,240,180,${0.14 + glow * 0.3})`;
+          c.strokeStyle = 'rgba(226,232,240,0.55)'; c.lineWidth = 2;
+          c.beginPath(); c.arc(0, -14, 31, Math.PI * 0.72, Math.PI * 2.28); c.lineTo(13, 18); c.lineTo(-13, 18); c.closePath(); c.fill(); c.stroke();
+          if (!s.burned) {
+            c.strokeStyle = glow > 0.1 ? `rgb(255,${Math.round(170 + glow * 85)},${Math.round(50 + glow * 190)})` : '#64748b';
+            c.lineWidth = 2.5;
+            c.beginPath(); c.moveTo(-9, 16); c.lineTo(-9, -12); c.lineTo(-3, -20); c.lineTo(3, -12); c.lineTo(9, -20); c.lineTo(9, 16); c.stroke();
+          }
+          c.restore();
+
+          // Coil BACK layer
+          c.fillStyle = '#1e293b'; drawRoundRect(c, sx - 18, 398, w + 36, 22, 6); c.fill();
+          c.strokeStyle = '#6b2e0c'; c.lineWidth = 7.5;
+          for (let i = 0; i < loops; i++) { c.beginPath(); c.ellipse(sx + i * step, cy, 13, r, 0, Math.PI * 0.5, Math.PI * 1.5); c.stroke(); }
+
+          // Magnet + field lines passing INSIDE coil
+          c.save(); c.translate(s.magX, s.magY);
+          c.strokeStyle = 'rgba(147,197,253,0.22)'; c.lineWidth = 1.6; c.setLineDash([6, 4]);
+          c.beginPath(); c.ellipse(0, -45, 125, 42, 0, 0, Math.PI * 2); c.stroke();
+          c.beginPath(); c.ellipse(0, 45, 125, 42, 0, 0, Math.PI * 2); c.stroke();
+          c.setLineDash([]);
+          const mw = 166, mh = 44, fl = Math.max(0.14, Math.abs(s.flipAnim)), nLeft = s.flipAnim >= 0;
+          c.scale(fl, 1);
+          c.fillStyle = nLeft ? '#dc2626' : '#2563eb'; c.fillRect(-mw / 2, -mh / 2, mw / 2, mh);
+          c.fillStyle = nLeft ? '#2563eb' : '#dc2626'; c.fillRect(0, -mh / 2, mw / 2, mh);
+          c.fillStyle = 'rgba(255,255,255,0.2)'; c.fillRect(-mw / 2, -mh / 2 + 2, mw, 7);
+          c.strokeStyle = 'rgba(255,255,255,0.4)'; c.lineWidth = 1.5; c.strokeRect(-mw / 2, -mh / 2, mw, mh);
+          c.fillStyle = '#ffffff'; c.font = '900 20px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.fillText(nLeft ? 'N' : 'S', -mw * 0.25, 1); c.fillText(nLeft ? 'S' : 'N', mw * 0.25, 1);
+          c.restore();
+
+          // Coil FRONT layer
+          for (let i = 0; i < loops; i++) {
+            const x = sx + i * step;
+            const cg = c.createLinearGradient(x, cy - r, x, cy + r);
+            cg.addColorStop(0, '#fcd34d'); cg.addColorStop(0.5, '#ea580c'); cg.addColorStop(1, '#7c2d12');
+            c.strokeStyle = cg; c.lineWidth = 7.5;
+            c.beginPath(); c.ellipse(x, cy, 13, r, 0, -Math.PI * 0.5, Math.PI * 0.5); c.stroke();
+          }
+
+          s.smoke.forEach(p => { c.fillStyle = `rgba(148,163,184,${Math.max(0, p.life * 0.3)})`; c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill(); });
+          s.sparks.forEach(p => { c.fillStyle = '#fde047'; c.beginPath(); c.arc(p.x, p.y, 3, 0, Math.PI * 2); c.fill(); });
+        },
+        info(s) {
+          return {
+            formula: `ε = −N·(ΔΦ/Δt) = ${s.emf.toFixed(1)} mV  |  I = ${s.I.toFixed(2)} mA`,
+            obs: s.burned ? 'احترق فتيل المصباح وانقطعت الدارة — اضغط "استبدال المصباح" لإعادة التجربة.'
+              : (Math.abs(s.I) < 0.25 ? 'المغناطيس ساكن — حرّكه داخل الوشيعة لتغيير التدفق المغناطيسي وتوليد تيار متحرّض.' : 'يتولّد تيار متحرّض يضيء المصباح ويحرف إبرة الغلفانومتر طوال مدة تغيّر التدفق المغناطيسي.'),
+            chaos: 'تغيّر فائق السرعة في التدفق المغناطيسي أدّى لاحتراق فتيل المصباح وتطاير الشرر والدخان!'
+          };
+        }
+      }
+    };
+
+    /* =========================================================================
+       8. UNIFIED WORKSPACE RUNTIME (UNIT 1 CANVAS + UNITS 2–5 IFRAME)
+    ========================================================================= */
+    const canvas = document.getElementById('lab-canvas');
+    const cWrap = document.getElementById('canvas-container');
+    const ctx = canvas.getContext('2d');
+    const VW = 960, VH = 520;
+    let cw = 800, ch = 475, vScale = 0.8, vOx = 0, vOy = 0;
+    let expState = {}, activeMod = null, lastTs = 0, rafId = null;
+
+    function resizeCanvas() {
+      const r = cWrap ? cWrap.getBoundingClientRect() : null;
+      cw = r && r.width > 40 ? r.width : 800;
+      ch = r && r.height > 40 ? r.height : 475;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      vScale = Math.min(cw / VW, ch / VH);
+      vOx = (cw - VW * vScale) * 0.5;
+      vOy = (ch - VH * vScale) * 0.5;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    if (typeof ResizeObserver !== 'undefined' && cWrap) {
+      try { new ResizeObserver(resizeCanvas).observe(cWrap); } catch (e) {}
+    }
+
+    function toVirtual(clientX, clientY) {
+      const r = canvas.getBoundingClientRect();
+      return { x: (clientX - r.left - vOx) / vScale, y: (clientY - r.top - vOy) / vScale };
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      Sound.unlock();
+      if (!activeMod || !activeMod.onPointerDown) return;
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      if (activeMod.onPointerDown(expState, toVirtual(e.clientX, e.clientY), renderControlsUI)) {
+        canvas.classList.add('dragging');
+      }
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (!activeMod || !activeMod.onPointerMove) return;
+      activeMod.onPointerMove(expState, toVirtual(e.clientX, e.clientY));
+    });
+    const stopDrag = () => {
+      canvas.classList.remove('dragging');
+      if (activeMod && activeMod.onPointerUp) activeMod.onPointerUp(expState);
+    };
+    canvas.addEventListener('pointerup', stopDrag);
+    canvas.addEventListener('pointercancel', stopDrag);
+
+    function renderControlsUI() {
+      const panel = document.getElementById('controls-panel');
+      if (!activeMod || !activeMod.controls) { panel.innerHTML = ''; return; }
+      const defs = typeof activeMod.controls === 'function' ? activeMod.controls(expState) : activeMod.controls;
+      panel.innerHTML = defs.map(c => {
+        if (c.type === 'range') {
+          return `
+            <div class="ctrl-group">
+              <div class="ctrl-label-row">
+                <span>${c.label}</span>
+                <span class="ctrl-val" id="val-${c.key}">${expState[c.key]} ${c.unit || ''}</span>
+              </div>
+              <input type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${expState[c.key]}"
+                oninput="labSetVal('${c.key}', Number(this.value), '${c.unit || ''}')" />
+            </div>`;
+        }
+        if (c.type === 'seg') {
+          return `
+            <div class="ctrl-group">
+              <div class="ctrl-label-row"><span>${c.label}</span></div>
+              <div class="seg-group">
+                ${c.options.map(o => `<button type="button" class="seg-btn ${expState[c.key] === o.value ? 'active' : ''}" onclick="labSetSeg('${c.key}', ${JSON.stringify(o.value).replace(/"/g, '&quot;')})">${o.label}</button>`).join('')}
+              </div>
+            </div>`;
+        }
+        if (c.type === 'btn') {
+          return `<button type="button" class="btn ${c.cls || 'btn-primary'}" style="width:100%;padding:10px;" onclick="labAction('${c.action}')">${c.label}</button>`;
+        }
+        return '';
+      }).join('');
+
+      document.getElementById('chaos-btn').classList.toggle('active', Boolean(expState.chaos));
+      document.getElementById('chaos-pill').textContent = expState.chaos ? 'مفعّل 🔥' : 'متوقف';
+    }
+
+    window.labSetVal = (key, val, unit) => {
+      expState[key] = val;
+      const el = document.getElementById('val-' + key);
+      if (el) el.textContent = val + ' ' + unit;
+    };
+    window.labSetSeg = (key, val) => { Sound.click(); expState[key] = val; renderControlsUI(); };
+    window.labAction = name => { Sound.click(); if (activeMod && activeMod.onAction) activeMod.onAction(expState, name, renderControlsUI); };
+    window.toggleChaos = () => { Sound.click(); expState.chaos = !expState.chaos; renderControlsUI(); };
+    window.resetExperiment = () => {
+      Sound.click(); Sound.silence();
+      if (!activeMod) return;
+      expState = activeMod.init(); expState.chaos = false; renderControlsUI();
+    };
+
+    window.openExperiment = function (num) {
+      const exp = EXPERIMENTS.find(e => e.num === Number(num));
+      if (!exp) return;
+      const u = UNITS.find(x => x.id === exp.unit);
+
+      Sound.silence();
+      currentExpNum = exp.num;
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('workspace-view').classList.remove('hidden');
+
+      const tag = document.getElementById('ws-unit-tag');
+      tag.className = 'badge ' + u.badge; tag.textContent = u.short;
+      document.getElementById('ws-page-tag').textContent = exp.page;
+      document.getElementById('ws-title').textContent = exp.title;
+      updateQuizBadge();
+
+      const u1Box = document.getElementById('unit1-workspace');
+      const extBox = document.getElementById('external-workspace');
+      const openNewTab = document.getElementById('ws-open-newtab');
+      const iframe = document.getElementById('unit-iframe');
+      const fallback = document.getElementById('iframe-fallback');
+
+      if (exp.unit === 'u1') {
+        activeMod = UNIT1_SIMS[exp.num];
+        u1Box.classList.remove('hidden');
+        extBox.classList.add('hidden');
+        openNewTab.classList.add('hidden');
+        iframe.src = 'about:blank';
+
+        const hint = document.getElementById('canvas-hint');
+        hint.textContent = exp.hint || '';
+        hint.classList.toggle('hidden', !exp.hint);
+
+        resizeCanvas();
+        expState = activeMod.init();
+        expState.chaos = false;
+        renderControlsUI();
+        if (!rafId) rafId = requestAnimationFrame(loop);
+      } else {
+        activeMod = null;
+        u1Box.classList.add('hidden');
+        extBox.classList.remove('hidden');
+        fallback.classList.add('hidden');
+        iframe.classList.remove('hidden');
+
+        const targetHref = u.file + '#exp-' + exp.num;
+        openNewTab.href = targetHref;
+        openNewTab.classList.remove('hidden');
+        document.getElementById('iframe-note-open').href = targetHref;
+        document.getElementById('iframe-note-text').textContent =
+          `التجربة المطلوبة: «${exp.title}» (${exp.page}) — اختر تبويبها من الشريط العلوي داخل المختبر إذا لم تُحدد تلقائياً.`;
+        document.getElementById('fallback-file-msg').textContent =
+          `تأكد من رفع ملف ${u.file.replace('./', '')} في نفس مجلد index.html على GitHub Pages لتعمل جميع تجارب ${u.short} مباشرة هنا.`;
+        document.getElementById('fallback-direct-link').href = targetHref;
+
+        iframe.src = targetHref;
+
+        // Clean existence check on HTTP/HTTPS so missing files show a helpful message
+        if (location.protocol === 'http:' || location.protocol === 'https:') {
+          fetch(u.file, { method: 'HEAD' }).then(res => {
+            if (!res.ok) {
+              iframe.classList.add('hidden');
+              fallback.classList.remove('hidden');
+            }
+          }).catch(() => {});
+        }
+      }
+
+      try { history.replaceState(null, '', '#exp-' + exp.num); } catch (e) {}
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.goHome = function () {
+      Sound.silence();
+      toggleProjectorMode(false);
+      currentExpNum = null;
+      activeMod = null;
+      document.getElementById('unit-iframe').src = 'about:blank';
+      document.getElementById('workspace-view').classList.add('hidden');
+      document.getElementById('home-view').classList.remove('hidden');
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    };
+
+    window.stepExperiment = function (dir) {
+      if (!currentExpNum) return;
+      const idx = EXPERIMENTS.findIndex(e => e.num === currentExpNum);
+      const next = EXPERIMENTS[(idx + dir + EXPERIMENTS.length) % EXPERIMENTS.length];
+      openExperiment(next.num);
+    };
+
+    window.toggleProjectorMode = function (on) {
+      document.body.classList.toggle('projector-mode', on);
+      document.getElementById('exit-projector-btn').classList.toggle('hidden', !on);
+      setTimeout(resizeCanvas, 60);
+    };
+
+    function loop(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+      lastTs = ts;
+      const sec = ts / 1000;
+
+      if (activeMod && currentExpNum) {
+        ctx.fillStyle = '#070b14';
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.save();
+        ctx.translate(vOx, vOy);
+        ctx.scale(vScale, vScale);
+        drawLabBench(ctx, VW, VH);
+        if (activeMod.update) activeMod.update(expState, dt, sec, renderControlsUI);
+        if (activeMod.draw) activeMod.draw(ctx, expState, VW, VH, sec);
+        ctx.restore();
+
+        if (activeMod.info) {
+          const inf = activeMod.info(expState);
+          document.getElementById('formula-bar').textContent = inf.formula || '';
+          document.getElementById('observation-text').textContent = inf.obs || '';
+          const badge = document.getElementById('live-badge');
+          const box = document.getElementById('chaos-alert');
+          if (expState.chaos && inf.chaos) {
+            badge.textContent = 'تحذير مخبري!'; badge.className = 'status-pill danger';
+            box.textContent = '⚠️ ' + inf.chaos; box.classList.remove('hidden');
+          } else {
+            badge.textContent = 'حالة مستقرة'; badge.className = 'status-pill';
+            box.classList.add('hidden');
+          }
+        }
+      }
+      rafId = requestAnimationFrame(loop);
+    }
+
+    /* =========================================================================
+       9. QUIZ MODAL & PRINTABLE SCANNABLE QR CARD
+    ========================================================================= */
+    function updateQuizBadge() {
+      document.getElementById('ws-quiz-count').textContent = (quizDB[currentExpNum] || []).length;
+    }
+
+    window.openQuizModal = function () {
+      Sound.click();
+      const exp = EXPERIMENTS.find(e => e.num === currentExpNum);
+      document.getElementById('quiz-exp-name').textContent = exp ? exp.title : '';
+      const list = quizDB[currentExpNum] || [];
+      const wrap = document.getElementById('quiz-list');
+      wrap.innerHTML = list.length ? list.map((it, qi) => `
+        <div class="quiz-item">
+          <div style="font-weight:800;font-size:14px;">${qi + 1}. ${esc(it.q)}</div>
+          ${it.opts.map((o, oi) => `<button type="button" class="quiz-opt" onclick="checkQuiz(this, ${oi === it.c})">${esc(o)}</button>`).join('')}
+          ${it.exp ? `<div class="quiz-exp hidden">${esc(it.exp)}</div>` : ''}
+        </div>`).join('') : `<div class="obs-text" style="text-align:center;padding:16px;">لا توجد أسئلة دورات مضافة لهذه التجربة بعد.</div>`;
+      document.getElementById('quiz-modal').classList.remove('hidden');
+    };
+
+    window.checkQuiz = function (btn, ok) {
+      Sound.click();
+      const box = btn.parentElement;
+      box.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+      btn.classList.add(ok ? 'correct' : 'wrong');
+      const expEl = box.querySelector('.quiz-exp');
+      if (expEl) expEl.classList.remove('hidden');
+      toast(ok ? 'إجابة صحيحة! أحسنت 🎉' : 'إجابة خاطئة، حاول مجدداً', ok ? 'success' : 'error');
+    };
+
+    window.openQRModal = function () {
+      Sound.click();
+      const exp = EXPERIMENTS.find(e => e.num === currentExpNum);
+      if (!exp) return;
+      const base = (location.origin && location.origin !== 'null' ? location.origin + location.pathname : location.href.split('#')[0]);
+      const targetUrl = base + '#exp-' + exp.num;
+      const qr = QR.encode(targetUrl);
+
+      const c = document.getElementById('qr-card-canvas');
+      const g = c.getContext('2d');
+      g.fillStyle = '#ffffff'; g.fillRect(0, 0, c.width, c.height);
+
+      // Header band
+      g.fillStyle = '#0f172a'; g.fillRect(0, 0, c.width, 84);
+      g.fillStyle = '#ffffff'; g.font = 'bold 20px Tahoma, sans-serif'; g.textAlign = 'center';
+      g.fillText('مختبر أ. عبد العزيز طُهماز', c.width / 2, 36);
+      g.fillStyle = '#93c5fd'; g.font = '13.5px Tahoma, sans-serif';
+      g.fillText('الفيزياء والكيمياء — الصف التاسع', c.width / 2, 63);
+
+      // Scannable QR matrix with 4-module quiet zone
+      const quiet = 4, totalMods = qr.size + quiet * 2;
+      const cell = Math.floor(290 / totalMods);
+      const drawSize = cell * totalMods;
+      const ox = Math.floor((c.width - drawSize) / 2), oy = 102;
+      g.fillStyle = '#ffffff'; g.fillRect(ox, oy, drawSize, drawSize);
+      g.fillStyle = '#0f172a';
+      for (let r = 0; r < qr.size; r++) {
+        for (let col = 0; col < qr.size; col++) {
+          if (qr.mat[r][col] === 1) {
+            g.fillRect(ox + (col + quiet) * cell, oy + (r + quiet) * cell, cell, cell);
+          }
+        }
+      }
+
+      // Experiment info & footer text
+      g.fillStyle = '#0f172a'; g.font = 'bold 15.5px Tahoma, sans-serif';
+      const tLine = exp.title.length > 38 ? exp.title.slice(0, 37) + '…' : exp.title;
+      g.fillText(tLine, c.width / 2, 426);
+      g.fillStyle = '#2563eb'; g.font = 'bold 15px Tahoma, sans-serif';
+      g.fillText(`تجربة #${exp.num} • الكتاب المدرسي (${exp.page})`, c.width / 2, 460);
+      g.fillStyle = '#475569'; g.font = 'bold 13px Tahoma, sans-serif';
+      g.fillText('امسح الكود للتجربة التفاعلية — مختبر أ. عبد العزيز طُهماز', c.width / 2, 510);
+
+      document.getElementById('qr-modal').classList.remove('hidden');
+    };
+
+    window.downloadQRCard = function () {
+      const a = document.createElement('a');
+      a.download = 'QR-exp-' + (currentExpNum || 'lab') + '.png';
+      a.href = document.getElementById('qr-card-canvas').toDataURL('image/png');
+      a.click();
+      toast('تم تحميل بطاقة QR بنجاح ✓', 'success');
+    };
+
+    window.closeModal = id => document.getElementById(id).classList.add('hidden');
+
+    /* =========================================================================
+       10. SECRET ADMIN PANEL (ZERO DEFAULT PIN HINTS)
+    ========================================================================= */
+    window.openPinModal = function () {
+      document.getElementById('pin-input').value = '';
+      document.getElementById('pin-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('pin-input').focus(), 60);
+    };
+
+    window.verifyAdminPin = function () {
+      if (document.getElementById('pin-input').value.trim() !== getPin()) {
+        toast('رمز الدخول غير صحيح', 'error'); return;
+      }
+      closeModal('pin-modal');
+      populateAdmin();
+      document.getElementById('admin-modal').classList.remove('hidden');
+    };
+
+    window.switchAdminTab = function (name, btn) {
+      document.querySelectorAll('.adm-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      ['quiz', 'brand', 'ads', 'social', 'security'].forEach(k => {
+        document.getElementById('adm-tab-' + k).classList.toggle('hidden', k !== name);
+      });
+    };
+
+    function populateAdmin() {
+      const sel = document.getElementById('adm-exp-select');
+      sel.innerHTML = EXPERIMENTS.map(e => `<option value="${e.num}">#${e.num} — ${e.title} (${e.page})</option>`).join('');
+      if (currentExpNum) sel.value = String(currentExpNum);
+      renderAdminQuestions();
+
+      document.getElementById('adm-avatar-url').value = siteExtras.avatarUrl || '';
+      previewAdminAvatar(siteExtras.avatarUrl || '');
+      document.getElementById('adm-pdf-url').value = siteExtras.pdfUrl || '';
+      document.getElementById('adm-pdf-label').value = siteExtras.pdfLabel || '';
+
+      document.getElementById('adm-ad-enabled').checked = Boolean(siteExtras.adEnabled);
+      document.getElementById('adm-ad-text').value = siteExtras.adText || '';
+      document.getElementById('adm-ad-img').value = siteExtras.adImage || '';
+      document.getElementById('adm-ad-link').value = siteExtras.adLink || '';
+
+      document.getElementById('adm-fb').value = socialLinks.facebook || '';
+      document.getElementById('adm-ig').value = socialLinks.instagram || '';
+      document.getElementById('adm-wa').value = socialLinks.whatsapp || '';
+      document.getElementById('adm-fb-db').value = firebaseUrl || '';
+      ['adm-pin-cur', 'adm-pin-new', 'adm-pin-cfm'].forEach(i => { document.getElementById(i).value = ''; });
+    }
+
+    window.renderAdminQuestions = function () {
+      const eid = Number(document.getElementById('adm-exp-select').value);
+      const list = quizDB[eid] || [];
+      document.getElementById('adm-q-list').innerHTML = list.map((q, i) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;font-size:12.5px;">
+          <span>${esc(q.q)}</span>
+          <button type="button" class="btn btn-rose" style="padding:4px 8px;font-size:11px;" onclick="deleteAdminQuestion(${eid}, ${i})">حذف</button>
+        </div>`).join('');
+    };
+
+    window.addAdminQuestion = function () {
+      const eid = Number(document.getElementById('adm-exp-select').value);
+      const q = document.getElementById('adm-q-text').value.trim();
+      const opts = [0, 1, 2, 3].map(i => document.getElementById('adm-opt-' + i).value.trim()).filter(Boolean);
+      const c = Number(document.getElementById('adm-q-correct').value);
+      const exp = document.getElementById('adm-q-exp').value.trim();
+      if (!q || opts.length < 2) { toast('أدخل السؤال وخيارين على الأقل', 'error'); return; }
+      if (!quizDB[eid]) quizDB[eid] = [];
+      quizDB[eid].push({ q, opts, c: Math.min(c, opts.length - 1), exp });
+      safeStorage.set(KEYS.quiz, JSON.stringify(quizDB));
+      document.getElementById('adm-q-text').value = '';
+      document.getElementById('adm-q-exp').value = '';
+      [0, 1, 2, 3].forEach(i => { document.getElementById('adm-opt-' + i).value = ''; });
+      renderAdminQuestions();
+      if (currentExpNum === eid) updateQuizBadge();
+      pushToFirebase(true);
+      toast('تمت إضافة السؤال بنجاح ✓', 'success');
+    };
+
+    window.deleteAdminQuestion = function (eid, i) {
+      if (!quizDB[eid]) return;
+      quizDB[eid].splice(i, 1);
+      safeStorage.set(KEYS.quiz, JSON.stringify(quizDB));
+      renderAdminQuestions();
+      if (currentExpNum === eid) updateQuizBadge();
+      pushToFirebase(true);
+      toast('تم حذف السؤال', 'success');
+    };
+
+    window.previewAdminAvatar = function (url) {
+      const img = document.getElementById('adm-avatar-preview'), emp = document.getElementById('adm-avatar-empty');
+      const u = String(url || '').trim();
+      img.style.display = 'none'; emp.style.display = 'inline';
+      if (u) {
+        img.onload = () => { img.style.display = 'block'; emp.style.display = 'none'; };
+        img.onerror = () => { img.style.display = 'none'; emp.style.display = 'inline'; };
+        img.src = u;
+      } else img.removeAttribute('src');
+    };
+    window.clearAvatarInput = () => { document.getElementById('adm-avatar-url').value = ''; previewAdminAvatar(''); };
+
+    window.saveBrandAndPdf = function () {
+      siteExtras.avatarUrl = document.getElementById('adm-avatar-url').value.trim();
+      siteExtras.pdfUrl = document.getElementById('adm-pdf-url').value.trim();
+      siteExtras.pdfLabel = document.getElementById('adm-pdf-label').value.trim();
+      safeStorage.set(KEYS.extras, JSON.stringify(siteExtras));
+      renderSiteExtras();
+      pushToFirebase(true);
+      toast('تم حفظ الهوية ورابط النوطة ✓', 'success');
+    };
+
+    window.saveAdSettings = function () {
+      siteExtras.adEnabled = document.getElementById('adm-ad-enabled').checked;
+      siteExtras.adText = document.getElementById('adm-ad-text').value.trim();
+      siteExtras.adImage = document.getElementById('adm-ad-img').value.trim();
+      siteExtras.adLink = document.getElementById('adm-ad-link').value.trim();
+      safeStorage.set(KEYS.extras, JSON.stringify(siteExtras));
+      renderSiteExtras();
+      pushToFirebase(true);
+      toast('تم حفظ إعدادات الإعلان ✓', 'success');
+    };
+
+    window.saveSocialLinks = function () {
+      socialLinks = {
+        facebook: document.getElementById('adm-fb').value.trim(),
+        instagram: document.getElementById('adm-ig').value.trim(),
+        whatsapp: document.getElementById('adm-wa').value.trim()
+      };
+      safeStorage.set(KEYS.social, JSON.stringify(socialLinks));
+      renderFooterSocials();
+      pushToFirebase(true);
+      toast('تم حفظ روابط التواصل ✓', 'success');
+    };
+
+    window.changeAdminPin = function () {
+      const cur = document.getElementById('adm-pin-cur').value.trim();
+      const nw = document.getElementById('adm-pin-new').value.trim();
+      const cfm = document.getElementById('adm-pin-cfm').value.trim();
+      if (cur !== getPin()) { toast('الرمز الحالي غير صحيح', 'error'); return; }
+      if (nw.length < 4) { toast('الرمز الجديد يجب أن يكون 4 أرقام على الأقل', 'error'); return; }
+      if (nw !== cfm) { toast('تأكيد الرمز غير متطابق', 'error'); return; }
+      safeStorage.set(KEYS.pin, nw);
+      ['adm-pin-cur', 'adm-pin-new', 'adm-pin-cfm'].forEach(i => { document.getElementById(i).value = ''; });
+      toast('تم تغيير رمز الدخول بنجاح ✓', 'success');
+    };
+
+    window.saveAndPushFirebase = function () {
+      firebaseUrl = document.getElementById('adm-fb-db').value.trim();
+      safeStorage.set(KEYS.fbUrl, firebaseUrl);
+      pushToFirebase(false);
+    };
+
+    window.exportBackupJSON = function () {
+      const blob = new Blob([JSON.stringify({ quizDB, socialLinks, siteExtras }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'tahmaz-lab-backup.json';
+      a.click();
+      toast('تم تصدير النسخة الاحتياطية JSON ✓', 'success');
+    };
+
+    window.importBackupJSON = function (input) {
+      const f = input.files && input.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (data.quizDB) { quizDB = data.quizDB; safeStorage.set(KEYS.quiz, JSON.stringify(quizDB)); }
+          if (data.socialLinks) { socialLinks = data.socialLinks; safeStorage.set(KEYS.social, JSON.stringify(socialLinks)); }
+          if (data.siteExtras) { siteExtras = data.siteExtras; safeStorage.set(KEYS.extras, JSON.stringify(siteExtras)); }
+          renderSiteExtras(); renderFooterSocials(); populateAdmin();
+          toast('تمت استعادة النسخة الاحتياطية بنجاح ✓', 'success');
+        } catch (e) {
+          toast('ملف JSON غير صالح', 'error');
+        }
+      };
+      reader.readAsText(f);
+      input.value = '';
+    };
+
+    /* =========================================================================
+       11. BOOTSTRAP & HASH ROUTING (#exp-1 .. #exp-34)
+    ========================================================================= */
+    function checkRoute() {
+      const m = (location.hash || '').match(/^#exp-(\d+)$/);
+      if (m) {
+        const n = Number(m[1]);
+        if (n >= 1 && n <= 34 && n !== currentExpNum) openExperiment(n);
+      }
+    }
+
+    function boot() {
+      loadState();
+      renderSiteExtras();
+      renderFooterSocials();
+      renderUnitTabs();
+      renderCatalog();
+      if (firebaseUrl) pullFromFirebase(false);
+      checkRoute();
+      window.addEventListener('hashchange', checkRoute);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+  })();
+  </script>
+</body>
+</html>

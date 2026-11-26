@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>مختبر الأستاذ عبد العزيز طُهماز — الوحدة الخامسة: الكيمياء العضوية</title>
+  <meta name="description" content="المختبر الافتراضي التفاعلي للصف التاسع (المنهاج السوري) — الوحدة الخامسة: الكيمياء العضوية، 7 تجارب تفاعلية ونماذج جزيئات ثلاثية الأبعاد بإشراف الأستاذ عبد العزيز طُهماز." />
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS — CLEAN SCIENTIFIC LIGHT MODE (DEFAULT) & DARK MODE
+    ========================================================================= */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-hover: #b45309;
+      --amber-soft: #fffbeb;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-soft: #eff6ff;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.16);
+      --radius: 16px;
+      --font: 'Segoe UI', Tahoma, Arial, system-ui, -apple-system, sans-serif;
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+
+      --emerald: #10b981;
+      --emerald-hover: #059669;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --amber-hover: #d97706;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --blue: #3b82f6;
+      --blue-hover: #2563eb;
+      --blue-soft: rgba(59, 130, 246, 0.16);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.42);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.55);
+      --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body { display: flex; flex-direction: column; }
+    button, input { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: transparent; }
+    svg { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+    .hidden { display: none !important; }
+
+    .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 14px; }
+
+    /* =========================================================================
+       2. TOP HEADER
+    ========================================================================= */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    html.dark .topbar { background: rgba(17, 24, 39, 0.94); }
+
+    .topbar-inner {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px;
+      min-height: 64px; padding: 8px 0;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-logo {
+      width: 42px; height: 42px; border-radius: 13px;
+      background: linear-gradient(135deg, #0f172a, #065f46);
+      border: 1.5px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; box-shadow: var(--shadow-sm);
+    }
+    .brand-title { font-size: 15.5px; font-weight: 900; line-height: 1.25; }
+    .unit-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 10px; border-radius: 999px; margin-top: 2px;
+      background: var(--emerald-soft); color: var(--emerald);
+      border: 1px solid rgba(5, 150, 105, 0.28);
+      font-size: 11.5px; font-weight: 800;
+    }
+
+    .top-tools { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .tool-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 38px; padding: 0 12px; border-radius: 11px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      color: var(--text); font-size: 12.5px; font-weight: 800;
+      transition: 0.16s ease;
+    }
+    .tool-btn:hover { border-color: var(--emerald); color: var(--emerald); background: var(--emerald-soft); }
+    .tool-btn.active-sound { border-color: rgba(5, 150, 105, 0.45); color: var(--emerald); background: var(--emerald-soft); }
+    .tool-btn.muted-sound { color: var(--text-soft); }
+
+    /* =========================================================================
+       3. HORIZONTAL SCROLLABLE EXPERIMENT SELECTOR BAR
+    ========================================================================= */
+    .exp-nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+    .exp-tabs-wrap {
+      display: flex; align-items: center; gap: 8px;
+      overflow-x: auto; padding-bottom: 3px;
+      scrollbar-width: thin;
+    }
+    .exp-tabs-wrap::-webkit-scrollbar { height: 5px; }
+    .exp-tabs-wrap::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+
+    .exp-tab {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 13px; border-radius: 12px; white-space: nowrap;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      color: var(--text-muted); font-size: 12.5px; font-weight: 800;
+      transition: 0.16s ease; flex-shrink: 0;
+    }
+    .exp-tab:hover { border-color: var(--emerald); color: var(--emerald); }
+    .exp-tab.active {
+      background: linear-gradient(135deg, #059669, #047857);
+      border-color: #059669; color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+    .exp-tab-page {
+      padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      background: rgba(15, 23, 42, 0.08);
+    }
+    html.dark .exp-tab-page { background: rgba(255, 255, 255, 0.1); }
+    .exp-tab.active .exp-tab-page { background: rgba(255, 255, 255, 0.22); color: #ffffff; }
+
+    /* =========================================================================
+       4. MAIN LAB WORKSPACE
+    ========================================================================= */
+    main.lab-main { flex: 1; padding: 14px 0 28px; }
+
+    .exp-header-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px 15px; margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; box-shadow: var(--shadow-sm);
+    }
+    .exp-title-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .page-pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(217, 119, 6, 0.3);
+    }
+    .exp-h1 { font-size: 16px; font-weight: 900; line-height: 1.35; }
+    .nav-step-btns { display: flex; align-items: center; gap: 7px; }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(305px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    .stage-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+    .canvas-card {
+      position: relative;
+      background: #0d1526;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 500px;
+      min-height: 310px;
+      background: #0d1526;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    @media (max-width: 960px) { .canvas-wrap { height: 420px; } }
+    @media (max-width: 600px) { .canvas-wrap { height: 330px; } }
+
+    #lab-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+    #lab-canvas.dragging { cursor: grabbing; }
+
+    .canvas-hint {
+      position: absolute; top: 10px; right: 10px;
+      padding: 6px 11px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc; font-size: 12px; font-weight: 700;
+      pointer-events: none; max-width: 90%;
+    }
+
+    .canvas-toast {
+      position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+      padding: 9px 15px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1.5px solid #34d399;
+      color: #ffffff; font-size: 13px; font-weight: 800;
+      pointer-events: none; text-align: center; max-width: 92%;
+      opacity: 0; transition: opacity 0.2s ease;
+    }
+    .canvas-toast.show { opacity: 1; }
+    .canvas-toast.amber { background: rgba(120, 53, 15, 0.96); border-color: #fbbf24; }
+    .canvas-toast.danger { background: rgba(127, 29, 29, 0.96); border-color: #f87171; }
+
+    /* =========================================================================
+       5. LIVE EQUATION & MOLECULAR READOUT CARD
+    ========================================================================= */
+    .formula-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .formula-top {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px;
+    }
+    .eq-box {
+      font-family: ui-monospace, Consolas, "Courier New", monospace;
+      font-size: 14.5px; font-weight: 900; direction: ltr;
+      color: var(--emerald); background: var(--emerald-soft);
+      border: 1px solid rgba(5, 150, 105, 0.26);
+      padding: 6px 13px; border-radius: 10px;
+      max-width: 100%; overflow-x: auto;
+    }
+    .metrics-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .metric-chip {
+      padding: 5px 10px; border-radius: 9px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .metric-val {
+      font-family: ui-monospace, Consolas, monospace;
+      direction: ltr; color: var(--emerald); font-weight: 900;
+    }
+    .metric-val.amber { color: var(--amber); }
+    .metric-val.blue { color: var(--blue); }
+    .metric-val.rose { color: var(--rose); }
+
+    .obs-box {
+      font-size: 13px; color: var(--text-muted); font-weight: 600;
+      padding-top: 8px; border-top: 1px solid var(--border);
+    }
+    .chaos-banner {
+      padding: 10px 13px; border-radius: 11px;
+      background: var(--rose-soft); border: 1px solid rgba(225, 29, 72, 0.35);
+      color: var(--rose); font-size: 12.5px; font-weight: 800;
+    }
+
+    /* =========================================================================
+       6. CONTROLS SIDEBAR
+    ========================================================================= */
+    .controls-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 15px;
+      display: flex; flex-direction: column; gap: 11px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .panel-title { font-size: 15px; font-weight: 900; }
+
+    .ctrl-stack { display: flex; flex-direction: column; gap: 9px; }
+    .ctrl-box {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 9px 12px; border-radius: 12px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+    .ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; font-weight: 800; }
+    .ctrl-val { font-family: ui-monospace, Consolas, monospace; direction: ltr; color: var(--emerald); font-weight: 900; }
+    input[type="range"] { width: 100%; height: 7px; accent-color: var(--emerald); cursor: pointer; }
+
+    .seg-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg-btn {
+      flex: 1; min-width: 72px; padding: 8px 8px; border-radius: 9px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text-muted); font-size: 12px; font-weight: 800;
+      transition: 0.15s ease;
+    }
+    .seg-btn:hover { border-color: var(--emerald); color: var(--emerald); }
+    .seg-btn.active { background: var(--emerald); border-color: var(--emerald); color: #ffffff; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 13px; border-radius: 11px; font-size: 12.5px; font-weight: 800;
+      transition: 0.15s ease;
+    }
+    .btn-full { width: 100%; padding: 10px 13px; }
+    .btn-emerald { background: var(--emerald); color: #ffffff; }
+    .btn-emerald:hover { background: var(--emerald-hover); }
+    .btn-amber { background: var(--amber); color: #ffffff; }
+    .btn-amber:hover { background: var(--amber-hover); }
+    .btn-blue { background: var(--blue); color: #ffffff; }
+    .btn-blue:hover { background: var(--blue-hover); }
+    .btn-neutral { background: var(--surface-alt); border: 1px solid var(--border); color: var(--text); }
+    .btn-neutral:hover { background: var(--border); }
+
+    .btn-toggle {
+      width: 100%; justify-content: space-between; padding: 9px 12px;
+      border-radius: 11px; background: var(--surface-alt); border: 1px solid var(--border);
+      color: var(--text-muted); font-size: 12.5px; font-weight: 800;
+    }
+    .btn-toggle.on {
+      background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald);
+    }
+
+    .btn-chaos {
+      width: 100%; justify-content: space-between; padding: 11px 13px;
+      border-radius: 12px; font-size: 13px; font-weight: 800;
+      background: var(--rose-soft); border: 1.5px solid rgba(225, 29, 72, 0.35);
+      color: var(--rose); transition: 0.16s ease;
+    }
+    .btn-chaos.active { background: var(--rose); border-color: var(--rose); color: #ffffff; }
+    .pill-mini { padding: 2px 8px; border-radius: 999px; font-size: 11px; background: rgba(15, 23, 42, 0.12); }
+    .btn-chaos.active .pill-mini { background: rgba(255, 255, 255, 0.24); color: #fff; }
+
+    .tip-box {
+      font-size: 12px; color: var(--text-soft);
+      background: var(--surface-alt); border: 1px dashed var(--border-strong);
+      border-radius: 11px; padding: 9px 11px; line-height: 1.55;
+    }
+
+    /* =========================================================================
+       7. PROJECTOR / CLASSROOM MODE
+    ========================================================================= */
+    body.projector-mode .topbar,
+    body.projector-mode .exp-nav-bar,
+    body.projector-mode .exp-header-card { display: none !important; }
+    body.projector-mode main.lab-main { padding: 10px 0; }
+    body.projector-mode .container { max-width: 100%; padding: 0 12px; }
+    body.projector-mode .canvas-wrap { height: 74vh; }
+
+    .exit-proj-btn {
+      position: fixed; bottom: 16px; left: 16px; z-index: 80;
+      padding: 11px 16px; border-radius: 12px;
+      background: var(--emerald); color: #ffffff;
+      font-size: 13px; font-weight: 800; box-shadow: var(--shadow-lg);
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Exit Projector Mode Button -->
+  <button id="exit-proj-btn" class="exit-proj-btn hidden" type="button" onclick="toggleProjector(false)">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    <span>إنهاء وضع القاعة</span>
+  </button>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+            <polygon points="32,8 53,20 53,44 32,56 11,44 11,20" stroke="#34d399" stroke-width="4" fill="none"/>
+            <circle cx="32" cy="32" r="9" stroke="#fbbf24" stroke-width="3.5" fill="none"/>
+            <circle cx="32" cy="8" r="4" fill="#ffffff"/>
+            <circle cx="53" cy="44" r="4" fill="#ffffff"/>
+            <circle cx="11" cy="44" r="4" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">مختبر الأستاذ عبد العزيز طُهماز</div>
+          <div class="unit-badge">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2l8.66 5v10L12 22l-8.66-5V7L12 2z"/></svg>
+            <span>الوحدة الخامسة: الكيمياء العضوية — الصف التاسع (7 تجارب + محاكي 3D)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-tools">
+        <button id="sound-btn" class="tool-btn active-sound" type="button" onclick="toggleSound()" aria-label="تشغيل أو كتم الصوت">
+          <svg id="ico-vol-on" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm4.54 3.46a5 5 0 010 7.07m2.83-9.9a9 9 0 010 12.73"/></svg>
+          <svg id="ico-vol-off" class="hidden" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zm11 4l-6 6m0-6l6 6"/></svg>
+          <span id="sound-lbl">الصوت مفعّل</span>
+        </button>
+
+        <button class="tool-btn" type="button" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري">
+          <svg id="ico-moon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>
+          <svg id="ico-sun" class="hidden" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <span id="theme-lbl">الوضع الليلي</span>
+        </button>
+
+        <button class="tool-btn" type="button" onclick="toggleProjector(true)">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4"/></svg>
+          <span>وضع القاعة</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- EXPERIMENT SELECTOR TABS -->
+  <nav class="exp-nav-bar" aria-label="تجارب الوحدة الخامسة">
+    <div class="container">
+      <div id="exp-tabs" class="exp-tabs-wrap"></div>
+    </div>
+  </nav>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="lab-main">
+    <div class="container">
+      <div class="exp-header-card">
+        <div class="exp-title-row">
+          <span id="exp-page" class="page-pill">ص 163</span>
+          <h1 id="exp-title" class="exp-h1"></h1>
+        </div>
+        <div class="nav-step-btns">
+          <button class="btn btn-neutral" type="button" onclick="stepExp(-1)">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            <span>السابقة</span>
+          </button>
+          <button class="btn btn-emerald" type="button" onclick="stepExp(1)">
+            <span>التالية</span>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- STAGE COLUMN -->
+        <section class="stage-col">
+          <div class="canvas-card">
+            <div id="canvas-wrap" class="canvas-wrap">
+              <canvas id="lab-canvas"></canvas>
+              <div id="canvas-hint" class="canvas-hint"></div>
+              <div id="canvas-toast" class="canvas-toast"></div>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <div class="formula-top">
+              <div id="eq-box" class="eq-box"></div>
+              <div id="metrics-row" class="metrics-row"></div>
+            </div>
+            <div id="obs-box" class="obs-box"></div>
+            <div id="chaos-banner" class="chaos-banner hidden"></div>
+          </div>
+        </section>
+
+        <!-- CONTROLS SIDEBAR -->
+        <aside class="controls-card">
+          <div class="panel-head">
+            <h2 class="panel-title">أدوات التحكم والتفاعل</h2>
+            <button class="btn btn-neutral" style="padding:5px 10px;font-size:12px;" type="button" onclick="resetCurrent()">↺ إعادة ضبط</button>
+          </div>
+          <div id="controls-panel" class="ctrl-stack"></div>
+          <button id="chaos-btn" class="btn-chaos" type="button" onclick="toggleChaos()">
+            <span id="chaos-label">⚡ وضع التخريب (Chaos Mode)</span>
+            <span id="chaos-pill" class="pill-mini">متوقف</span>
+          </button>
+          <div id="tip-box" class="tip-box"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* =========================================================================
+       1. PROCEDURAL WEB AUDIO ENGINE (INITIALIZED SAFELY ON FIRST GESTURE)
+    ========================================================================= */
+    const Sound = (function () {
+      let ac = null, enabled = true;
+      let hissSrc = null, hissFlt = null, hissGain = null;
+      let humOsc = null, humGain = null;
+      let lastBeep = 0, lastCrackle = 0;
+
+      function unlock() {
+        if (!enabled) return null;
+        try {
+          if (!ac) {
+            const Ctor = window.AudioContext || window.webkitAudioContext;
+            if (!Ctor) return null;
+            ac = new Ctor();
+          }
+          if (ac.state === 'suspended') ac.resume().catch(function () {});
+
+          if (!hissSrc) {
+            const len = Math.floor(ac.sampleRate * 1.5);
+            const buf = ac.createBuffer(1, len, ac.sampleRate);
+            const d = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+            hissSrc = ac.createBufferSource(); hissSrc.buffer = buf; hissSrc.loop = true;
+            hissFlt = ac.createBiquadFilter(); hissFlt.type = 'bandpass'; hissFlt.frequency.value = 900; hissFlt.Q.value = 0.8;
+            hissGain = ac.createGain(); hissGain.gain.value = 0;
+            hissSrc.connect(hissFlt); hissFlt.connect(hissGain); hissGain.connect(ac.destination);
+            hissSrc.start();
+          }
+
+          if (!humOsc) {
+            humOsc = ac.createOscillator();
+            const lp = ac.createBiquadFilter();
+            humGain = ac.createGain();
+            humOsc.type = 'sawtooth'; humOsc.frequency.value = 60;
+            lp.type = 'lowpass'; lp.frequency.value = 220;
+            humGain.gain.value = 0;
+            humOsc.connect(lp); lp.connect(humGain); humGain.connect(ac.destination);
+            humOsc.start();
+          }
+          return ac;
+        } catch (e) { return null; }
+      }
+
+      function silenceAll() {
+        try {
+          if (!ac) return;
+          const t = ac.currentTime;
+          if (hissGain) hissGain.gain.setTargetAtTime(0, t, 0.05);
+          if (humGain) humGain.gain.setTargetAtTime(0, t, 0.05);
+        } catch (e) {}
+      }
+
+      function setHiss(level, freq) {
+        if (!enabled || !ac || !hissGain) return;
+        try {
+          const lv = Math.max(0, Math.min(1, level));
+          hissFlt.frequency.setTargetAtTime(freq || (480 + lv * 1400), ac.currentTime, 0.06);
+          hissGain.gain.setTargetAtTime(lv > 0.02 ? lv * 0.11 : 0, ac.currentTime, 0.06);
+        } catch (e) {}
+      }
+
+      function setHum(level) {
+        if (!enabled || !ac || !humGain) return;
+        try {
+          const lv = Math.max(0, Math.min(1, level));
+          humGain.gain.setTargetAtTime(lv > 0.02 ? lv * 0.05 : 0, ac.currentTime, 0.05);
+        } catch (e) {}
+      }
+
+      function click(pitch) {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(pitch || 760, t);
+          o.frequency.exponentialRampToValueAtTime(200, t + 0.035);
+          g.gain.setValueAtTime(0.11, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+          o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.045);
+        } catch (e) {}
+      }
+
+      function crackle() {
+        const now = performance.now();
+        if (now - lastCrackle < 95) return;
+        lastCrackle = now;
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime, len = Math.floor(c.sampleRate * 0.035);
+          const buf = c.createBuffer(1, len, c.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.009));
+          const src = c.createBufferSource(); src.buffer = buf;
+          const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1800;
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
+          src.connect(hp); hp.connect(g); g.connect(c.destination); src.start(t);
+        } catch (e) {}
+      }
+
+      function alarmBeep() {
+        const now = performance.now();
+        if (now - lastBeep < 650) return;
+        lastBeep = now;
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+          o.type = 'square'; o.frequency.setValueAtTime(2950, t);
+          g.gain.setValueAtTime(0.08, t); g.gain.setValueAtTime(0.08, t + 0.14); g.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
+          o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.18);
+        } catch (e) {}
+      }
+
+      function buzzer() {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+          o.type = 'sawtooth';
+          o.frequency.setValueAtTime(155, t);
+          o.frequency.linearRampToValueAtTime(125, t + 0.28);
+          g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+          o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.32);
+        } catch (e) {}
+      }
+
+      function pop() {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(420, t); o.frequency.exponentialRampToValueAtTime(75, t + 0.14);
+          g.gain.setValueAtTime(0.32, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+          o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.17);
+        } catch (e) {}
+      }
+
+      function bubble() {
+        const c = unlock(); if (!c) return;
+        try {
+          const t = c.currentTime, o = c.createOscillator(), g = c.createGain();
+          const b = 340 + Math.random() * 240;
+          o.type = 'sine'; o.frequency.setValueAtTime(b, t); o.frequency.exponentialRampToValueAtTime(b * 2.1, t + 0.06);
+          g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+          o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.08);
+        } catch (e) {}
+      }
+
+      return {
+        unlock, silenceAll, setHiss, setHum,
+        click, crackle, alarmBeep, buzzer, pop, bubble,
+        setEnabled(v) { enabled = !!v; if (!enabled) silenceAll(); },
+        isEnabled() { return enabled; }
+      };
+    })();
+
+    /* =========================================================================
+       2. HIGH-DPI CANVAS & SHARED LAB RENDERING HELPERS (VIRTUAL 960 x 540)
+    ========================================================================= */
+    const canvas = document.getElementById('lab-canvas');
+    const cWrap = document.getElementById('canvas-wrap');
+    const ctx = canvas.getContext('2d');
+    const VW = 960, VH = 540;
+    let cw = 800, ch = 480, vScale = 0.8, vOx = 0, vOy = 0;
+
+    function resizeCanvas() {
+      const r = cWrap ? cWrap.getBoundingClientRect() : null;
+      cw = (r && r.width > 40) ? r.width : 800;
+      ch = (r && r.height > 40) ? r.height : 480;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      vScale = Math.min(cw / VW, ch / VH);
+      vOx = (cw - VW * vScale) * 0.5;
+      vOy = (ch - VH * vScale) * 0.5;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    if (typeof ResizeObserver !== 'undefined' && cWrap) {
+      try { new ResizeObserver(resizeCanvas).observe(cWrap); } catch (e) {}
+    }
+
+    function toVirtual(clientX, clientY) {
+      const r = canvas.getBoundingClientRect();
+      return { x: (clientX - r.left - vOx) / vScale, y: (clientY - r.top - vOy) / vScale };
+    }
+
+    function drawRoundRect(c, x, y, w, h, r) {
+      const rad = Math.max(0, Math.min(r, w * 0.5, h * 0.5));
+      c.beginPath();
+      c.moveTo(x + rad, y);
+      c.lineTo(x + w - rad, y);
+      c.quadraticCurveTo(x + w, y, x + w, y + rad);
+      c.lineTo(x + w, y + h - rad);
+      c.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+      c.lineTo(x + rad, y + h);
+      c.quadraticCurveTo(x, y + h, x, y + h - rad);
+      c.lineTo(x, y + rad);
+      c.quadraticCurveTo(x, y, x + rad, y);
+      c.closePath();
+    }
+
+    function drawLabBench(c, withBench) {
+      const bg = c.createRadialGradient(VW * 0.5, VH * 0.25, 30, VW * 0.5, VH * 0.5, VW * 0.8);
+      bg.addColorStop(0, '#1e2c48');
+      bg.addColorStop(0.62, '#10192d');
+      bg.addColorStop(1, '#070b14');
+      c.fillStyle = bg; c.fillRect(0, 0, VW, VH);
+
+      c.strokeStyle = 'rgba(148,163,184,0.045)'; c.lineWidth = 1;
+      for (let x = 0; x < VW; x += 40) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, VH); c.stroke(); }
+      for (let y = 0; y < VH; y += 40) { c.beginPath(); c.moveTo(0, y); c.lineTo(VW, y); c.stroke(); }
+
+      if (withBench !== false) {
+        const by = VH - 62;
+        const wg = c.createLinearGradient(0, by, 0, VH);
+        wg.addColorStop(0, '#3a2a1e'); wg.addColorStop(0.2, '#4a3525');
+        wg.addColorStop(0.65, '#291d14'); wg.addColorStop(1, '#140e0a');
+        c.fillStyle = wg; c.fillRect(0, by, VW, 62);
+        c.fillStyle = 'rgba(255,228,196,0.18)'; c.fillRect(0, by, VW, 2);
+      }
+    }
+
+    function drawBunsenBurner(c, cx, baseY, intensity, blueFlame, sec) {
+      c.save();
+      c.fillStyle = '#334155'; c.strokeStyle = '#64748b'; c.lineWidth = 2;
+      drawRoundRect(c, cx - 44, baseY - 14, 88, 14, 5); c.fill(); c.stroke();
+      const bg = c.createLinearGradient(cx - 10, 0, cx + 10, 0);
+      bg.addColorStop(0, '#78350f'); bg.addColorStop(0.5, '#fbbf24'); bg.addColorStop(1, '#451a03');
+      c.fillStyle = bg; drawRoundRect(c, cx - 10, baseY - 84, 20, 72, 3); c.fill();
+
+      // Air collar ring
+      c.fillStyle = blueFlame ? '#38bdf8' : '#f59e0b';
+      drawRoundRect(c, cx - 13, baseY - 34, 26, 12, 3); c.fill();
+
+      if (intensity > 0.04) {
+        const fy = baseY - 84;
+        const fh = (38 + intensity * 74) + Math.sin(sec * 25) * 5;
+        const fw = 12 + intensity * 14;
+        const sway = Math.sin(sec * 20) * 3;
+
+        const halo = c.createRadialGradient(cx, fy - fh * 0.45, 4, cx, fy - fh * 0.45, fh * 1.5);
+        halo.addColorStop(0, blueFlame ? 'rgba(56,189,248,0.42)' : 'rgba(251,191,36,0.42)');
+        halo.addColorStop(1, 'rgba(249,115,22,0)');
+        c.fillStyle = halo; c.beginPath(); c.arc(cx, fy - fh * 0.45, fh * 1.5, 0, Math.PI * 2); c.fill();
+
+        c.fillStyle = blueFlame ? 'rgba(56, 189, 248, 0.85)' : 'rgba(249, 115, 22, 0.9)';
+        c.beginPath();
+        c.moveTo(cx - fw, fy);
+        c.quadraticCurveTo(cx - fw, fy - fh * 0.6, cx + sway, fy - fh);
+        c.quadraticCurveTo(cx + fw, fy - fh * 0.6, cx + fw, fy);
+        c.closePath(); c.fill();
+
+        c.fillStyle = blueFlame ? '#e0f2fe' : '#fef08a';
+        c.beginPath();
+        c.moveTo(cx - fw * 0.46, fy);
+        c.quadraticCurveTo(cx - fw * 0.3, fy - fh * 0.35, cx + sway * 0.4, fy - fh * 0.6);
+        c.quadraticCurveTo(cx + fw * 0.3, fy - fh * 0.35, cx + fw * 0.46, fy);
+        c.closePath(); c.fill();
+      }
+      c.restore();
+    }
+
+    let toastTimer = null;
+    function showCanvasToast(msg, type, ms) {
+      const el = document.getElementById('canvas-toast');
+      el.textContent = msg;
+      el.className = 'canvas-toast show ' + (type || '');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.classList.remove('show'); }, ms || 3500);
+    }
+
+    /* =========================================================================
+       3. TRUE 3D BALL-AND-STICK MOLECULAR RENDERING ENGINE (EXPERIMENTS 4–7)
+    ========================================================================= */
+    const Mol3D = (function () {
+      const ATOM_STYLE = {
+        C:  { r: 0.42, hi: '#64748b', mid: '#1e293b', lo: '#020617', label: 'C',  txt: '#f8fafc' },
+        H:  { r: 0.27, hi: '#ffffff', mid: '#e2e8f0', lo: '#94a3b8', label: 'H',  txt: '#0f172a' },
+        Br: { r: 0.46, hi: '#fde68a', mid: '#d97706', lo: '#78350f', label: 'Br', txt: '#0f172a' }
+      };
+
+      function vAdd(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
+      function vSub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+      function vScale(a, s) { return [a[0] * s, a[1] * s, a[2] * s]; }
+      function vLen(a) { return Math.hypot(a[0], a[1], a[2]) || 1; }
+      function vNorm(a) { const l = vLen(a); return [a[0] / l, a[1] / l, a[2] / l]; }
+      function vCross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+
+      function centerModel(atoms) {
+        let sx = 0, sy = 0, sz = 0;
+        atoms.forEach(a => { sx += a.x; sy += a.y; sz += a.z; });
+        const n = atoms.length || 1;
+        atoms.forEach(a => { a.x -= sx / n; a.y -= sy / n; a.z -= sz / n; });
+      }
+
+      // Build exact 3D geometries for Alkanes, Alkenes (with optional Br2 addition), and Alkynes
+      function buildHydrocarbon(series, n, bondPos, addBr2) {
+        const atoms = [];
+        const bonds = [];
+        const LH = 0.98;
+        const L1 = 1.45, L2 = 1.28, L3 = 1.15;
+
+        // Special clean case: Methane (n=1)
+        if (series === 'alkane' && n === 1) {
+          atoms.push({ el: 'C', x: 0, y: 0, z: 0 });
+          const tet = [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]];
+          tet.forEach(d => {
+            const u = vScale(vNorm(d), LH);
+            atoms.push({ el: 'H', x: u[0], y: u[1], z: u[2] });
+            bonds.push({ a: 0, b: atoms.length - 1, order: 1 });
+          });
+          return { atoms, bonds };
+        }
+
+        // Determine carbon-carbon bond orders
+        const ccOrders = [];
+        for (let i = 0; i < n - 1; i++) {
+          if (series === 'alkene' && i === bondPos && !addBr2) ccOrders.push(2);
+          else if (series === 'alkyne' && i === bondPos) ccOrders.push(3);
+          else ccOrders.push(1);
+        }
+
+        // Place carbon backbone in XY plane with physically accurate angles
+        const cPos = [[0, 0, 0]];
+        let dirAng = 0;
+        for (let i = 0; i < n - 1; i++) {
+          const ord = ccOrders[i];
+          const len = ord === 3 ? L3 : (ord === 2 ? L2 : L1);
+          if (i === 0) {
+            dirAng = (ord === 3 || ord === 2) ? 0 : 0.615; // 35.25 deg zigzag for sp3
+          } else {
+            const prevOrd = ccOrders[i - 1];
+            if (prevOrd === 3 || ord === 3) {
+              // Linear 180 deg across triple bond
+              dirAng = dirAng;
+            } else if (prevOrd === 2 || ord === 2) {
+              // Planar 120 deg at double bond
+              dirAng = (i % 2 === 1) ? -Math.PI / 3 : 0;
+            } else {
+              // Tetrahedral 109.5 deg zigzag
+              dirAng = (i % 2 === 1) ? -0.615 : 0.615;
+            }
+          }
+          const prev = cPos[i];
+          cPos.push([prev[0] + Math.cos(dirAng) * len, prev[1] + Math.sin(dirAng) * len, 0]);
+        }
+
+        cPos.forEach(p => atoms.push({ el: 'C', x: p[0], y: p[1], z: p[2] }));
+        for (let i = 0; i < n - 1; i++) {
+          bonds.push({ a: i, b: i + 1, order: ccOrders[i], highlight: ccOrders[i] > 1 });
+        }
+
+        // Attach Hydrogens (and Bromines if Br2 addition happened on alkene)
+        for (let i = 0; i < n; i++) {
+          const p = cPos[i];
+          const neighDirs = [];
+          let usedValence = 0;
+          if (i > 0) { neighDirs.push(vNorm(vSub(cPos[i - 1], p))); usedValence += ccOrders[i - 1]; }
+          if (i < n - 1) { neighDirs.push(vNorm(vSub(cPos[i + 1], p))); usedValence += ccOrders[i]; }
+          const need = Math.max(0, 4 - usedValence);
+
+          const isBrSite = (series === 'alkene' && addBr2 && (i === bondPos || i === bondPos + 1));
+
+          if (need === 1) {
+            // Either sp (180 deg) or sp2 with 2 C neighbors (120 deg in XY plane)
+            let d;
+            if (neighDirs.length === 1) {
+              d = vScale(neighDirs[0], -1);
+            } else {
+              const sum = vAdd(neighDirs[0], neighDirs[1]);
+              d = vLen(sum) > 0.1 ? vScale(vNorm(sum), -1) : [0, i % 2 === 0 ? 1 : -1, 0];
+            }
+            const hp = vAdd(p, vScale(d, LH));
+            atoms.push({ el: 'H', x: hp[0], y: hp[1], z: hp[2] });
+            bonds.push({ a: i, b: atoms.length - 1, order: 1 });
+          } else if (need === 2) {
+            if (neighDirs.length === 1) {
+              // Terminal =CH2 (planar 120 deg in XY)
+              const axis = vScale(neighDirs[0], -1);
+              const perp = [-axis[1], axis[0], 0];
+              [1, -1].forEach(sgn => {
+                const d = vNorm(vAdd(vScale(axis, 0.5), vScale(perp, sgn * 0.866)));
+                const hp = vAdd(p, vScale(d, LH));
+                atoms.push({ el: 'H', x: hp[0], y: hp[1], z: hp[2] });
+                bonds.push({ a: i, b: atoms.length - 1, order: 1 });
+              });
+            } else {
+              // Internal -CH2- or -CHBr- (tetrahedral ±Z out of XY plane)
+              const sum = vAdd(neighDirs[0], neighDirs[1]);
+              const bis = vLen(sum) > 0.1 ? vScale(vNorm(sum), -1) : [0, i % 2 === 0 ? -1 : 1, 0];
+              [1, -1].forEach((sgn, k) => {
+                const isBrAtom = isBrSite && ((i === bondPos && k === 0) || (i === bondPos + 1 && k === 1));
+                const d = vNorm(vAdd(vScale(bis, 0.58), [0, 0, sgn * 0.815]));
+                const bl = isBrAtom ? 1.32 : LH;
+                const hp = vAdd(p, vScale(d, bl));
+                atoms.push({ el: isBrAtom ? 'Br' : 'H', x: hp[0], y: hp[1], z: hp[2] });
+                bonds.push({ a: i, b: atoms.length - 1, order: 1, brHighlight: isBrAtom });
+              });
+            }
+          } else if (need === 3) {
+            // Terminal -CH3 or -CH2Br (3-way tetrahedral cone around -neighDir)
+            const axis = vScale(neighDirs[0], -1);
+            const up = Math.abs(axis[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+            const u = vNorm(vCross(axis, up));
+            const v = vCross(axis, u);
+            const cosA = 0.333, sinA = 0.943;
+            const phase = i === 0 ? 0.4 : 1.45;
+            for (let k = 0; k < 3; k++) {
+              const phi = phase + (k * Math.PI * 2) / 3;
+              const isBrAtom = isBrSite && k === 0;
+              const rad = vAdd(vScale(u, Math.cos(phi)), vScale(v, Math.sin(phi)));
+              const d = vNorm(vAdd(vScale(axis, cosA), vScale(rad, sinA)));
+              const bl = isBrAtom ? 1.32 : LH;
+              const hp = vAdd(p, vScale(d, bl));
+              atoms.push({ el: isBrAtom ? 'Br' : 'H', x: hp[0], y: hp[1], z: hp[2] });
+              bonds.push({ a: i, b: atoms.length - 1, order: 1, brHighlight: isBrAtom });
+            }
+          }
+        }
+
+        centerModel(atoms);
+        return { atoms, bonds };
+      }
+
+      function project(pt, rotX, rotY, cx, cy, scale) {
+        // Rotate around Y then X
+        const cyr = Math.cos(rotY), syr = Math.sin(rotY);
+        const cxr = Math.cos(rotX), sxr = Math.sin(rotX);
+        const x1 = pt.x * cyr + pt.z * syr;
+        const z1 = -pt.x * syr + pt.z * cyr;
+        const y2 = pt.y * cxr - z1 * sxr;
+        const z2 = pt.y * sxr + z1 * cxr;
+        const fov = 9.5;
+        const pScale = (fov / (fov - z2)) * scale;
+        return { sx: cx + x1 * pScale, sy: cy + y2 * pScale, z: z2, ps: pScale };
+      }
+
+      function render(c, model, rotX, rotY, cx, cy, scale, opts) {
+        const o = opts || {};
+        const proj = model.atoms.map(a => project(a, rotX, rotY, cx, cy, scale));
+        const items = [];
+
+        model.bonds.forEach(b => {
+          const p1 = proj[b.a], p2 = proj[b.b];
+          items.push({ type: 'bond', z: (p1.z + p2.z) * 0.5 - 0.05, b, p1, p2 });
+        });
+        model.atoms.forEach((a, idx) => {
+          items.push({ type: 'atom', z: proj[idx].z, a, p: proj[idx] });
+        });
+        // Painter's algorithm (back-to-front)
+        items.sort((u, v) => u.z - v.z);
+
+        items.forEach(it => {
+          if (it.type === 'bond') {
+            const { p1, p2, b } = it;
+            const dx = p2.sx - p1.sx, dy = p2.sy - p1.sy;
+            const len = Math.hypot(dx, dy) || 1;
+            const nx = -dy / len, ny = dx / len;
+            const avgScale = (p1.ps + p2.ps) * 0.5;
+            const sep = avgScale * 0.13;
+            const offsets = b.order === 3 ? [-sep, 0, sep] : (b.order === 2 ? [-sep * 0.72, sep * 0.72] : [0]);
+
+            offsets.forEach(off => {
+              const x1 = p1.sx + nx * off, y1 = p1.sy + ny * off;
+              const x2 = p2.sx + nx * off, y2 = p2.sy + ny * off;
+              const bw = Math.max(3, avgScale * (b.order === 3 ? 0.085 : 0.105));
+              // Shadow/base cylinder
+              c.strokeStyle = o.dangerTint ? '#ef4444' : (b.highlight ? '#f59e0b' : (b.brHighlight ? '#fbbf24' : '#64748b'));
+              c.lineWidth = bw; c.lineCap = 'round';
+              c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+              // Specular highlight stripe
+              c.strokeStyle = b.highlight ? '#fef08a' : 'rgba(255,255,255,0.42)';
+              c.lineWidth = Math.max(1.2, bw * 0.28);
+              c.beginPath(); c.moveTo(x1 - nx * 1.2, y1 - ny * 1.2); c.lineTo(x2 - nx * 1.2, y2 - ny * 1.2); c.stroke();
+            });
+          } else {
+            const st = ATOM_STYLE[it.a.el] || ATOM_STYLE.C;
+            const rad = Math.max(8, st.r * it.p.ps);
+            const g = c.createRadialGradient(it.p.sx - rad * 0.34, it.p.sy - rad * 0.34, rad * 0.08, it.p.sx, it.p.sy, rad);
+            if (o.dangerTint && it.a.el === 'C') {
+              g.addColorStop(0, '#fca5a5'); g.addColorStop(0.5, '#dc2626'); g.addColorStop(1, '#450a0a');
+            } else {
+              g.addColorStop(0, st.hi); g.addColorStop(0.52, st.mid); g.addColorStop(1, st.lo);
+            }
+            c.fillStyle = g;
+            c.beginPath(); c.arc(it.p.sx, it.p.sy, rad, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = 'rgba(255,255,255,0.22)'; c.lineWidth = 1.2; c.stroke();
+
+            c.fillStyle = st.txt;
+            c.font = `900 ${Math.max(10, Math.round(rad * 0.72))}px sans-serif`;
+            c.textAlign = 'center'; c.textBaseline = 'middle';
+            c.fillText(st.label, it.p.sx, it.p.sy + 1);
+          }
+        });
+      }
+
+      return { buildHydrocarbon, render };
+    })();
+
+    /* =========================================================================
+       4. ARABIC IUPAC NAMING & FORMULA HELPERS FOR ALKANES / ALKENES / ALKYNES
+    ========================================================================= */
+    const ROOTS = ['', 'ميت', 'إيت', 'بروب', 'بوت', 'بنت', 'هكس'];
+    const SUB = d => String(d).replace(/\d/g, ch => '₀₁₂₃₄₅₆₇₈₉'[Number(ch)]);
+
+    function semiStructural(series, n, pos) {
+      if (series === 'alkane') {
+        if (n === 1) return 'CH₄';
+        const parts = [];
+        for (let i = 0; i < n; i++) parts.push(i === 0 || i === n - 1 ? 'CH₃' : 'CH₂');
+        return parts.join('–');
+      }
+      const ord = series === 'alkene' ? 2 : 3;
+      const sym = ord === 2 ? '=' : '≡';
+      const parts = [];
+      for (let i = 0; i < n; i++) {
+        let used = 0;
+        if (i > 0) used += (i - 1 === pos ? ord : 1);
+        if (i < n - 1) used += (i === pos ? ord : 1);
+        const h = Math.max(0, 4 - used);
+        parts.push('C' + (h === 0 ? '' : (h === 1 ? 'H' : 'H' + SUB(h))));
+      }
+      let str = parts[0];
+      for (let i = 0; i < n - 1; i++) str += (i === pos ? sym : '–') + parts[i + 1];
+      return str;
+    }
+
+    function molFormula(c, h) {
+      return 'C' + (c > 1 ? SUB(c) : '') + 'H' + SUB(h);
+    }
+
+    function maxBondPos(n) { return Math.max(0, Math.floor(n / 2) - 1); }
+
+    /* =========================================================================
+       5. ALL 7 UNIT 5 ORGANIC CHEMISTRY EXPERIMENTS
+    ========================================================================= */
+    const EXPERIMENTS = [
+
+      /* -----------------------------------------------------------------------
+         EXP 1: الكشف عن الكربون (احتراق الخبز) — ص 163
+      ----------------------------------------------------------------------- */
+      {
+        id: 'u5_bread',
+        page: 'ص 163',
+        short: 'احتراق الخبز (الكربون)',
+        title: 'الكشف عن الكربون في المركبات العضوية (احتراق الخبز)',
+        hint: '🔥 اسحب قطعة الخبز بالملقط فوق اللهب وراقب تحولها التدريجي إلى كربون أسود!',
+        tip: 'تفحّم الخبز وتحوله إلى مادة سوداء مسامية عند التسخين دليل قاطع على وجود عنصر الكربون (C) في تركيبه كمادة عضوية.',
+        chaosLabel: '⚡ لهب فائق (حرق كامل)',
+        init() {
+          return {
+            flame: 75,        // 0..100
+            blueFlame: true,  // air collar open (blue) / closed (yellow)
+            breadX: 690, breadY: 235,
+            dragging: false,
+            temp: 24,         // °C
+            char: 0,          // 0 (fresh) -> 0.4 (toast) -> 0.7 (brown) -> 1.0 (black carbon)
+            smoke: [], embers: [], vapor: []
+          };
+        },
+        controls(s) {
+          return [
+            { type: 'range', key: 'flame', label: 'شدة لهب موقد بنسن', min: 0, max: 100, step: 5, unit: '%' },
+            { type: 'seg', key: 'blueFlame', label: 'فتحة الهواء (لون اللهب)', options: [
+              { value: true, label: 'لهب أزرق (حار)' },
+              { value: false, label: 'لهب أصفر (مضيء)' }
+            ]},
+            { type: 'btn', action: 'togglePos', label: Math.hypot(s.breadX - 440, s.breadY - 260) < 110 ? '↩ إبعاد الخبز عن اللهب' : '🔥 تقريب الخبز فوق اللهب', cls: 'btn-amber' }
+          ];
+        },
+        onAction(s, act, refresh) {
+          if (act === 'togglePos') {
+            const near = Math.hypot(s.breadX - 440, s.breadY - 260) < 110;
+            s.breadX = near ? 690 : 440;
+            s.breadY = near ? 235 : 262;
+            refresh();
+          }
+        },
+        onChaosToggle(s) {
+          if (s.chaos) {
+            s.flame = 100; s.blueFlame = false; s.breadX = 440; s.breadY = 268;
+            showCanvasToast('🚨 لهب فائق! اشتعلت قطعة الخبز بالكامل وتصاعد دخان السناج الأسود مع إنذار الدخان!', 'danger', 4200);
+          }
+        },
+        onPointerDown(s, pt) {
+          if (Math.hypot(pt.x - s.breadX, pt.y - s.breadY) < 95) { s.dragging = true; return true; }
+          return false;
+        },
+        onPointerMove(s, pt) {
+          if (!s.dragging) return;
+          s.breadX = Math.max(240, Math.min(820, pt.x));
+          s.breadY = Math.max(120, Math.min(340, pt.y));
+        },
+        onPointerUp(s) { s.dragging = false; },
+        update(s, dt) {
+          const fl = s.chaos ? 1.35 : (s.flame / 100);
+          const dist = Math.hypot(s.breadX - 440, s.breadY - 285);
+          const inHeat = fl > 0.05 && dist < 135;
+
+          if (inHeat) {
+            const factor = (1 - dist / 145) * fl * (s.blueFlame ? 1.3 : 0.9);
+            s.temp = Math.min(s.chaos ? 520 : 340, s.temp + factor * 95 * dt);
+          } else {
+            s.temp = Math.max(24, s.temp - 38 * dt);
+          }
+
+          if (s.temp > 110) {
+            s.char = Math.min(1, s.char + ((s.temp - 100) / 220) * dt * (s.chaos ? 0.7 : 0.22));
+            if (Math.random() < dt * 10) Sound.crackle();
+          }
+
+          // Water vapor, smoke, glowing embers
+          if (s.temp > 95 && s.char < 0.6 && Math.random() < dt * 12) {
+            s.vapor.push({ x: s.breadX + (Math.random() - 0.5) * 65, y: s.breadY - 12, vx: (Math.random() - 0.5) * 20, vy: -45 - Math.random() * 25, r: 8, life: 1.2 });
+          }
+          if (s.char > 0.35 && inHeat && Math.random() < dt * (s.chaos ? 28 : 11)) {
+            s.smoke.push({ x: s.breadX + (Math.random() - 0.5) * 70, y: s.breadY - 15, vx: (Math.random() - 0.5) * 28, vy: -60 - Math.random() * 40, r: 10 + Math.random() * 10, life: 1.5 });
+          }
+          if ((s.char > 0.65 && inHeat) || s.chaos) {
+            if (Math.random() < dt * (s.chaos ? 26 : 8)) {
+              s.embers.push({ x: s.breadX + (Math.random() - 0.5) * 65, y: s.breadY + (Math.random() - 0.5) * 20, vx: (Math.random() - 0.5) * 45, vy: -80 - Math.random() * 60, life: 0.65 });
+            }
+          }
+          if (s.chaos) Sound.alarmBeep();
+
+          s.vapor = s.vapor.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.r += 10 * dt; p.life -= dt; return p.life > 0; });
+          s.smoke = s.smoke.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.r += 18 * dt; p.life -= dt; return p.life > 0; });
+          s.embers = s.embers.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; return p.life > 0; });
+
+          Sound.setHiss(fl * 0.85, s.blueFlame ? 1300 : 650);
+        },
+        draw(c, s, vw, vh, sec) {
+          drawLabBench(c);
+          drawBunsenBurner(c, 440, 478, s.chaos ? 1.35 : s.flame / 100, s.blueFlame, sec);
+
+          // Metal Tongs + Realistic Slice of Bread
+          c.save(); c.translate(s.breadX, s.breadY);
+          // Tongs handle extending right
+          c.strokeStyle = '#94a3b8'; c.lineWidth = 6.5; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(35, -10); c.lineTo(170, -24); c.moveTo(35, 10); c.lineTo(170, 8); c.stroke();
+
+          // Bread slice progressive color interpolation: Cream -> Golden Toast -> Dark Brown -> Black Carbon
+          const ch = s.char;
+          const r = Math.round(245 * (1 - ch) + 20 * ch);
+          const g = Math.round(220 * (1 - ch * 1.15) + 18 * ch);
+          const b = Math.round(170 * (1 - ch * 1.35) + 20 * ch);
+          const cr = Math.round(180 * (1 - ch) + 12 * ch);
+          const cg = Math.round(115 * (1 - ch) + 10 * ch);
+          const cb = Math.round(52 * (1 - ch) + 10 * ch);
+
+          // Crust
+          c.fillStyle = `rgb(${cr},${cg},${cb})`;
+          drawRoundRect(c, -56, -34, 112, 68, 20); c.fill();
+          // Crumb interior
+          c.fillStyle = `rgb(${Math.max(15, r)},${Math.max(15, g)},${Math.max(18, b)})`;
+          drawRoundRect(c, -48, -26, 96, 52, 14); c.fill();
+
+          // Porous texture holes
+          c.fillStyle = `rgba(0,0,0,${0.14 + ch * 0.35})`;
+          [[-24, -8, 4], [12, -10, 5], [-8, 8, 4.5], [24, 6, 3.5], [-30, 12, 3], [2, -2, 3]].forEach(h => {
+            c.beginPath(); c.arc(h[0], h[1], h[2], 0, Math.PI * 2); c.fill();
+          });
+
+          // Glowing orange embers on charred bread
+          if (ch > 0.65 && s.temp > 180) {
+            c.strokeStyle = `rgba(251, 146, 60, ${0.4 + Math.sin(sec * 15) * 0.3})`;
+            c.lineWidth = 3;
+            drawRoundRect(c, -44, -22, 88, 44, 12); c.stroke();
+          }
+
+          // Roaring fire directly on bread in Chaos Mode
+          if (s.chaos) {
+            c.fillStyle = 'rgba(249, 115, 22, 0.85)';
+            c.beginPath();
+            c.moveTo(-48, -10); c.quadraticCurveTo(-20, -110 - Math.sin(sec * 25) * 14, 0, -35);
+            c.quadraticCurveTo(22, -125 + Math.cos(sec * 22) * 14, 48, -10);
+            c.closePath(); c.fill();
+          }
+
+          c.fillStyle = '#e2e8f0'; c.font = 'bold 11.5px Tahoma, sans-serif'; c.textAlign = 'center';
+          c.fillText(ch > 0.82 ? 'كربون أسود (C)' : 'قطعة خبز (اسحب)', 0, 50);
+          c.restore();
+
+          // Particles
+          s.vapor.forEach(p => { c.fillStyle = `rgba(224,242,254,${Math.max(0, p.life * 0.3)})`; c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill(); });
+          s.smoke.forEach(p => { c.fillStyle = s.chaos ? `rgba(15,23,42,${Math.max(0, p.life * 0.65)})` : `rgba(100,116,139,${Math.max(0, p.life * 0.35)})`; c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill(); });
+          s.embers.forEach(p => { c.fillStyle = '#fb923c'; c.beginPath(); c.arc(p.x, p.y, 2.8, 0, Math.PI * 2); c.fill(); });
+
+          // Temperature badge
+          c.fillStyle = 'rgba(15,23,42,0.88)'; c.strokeStyle = '#fbbf24'; c.lineWidth = 1.6;
+          drawRoundRect(c, 58, 70, 175, 86, 12); c.fill(); c.stroke();
+          c.fillStyle = '#cbd5e1'; c.font = 'bold 12px Tahoma, sans-serif'; c.textAlign = 'center';
+          c.fillText('حرارة العيّنة ونسبة التفحّم', 145, 96);
+          c.fillStyle = '#fbbf24'; c.font = '900 18px monospace';
+          c.fillText(`${Math.round(s.temp)} °C  |  ${Math.round(s.char * 100)}%`, 145, 130);
+        },
+        info(s) {
+          const st = s.char < 0.25 ? 'خبز طازج' : (s.char < 0.55 ? 'تحميص ذهبي' : (s.char < 0.85 ? 'بني محروق + بخار ماء' : 'كربون أسود مسامي (C)'));
+          return {
+            eq: 'مادة عضوية (خبز) —(حرارة)→ C (كربون أسود) + H₂O (بخار ماء) + غازات',
+            metrics: [
+              { label: 'الحرارة', val: Math.round(s.temp) + ' °C', cls: 'amber' },
+              { label: 'التفحّم', val: Math.round(s.char * 100) + '%' },
+              { label: 'الحالة', val: st, cls: 'blue' }
+            ],
+            obs: 'عند تسخين قطعة الخبز بشدة يتحرر بخار الماء وتتفحّم تاركةً مادة سوداء مسامية هي عنصر الكربون (C).',
+            chaos: 'احتراق كامل بلهب فائق وتصاعد سحابة دخان سناج سوداء كثيفة مع انطلاق إنذار الدخان!'
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 2: الكشف عن الكربون (تسخين السكر) — ص 163
+      ----------------------------------------------------------------------- */
+      {
+        id: 'u5_sugar',
+        page: 'ص 163',
+        short: 'تسخين السكر (C₁₂H₂₂O₁₁)',
+        title: 'الكشف عن الكربون في المركبات العضوية (تسخين السكر)',
+        hint: '🔥 شغّل الموقد وراقب انصهار السكر لكراميل، وتكاثف قطرات الماء H₂O، ثم التفحّم لكربون أسود!',
+        tip: 'يتفكك السكر بالحرارة إلى كربون أسود إسفنجي (C) وبخار ماء يتكاثف على الجدران الباردة العليا لأنبوب الاختبار، مما يثبت وجود الكربون والهيدروجين والأوكسجين فيه.',
+        chaosLabel: '🐍 ثعبان الكربون (+ H₂SO₄ مركز)',
+        init() {
+          const drops = [];
+          for (let i = 0; i < 16; i++) {
+            drops.push({ t: 0.15 + Math.random() * 0.45, off: (Math.random() - 0.5) * 34, r: 2.5 + Math.random() * 2.5 });
+          }
+          return {
+            heating: false,
+            heatLevel: 80,
+            temp: 25,
+            drops,
+            bubbles: [], steam: [],
+            snakeLen: 0
+          };
+        },
+        controls(s) {
+          return [
+            { type: 'toggle', key: 'heating', label: '🔥 تشغيل موقد التسخين' },
+            { type: 'range', key: 'heatLevel', label: 'شدة التسخين', min: 20, max: 100, step: 5, unit: '%' }
+          ];
+        },
+        onChaosToggle(s) {
+          if (s.chaos) {
+            s.heating = true; s.temp = 240; s.snakeLen = 0.05;
+            Sound.pop();
+            showCanvasToast('🐍 إضافة حمض الكبريت المركز H₂SO₄! ينزع الماء فوراً فيندفع ثعبان الكربون الأسود خارج الأنبوب!', 'danger', 4400);
+          } else {
+            s.snakeLen = 0;
+          }
+        },
+        update(s, dt) {
+          if (s.heating) {
+            const target = 25 + (s.heatLevel / 100) * 235;
+            s.temp += (target - s.temp) * Math.min(1, dt * 0.35);
+          } else {
+            s.temp = Math.max(25, s.temp - 22 * dt);
+          }
+
+          if (s.temp > 175 && Math.random() < dt * 10) {
+            s.bubbles.push({ x: (Math.random() - 0.5) * 30, y: 120, r: 2.5 + Math.random() * 2.5, life: 0.8 });
+            if (Math.random() < 0.4) Sound.bubble();
+          }
+          if ((s.temp > 180 || s.chaos) && Math.random() < dt * (s.chaos ? 24 : 10)) {
+            s.steam.push({ x: 562 + (Math.random() - 0.5) * 24, y: 128, vx: 15 + (Math.random() - 0.5) * 25, vy: -55 - Math.random() * 35, r: 9, life: 1.4 });
+          }
+          if (s.chaos && s.snakeLen < 1) {
+            s.snakeLen = Math.min(1, s.snakeLen + dt * 0.32);
+          }
+
+          s.bubbles = s.bubbles.filter(b => { b.y -= 45 * dt; b.life -= dt; return b.life > 0; });
+          s.steam = s.steam.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.r += 16 * dt; p.life -= dt; return p.life > 0; });
+
+          Sound.setHiss(s.chaos ? 1.0 : (s.heating ? (s.heatLevel / 100) * 0.75 : 0), s.chaos ? 1750 : 900);
+        },
+        draw(c, s, vw, vh, sec) {
+          drawLabBench(c);
+
+          // Lab Stand & Clamp
+          c.fillStyle = '#334155'; drawRoundRect(c, 220, 452, 210, 22, 6); c.fill();
+          c.fillStyle = '#64748b'; drawRoundRect(c, 255, 88, 16, 366, 5); c.fill();
+          c.fillStyle = '#94a3b8'; drawRoundRect(c, 265, 225, 225, 14, 4); c.fill();
+
+          // Bunsen Burner below bottom of tilted test tube
+          drawBunsenBurner(c, 422, 478, s.heating ? s.heatLevel / 100 : 0, true, sec);
+
+          // Tilted Glass Test Tube
+          c.save();
+          c.translate(490, 232);
+          c.rotate(0.48); // tilted right-upward
+
+          // Sugar -> Golden Caramel (~160°C) -> Dark Brown (~185°C) -> Black Spongy Carbon (220°C+)
+          const t = s.temp;
+          let matCol = '#f8fafc';
+          if (t > 140 && t <= 180) {
+            const k = (t - 140) / 40;
+            matCol = `rgb(${Math.round(248 - k * 30)}, ${Math.round(250 - k * 105)}, ${Math.round(252 - k * 215)})`;
+          } else if (t > 180 && t <= 220) {
+            const k = (t - 180) / 40;
+            matCol = `rgb(${Math.round(218 - k * 195)}, ${Math.round(145 - k * 125)}, ${Math.round(37 - k * 18)})`;
+          } else if (t > 220) {
+            matCol = '#14171f';
+          }
+
+          const swell = t > 200 ? Math.min(48, (t - 200) * 0.9) : 0;
+          // Material inside bottom of tube
+          c.fillStyle = matCol;
+          c.beginPath();
+          c.roundRect ? null : null;
+          c.moveTo(-25, 75 - swell);
+          c.lineTo(25, 75 - swell);
+          c.lineTo(25, 125);
+          c.arc(0, 125, 25, 0, Math.PI);
+          c.closePath(); c.fill();
+
+          // Bubbles in molten sugar
+          s.bubbles.forEach(b => {
+            c.fillStyle = 'rgba(254, 240, 138, 0.7)';
+            c.beginPath(); c.arc(b.x, b.y, b.r, 0, Math.PI * 2); c.fill();
+          });
+
+          // Condensed H2O droplets on upper cool walls of test tube (t >= 175°C)
+          if (t >= 175) {
+            const da = Math.min(0.9, (t - 175) / 35);
+            s.drops.forEach(d => {
+              const dy = -110 + d.t * 150;
+              c.fillStyle = `rgba(186, 230, 253, ${da})`;
+              c.beginPath(); c.arc(d.off, dy, d.r, 0, Math.PI * 2); c.fill();
+            });
+          }
+
+          // Chaos Mode: Dramatic Black Porous Carbon Foam Snake erupting out!
+          if (s.snakeLen > 0.02) {
+            const segs = Math.floor(s.snakeLen * 28);
+            for (let i = 0; i < segs; i++) {
+              const sy = 65 - i * 11.5;
+              const sx = Math.sin(i * 0.45) * 12;
+              const rad = 18 + Math.sin(i * 0.7) * 4;
+              c.fillStyle = i % 2 === 0 ? '#111827' : '#1f2937';
+              c.beginPath(); c.arc(sx, sy, rad, 0, Math.PI * 2); c.fill();
+              c.strokeStyle = 'rgba(148,163,184,0.22)'; c.lineWidth = 1.2; c.stroke();
+            }
+          }
+
+          // Glass Test Tube Walls
+          c.strokeStyle = 'rgba(226, 232, 240, 0.8)'; c.lineWidth = 3.2;
+          c.beginPath();
+          c.moveTo(-31, -125); c.lineTo(-27, -118); c.lineTo(-27, 125);
+          c.arc(0, 125, 27, Math.PI, 0, true);
+          c.lineTo(27, -118); c.lineTo(31, -125);
+          c.stroke();
+          c.fillStyle = 'rgba(255,255,255,0.16)'; c.fillRect(-20, -110, 6, 225);
+          c.restore();
+
+          // Rising Steam
+          s.steam.forEach(p => {
+            c.fillStyle = `rgba(224, 242, 254, ${Math.max(0, p.life * 0.36)})`;
+            c.beginPath(); c.arc(p.x, p.y, p.r, 0, Math.PI * 2); c.fill();
+          });
+
+          // Right Phase & Temperature Indicator Card
+          c.fillStyle = 'rgba(15,23,42,0.9)'; c.strokeStyle = '#34d399'; c.lineWidth = 1.8;
+          drawRoundRect(c, 675, 110, 236, 175, 14); c.fill(); c.stroke();
+          c.fillStyle = '#cbd5e1'; c.font = 'bold 12.5px Tahoma, sans-serif'; c.textAlign = 'center';
+          c.fillText('درجة حرارة السكر', 793, 140);
+          c.fillStyle = '#fbbf24'; c.font = '900 28px monospace';
+          c.fillText(Math.round(s.temp) + ' °C', 793, 180);
+          const phase = s.chaos ? 'ثعبان كربون إسفنجي 🐍'
+            : (t < 150 ? 'بلورات سكر بيضاء' : (t < 180 ? 'انصهار لكراميل ذهبي' : (t < 218 ? 'تكاثف قطرات H₂O' : 'كربون أسود إسفنجي (C)')));
+          c.fillStyle = '#34d399'; c.font = 'bold 13.5px Tahoma, sans-serif';
+          c.fillText(phase, 793, 224);
+          c.fillStyle = '#93c5fd'; c.font = 'bold 11.5px Tahoma, sans-serif';
+          c.fillText(t >= 175 ? '✓ قطرات ماء متكاثفة على الزجاج' : 'بانتظار التسخين...', 793, 258);
+        },
+        info(s) {
+          return {
+            eq: 'C₁₂H₂₂O₁₁  —(Δ)→  12C (كربون أسود) + 11H₂O (بخار ماء)',
+            metrics: [
+              { label: 'درجة الحرارة', val: Math.round(s.temp) + ' °C', cls: 'amber' },
+              { label: 'قطرات H₂O', val: s.temp >= 175 ? 'متكاثفة ✓' : 'لا يوجد', cls: 'blue' },
+              { label: 'الكربون C', val: s.temp >= 218 || s.chaos ? 'متكوّن ✓' : 'قيد التفكك' }
+            ],
+            obs: 'ينصهر السكر أولاً (~160°C) إلى كراميل ذهبي، ثم تتكاثف قطرات الماء H₂O على أعلى الأنبوب (~185°C)، ويتحوّل أخيراً إلى كربون أسود إسفنجي (~220°C).',
+            chaos: 'حمض الكبريت المركز نزع جزيئات الماء من السكر بعنف فاندفع عمود ثعبان الكربون الأسود مع بخار كثيف!'
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 3: مقارنة الناقلية الكهربائية للمركبات العضوية واللاعضوية — ص 166
+      ----------------------------------------------------------------------- */
+      {
+        id: 'u5_cond',
+        page: 'ص 166',
+        short: 'الناقلية الكهربائية',
+        title: 'مقارنة الناقلية الكهربائية للمركبات العضوية واللاعضوية',
+        hint: '🔬 بدّل بين المركبات اللاعضوية والعضوية وفعّل "العدسة المجهرية" لمشاهدة الأيونات مقابل الجزيئات!',
+        tip: 'المحاليل اللاعضوية (NaCl, HCl) تتأين في الماء لأيونات حرة موجبة وسالبة تنقل التيار الكهربائي؛ أما المركبات العضوية (السكر، الإيتانول، البنزين) فترتبط بروابط مشتركة وتبقى جزيئات متعادلة لا تنقل الكهرباء.',
+        chaosLabel: '⚡ رفع التوتر إلى 220V',
+        init() {
+          const parts = [];
+          for (let i = 0; i < 16; i++) {
+            parts.push({ x: (Math.random() - 0.5) * 165, y: (Math.random() - 0.5) * 145, vx: (Math.random() - 0.5) * 45, vy: (Math.random() - 0.5) * 45, q: i % 2 === 0 ? 1 : -1 });
+          }
+          return {
+            sub: 'nacl', // 'nacl', 'hcl', 'sugar', 'ethanol', 'oil'
+            V: 9,        // 0..12 V
+            micro: true,
+            needle: 0, needleVel: 0,
+            parts,
+            bulbBlown: false, sparks: [], bubbles: []
+          };
+        },
+        controls(s) {
+          const list = [
+            { type: 'seg', key: 'sub', label: 'مركبات لاعضوية (ناقلة)', options: [
+              { value: 'nacl', label: 'ملح الطعام NaCl(aq)' },
+              { value: 'hcl', label: 'حمض كلور الماء HCl(aq)' }
+            ]},
+            { type: 'seg', key: 'sub', label: 'مركبات عضوية (عازلة)', options: [
+              { value: 'sugar', label: 'محلول السكر' },
+              { value: 'ethanol', label: 'الإيتانول C₂H₅OH' },
+              { value: 'oil', label: 'البنزين / الزيت' }
+            ]},
+            { type: 'range', key: 'V', label: 'توتر المولّد المستمر (V)', min: 0, max: 12, step: 0.5, unit: 'V' },
+            { type: 'toggle', key: 'micro', label: '🔬 العدسة المجهرية (أيونات / جزيئات)' }
+          ];
+          if (s.bulbBlown) list.push({ type: 'btn', action: 'fixBulb', label: '💡 استبدال المصباح المحترق', cls: 'btn-emerald' });
+          return list;
+        },
+        onAction(s, act, refresh) {
+          if (act === 'fixBulb') { s.bulbBlown = false; s.chaos = false; s.sparks = []; refresh(); }
+        },
+        onChaosToggle(s, refresh) {
+          const isInorg = s.sub === 'nacl' || s.sub === 'hcl';
+          if (s.chaos) {
+            if (isInorg) {
+              s.bulbBlown = true;
+              Sound.pop();
+              for (let i = 0; i < 30; i++) {
+                const a = Math.random() * Math.PI * 2, sp = 75 + Math.random() * 185;
+                s.sparks.push({ x: 365, y: 112, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.65 });
+              }
+              showCanvasToast('💥 220V في محلول لاعضوي! غليان وشرر واحتراق فتيل المصباح فوراً!', 'danger', 4200);
+            } else {
+              showCanvasToast('😎 حتى عند 220V بقي المركب العضوي عازلاً تماماً لعدم وجود أيونات حرة!', 'amber', 4200);
+            }
+            refresh();
+          }
+        },
+        update(s, dt) {
+          const isInorg = s.sub === 'nacl' || s.sub === 'hcl';
+          const effV = s.chaos ? 220 : s.V;
+          const cur = (isInorg && !s.bulbBlown) ? effV * (s.sub === 'hcl' ? 28 : 22) : 0;
+
+          // Damped analog ammeter needle physics
+          const targetAng = Math.min(1.0, cur / 320);
+          const acc = 120 * (targetAng - s.needle) - 10 * s.needleVel;
+          s.needleVel += acc * dt;
+          s.needle += s.needleVel * dt;
+
+          // Microscopic ion drift vs random covalent molecule motion
+          s.parts.forEach(p => {
+            if (isInorg) {
+              const drift = cur > 5 ? 65 : 10;
+              p.x += (p.q > 0 ? -drift : drift) * dt;
+              p.y += Math.sin(performance.now() * 0.004 + p.x * 0.05) * 14 * dt;
+              if (p.x < -85) p.x = 85;
+              if (p.x > 85) p.x = -85;
+            } else {
+              p.x += p.vx * dt; p.y += p.vy * dt;
+              if (Math.hypot(p.x, p.y) > 82) { p.vx *= -1; p.vy *= -1; }
+            }
+          });
+
+          if (s.chaos && isInorg && Math.random() < dt * 16) {
+            s.bubbles.push({ x: 365 + (Math.random() - 0.5) * 120, y: 420, vy: 85 + Math.random() * 50, r: 2.5 + Math.random() * 2.5 });
+          }
+          s.bubbles = s.bubbles.filter(b => { b.y -= b.vy * dt; return b.y > 285; });
+          s.sparks = s.sparks.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 320 * dt; p.life -= dt; return p.life > 0; });
+
+          Sound.setHum(cur > 10 ? Math.min(0.85, cur / 300) : 0);
+          Sound.setHiss(s.chaos && isInorg ? 0.75 : 0, 1400);
+        },
+        draw(c, s, vw, vh, sec) {
+          drawLabBench(c);
+          const isInorg = s.sub === 'nacl' || s.sub === 'hcl';
+          const effV = s.chaos ? 220 : s.V;
+          const cur = (isInorg && !s.bulbBlown) ? effV * (s.sub === 'hcl' ? 28 : 22) : 0;
+          const glow = s.bulbBlown ? 0 : Math.min(1, cur / 240);
+
+          // Circuit Wires
+          c.strokeStyle = '#dc2626'; c.lineWidth = 4.5;
+          c.beginPath(); c.moveTo(135, 225); c.lineTo(135, 112); c.lineTo(335, 112); c.stroke();
+          c.beginPath(); c.moveTo(395, 112); c.lineTo(575, 112); c.lineTo(575, 190); c.stroke();
+          c.strokeStyle = '#1e293b';
+          c.beginPath(); c.moveTo(135, 300); c.lineTo(135, 355); c.lineTo(312, 355); c.lineTo(312, 275); c.stroke();
+          c.beginPath(); c.moveTo(575, 290); c.lineTo(575, 355); c.lineTo(418, 355); c.lineTo(418, 275); c.stroke();
+
+          // DC Power Supply (Left)
+          c.fillStyle = '#1e293b'; c.strokeStyle = '#64748b'; c.lineWidth = 2;
+          drawRoundRect(c, 78, 225, 114, 78, 12); c.fill(); c.stroke();
+          c.fillStyle = '#090d16'; drawRoundRect(c, 92, 250, 86, 36, 6); c.fill();
+          c.fillStyle = s.chaos ? '#ef4444' : '#38bdf8'; c.font = '900 17px monospace'; c.textAlign = 'center';
+          c.fillText(effV.toFixed(0) + ' V', 135, 274);
+          c.fillStyle = '#cbd5e1'; c.font = 'bold 11px Tahoma, sans-serif';
+          c.fillText('مولّد DC', 135, 243);
+
+          // Incandescent Bulb (Top)
+          c.save(); c.translate(365, 112);
+          if (glow > 0.04) {
+            const bl = c.createRadialGradient(0, 0, 5, 0, 0, 75 + glow * 65);
+            bl.addColorStop(0, `rgba(255,248,200,${0.9 * glow})`);
+            bl.addColorStop(0.4, `rgba(251,191,36,${0.45 * glow})`);
+            bl.addColorStop(1, 'rgba(251,146,60,0)');
+            c.fillStyle = bl; c.beginPath(); c.arc(0, 0, 140, 0, Math.PI * 2); c.fill();
+          }
+          c.fillStyle = s.bulbBlown ? 'rgba(71,85,105,0.5)' : `rgba(255,242,180,${0.15 + glow * 0.45})`;
+          c.strokeStyle = 'rgba(226,232,240,0.78)'; c.lineWidth = 2.4;
+          c.beginPath(); c.arc(0, 0, 28, 0, Math.PI * 2); c.fill(); c.stroke();
+          c.restore();
+
+          // Analog Ammeter with Physically Damped Needle
+          c.save(); c.translate(575, 238);
+          c.fillStyle = '#1e293b'; c.strokeStyle = '#64748b'; c.lineWidth = 2.2;
+          drawRoundRect(c, -62, -52, 124, 104, 12); c.fill(); c.stroke();
+          c.fillStyle = '#f8fafc'; drawRoundRect(c, -50, -40, 100, 62, 8); c.fill();
+          c.strokeStyle = '#334155'; c.lineWidth = 1.8;
+          c.beginPath(); c.arc(0, 14, 40, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+          const nAng = Math.PI * 1.15 + Math.max(0, Math.min(1.1, s.needle)) * Math.PI * 0.7;
+          c.strokeStyle = '#dc2626'; c.lineWidth = 2.4;
+          c.beginPath(); c.moveTo(0, 14); c.lineTo(Math.cos(nAng) * 35, 14 + Math.sin(nAng) * 35); c.stroke();
+          c.fillStyle = '#0f172a'; c.beginPath(); c.arc(0, 14, 4.5, 0, Math.PI * 2); c.fill();
+          c.fillStyle = '#34d399'; c.font = 'bold 12px monospace'; c.textAlign = 'center';
+          c.fillText(Math.round(cur) + ' mA', 0, 42);
+          c.restore();
+
+          // Graphite Electrodes & Glass Beaker
+          c.fillStyle = '#334155';
+          c.fillRect(306, 255, 12, 165); c.fillRect(412, 255, 12, 165);
+          c.fillStyle = '#38bdf8'; c.font = 'bold 14px monospace'; c.textAlign = 'center';
+          c.fillText('−', 312, 248); c.fillStyle = '#f87171'; c.fillText('+', 418, 248);
+
+          const liqCols = {
+            nacl: 'rgba(56, 189, 248, 0.34)', hcl: 'rgba(167, 243, 208, 0.34)',
+            sugar: 'rgba(254, 243, 199, 0.3)', ethanol: 'rgba(226, 232, 240, 0.25)', oil: 'rgba(245, 158, 11, 0.42)'
+          };
+          // Beaker
+          c.fillStyle = liqCols[s.sub];
+          c.fillRect(264, 305, 202, 152);
+          c.strokeStyle = 'rgba(226,232,240,0.75)'; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(260, 260); c.lineTo(260, 460); c.lineTo(470, 460); c.lineTo(470, 260); c.stroke();
+
+          s.bubbles.forEach(b => { c.fillStyle = 'rgba(255,255,255,0.75)'; c.beginPath(); c.arc(b.x, b.y, b.r, 0, Math.PI * 2); c.fill(); });
+          s.sparks.forEach(p => { c.fillStyle = '#fde047'; c.beginPath(); c.arc(p.x, p.y, 3.2, 0, Math.PI * 2); c.fill(); });
+
+          // Large Circular Microscope Lens on the Right
+          if (s.micro) {
+            const mx = 790, my = 275, mr = 122;
+            c.save();
+            // Connector dashed line from beaker to microscope
+            c.strokeStyle = 'rgba(56,189,248,0.45)'; c.lineWidth = 2; c.setLineDash([6, 4]);
+            c.beginPath(); c.moveTo(470, 365); c.lineTo(mx - mr, my); c.stroke();
+            c.setLineDash([]);
+
+            c.fillStyle = '#090d16';
+            c.beginPath(); c.arc(mx, my, mr, 0, Math.PI * 2); c.fill();
+            c.save();
+            c.beginPath(); c.arc(mx, my, mr - 4, 0, Math.PI * 2); c.clip();
+
+            // Subtle lens grid
+            c.strokeStyle = 'rgba(56,189,248,0.1)'; c.lineWidth = 1;
+            for (let k = -100; k <= 100; k += 25) {
+              c.beginPath(); c.moveTo(mx + k, my - mr); c.lineTo(mx + k, my + mr); c.stroke();
+              c.beginPath(); c.moveTo(mx - mr, my + k); c.lineTo(mx + mr, my + k); c.stroke();
+            }
+
+            if (isInorg) {
+              // Glowing migrating ions!
+              s.parts.forEach(p => {
+                const px = mx + p.x, py = my + p.y;
+                c.fillStyle = p.q > 0 ? '#f59e0b' : '#10b981';
+                c.beginPath(); c.arc(px, py, 12, 0, Math.PI * 2); c.fill();
+                c.fillStyle = '#0f172a'; c.font = 'bold 10px monospace'; c.textAlign = 'center'; c.textBaseline = 'middle';
+                c.fillText(p.q > 0 ? (s.sub === 'hcl' ? 'H⁺' : 'Na⁺') : 'Cl⁻', px, py);
+              });
+            } else {
+              // Intact neutral covalent molecules floating randomly!
+              s.parts.forEach(p => {
+                const px = mx + p.x, py = my + p.y;
+                c.fillStyle = '#64748b'; c.beginPath(); c.arc(px - 6, py, 8, 0, Math.PI * 2); c.fill();
+                c.fillStyle = '#cbd5e1'; c.beginPath(); c.arc(px + 6, py, 7, 0, Math.PI * 2); c.fill();
+                c.fillStyle = '#38bdf8'; c.beginPath(); c.arc(px, py - 7, 5.5, 0, Math.PI * 2); c.fill();
+              });
+            }
+            c.restore();
+
+            // Lens brass/cyan bezel
+            c.strokeStyle = isInorg ? '#34d399' : '#f59e0b'; c.lineWidth = 5;
+            c.beginPath(); c.arc(mx, my, mr, 0, Math.PI * 2); c.stroke();
+            c.fillStyle = '#e2e8f0'; c.font = 'bold 12.5px Tahoma, sans-serif'; c.textAlign = 'center';
+            c.fillText('🔬 العدسة المجهرية', mx, my - mr - 14);
+            c.fillStyle = isInorg ? '#34d399' : '#fbbf24'; c.font = 'bold 12px Tahoma, sans-serif';
+            c.fillText(isInorg ? 'أيونات حرة تهاجر نحو القطبين ← →' : 'جزيئات مشتركة متعادلة (لا شوارد!)', mx, my + mr + 22);
+            c.restore();
+          }
+        },
+        info(s) {
+          const isInorg = s.sub === 'nacl' || s.sub === 'hcl';
+          const effV = s.chaos ? 220 : s.V;
+          const cur = (isInorg && !s.bulbBlown) ? effV * (s.sub === 'hcl' ? 28 : 22) : 0;
+          return {
+            eq: isInorg
+              ? (s.sub === 'nacl' ? 'NaCl(aq) → Na⁺ + Cl⁻  (مركّب لاعضوي أيوني ناقل)' : 'HCl(aq) → H⁺ + Cl⁻  (حمض لاعضوي ناقل قوي)')
+              : 'مركّب عضوي (روابط مشتركة) ← لا يتأين ← غير ناقل للتيار',
+            metrics: [
+              { label: 'التوتر V', val: effV + ' V', cls: 'amber' },
+              { label: 'التيار I', val: Math.round(cur) + ' mA', cls: cur > 0 ? 'emerald' : 'rose' },
+              { label: 'الناقلية', val: isInorg ? 'ناقل ✓' : 'عازل ❌', cls: isInorg ? 'emerald' : 'rose' }
+            ],
+            obs: isInorg
+              ? 'المركّب اللاعضوي يتأين في الماء لأيونات حرة موجبة وسالبة تتحرك نحو القطبين وتجعل المصباح يضيء.'
+              : 'المركّب العضوي يذوب على شكل جزيئات متعادلة دون تأيّن، لذا لا يمر تيار كهربائي ويبقى المصباح منطفئاً.',
+            chaos: isInorg
+              ? '220V في محلول لاعضوي أدت لغليان فوري واحتراق فتيل المصباح بالشرر!'
+              : 'حتى عند 220V بقي السائل العضوي عازلاً تماماً لأن روابطه المشتركة لا تحرر أيونات ناقلة للكهرباء!'
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 4: تشكيل نماذج جزيئات الإيتان والإيتيلين والإستيلين — ص 165
+      ----------------------------------------------------------------------- */
+      {
+        id: 'u5_c2',
+        page: 'ص 165',
+        short: 'إيتان / إيتيلين / إستيلين',
+        title: 'تشكيل نماذج جزيئات الإيتان والإيتيلين والإستيلين (3D)',
+        hint: '🔄 اسحب بإصبعك أو الماوس على الشاشة لتدوير الجزيء ثلاثي الأبعاد بحرية تامة!',
+        tip: 'قارن بين الرابطة الأحادية (الإيتان: رباعي وجوه 109.5°)، والثنائية (الإيتيلين: مستوٍ 120°)، والثلاثية (الإستيلين: خطي 180°). الكربون دائماً رباعي التكافؤ (4 روابط بالضبط).',
+        chaosLabel: '🚫 فرض 5 روابط على الكربون!',
+        init() {
+          return {
+            molType: 'ethane', // 'ethane' | 'ethylene' | 'acetylene'
+            rotX: 0.35, rotY: 0.45, vx: 0, vy: 0.45, autoRot: true, dragging: false, lastX: 0, lastY: 0,
+            model: Mol3D.buildHydrocarbon('alkane', 2, 0, false),
+            shake: 0, extraH: null
+          };
+        },
+        controls(s) {
+          return [
+            { type: 'seg', key: 'molType', label: 'اختر الجزيء ثلاثي الأبعاد', options: [
+              { value: 'ethane', label: 'الإيتان C₂H₆ (أحادية)' },
+              { value: 'ethylene', label: 'الإيتيلين C₂H₄ (ثنائية)' },
+              { value: 'acetylene', label: 'الإستيلين C₂H₂ (ثلاثية)' }
+            ]},
+            { type: 'toggle', key: 'autoRot', label: '🔄 تدوير تلقائي ناعم للجزيء' }
+          ];
+        },
+        onParamChange(s, k, v) {
+          if (k === 'molType') {
+            const ser = v === 'ethane' ? 'alkane' : (v === 'ethylene' ? 'alkene' : 'alkyne');
+            s.model = Mol3D.buildHydrocarbon(ser, 2, 0, false);
+          }
+        },
+        onChaosToggle(s) {
+          if (s.chaos) {
+            s.shake = 1.4;
+            s.extraH = { x: 480, y: 270, vx: 260, vy: -220 };
+            Sound.buzzer();
+            showCanvasToast('🚫 تكافؤ الكربون 4 فقط — مستحيل تكوين 5 روابط! تم رفض ذرة الهيدروجين الخامسة!', 'danger', 4200);
+          } else {
+            s.extraH = null;
+          }
+        },
+        onPointerDown(s, pt) { s.dragging = true; s.lastX = pt.x; s.lastY = pt.y; s.vx = 0; s.vy = 0; return true; },
+        onPointerMove(s, pt) {
+          if (!s.dragging) return;
+          const dx = pt.x - s.lastX, dy = pt.y - s.lastY;
+          s.rotY += dx * 0.011; s.rotX += dy * 0.011;
+          s.vy = dx * 0.16; s.vx = dy * 0.16;
+          s.lastX = pt.x; s.lastY = pt.y;
+        },
+        onPointerUp(s) { s.dragging = false; },
+        update(s, dt) {
+          if (!s.dragging) {
+            if (s.autoRot) s.rotY += dt * 0.55;
+            else {
+              s.rotY += s.vy * dt; s.rotX += s.vx * dt;
+              s.vy *= Math.max(0, 1 - dt * 3); s.vx *= Math.max(0, 1 - dt * 3);
+            }
+          }
+          if (s.shake > 0) s.shake = Math.max(0, s.shake - dt * 1.4);
+          if (s.extraH) {
+            s.extraH.vy += 480 * dt;
+            s.extraH.x += s.extraH.vx * dt; s.extraH.y += s.extraH.vy * dt;
+            if (s.extraH.y > 495) { s.extraH.y = 495; s.extraH.vy *= -0.55; s.extraH.vx *= 0.8; }
+            if (s.extraH.x > 920 || s.extraH.x < 40) s.extraH.vx *= -0.7;
+          }
+        },
+        draw(c, s) {
+          drawLabBench(c, false);
+          c.save();
+          if (s.shake > 0) c.translate((Math.random() - 0.5) * 14 * s.shake, (Math.random() - 0.5) * 12 * s.shake);
+          Mol3D.render(c, s.model, s.rotX, s.rotY, 480, 275, 92, { dangerTint: s.shake > 0.1 });
+
+          // Bounced 5th Hydrogen atom in Chaos Mode
+          if (s.extraH) {
+            c.fillStyle = '#ef4444';
+            c.beginPath(); c.arc(s.extraH.x, s.extraH.y, 20, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = '#fef08a'; c.lineWidth = 2.5; c.stroke();
+            c.fillStyle = '#ffffff'; c.font = '900 13px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+            c.fillText('H #5 ❌', s.extraH.x, s.extraH.y);
+          }
+
+          // Geometry Info Badge inside Stage
+          const meta = {
+            ethane: ['الإيتان (C₂H₆)', 'رابطة أحادية C–C (مشبع)', 'الشكل: رباعي وجوه • الزاوية: 109.5°'],
+            ethylene: ['الإيتيلين (C₂H₄)', 'رابطة ثنائية C=C (غير مشبع)', 'الشكل: مستوٍ • الزاوية: 120°'],
+            acetylene: ['الإستيلين (C₂H₂)', 'رابطة ثلاثية C≡C (غير مشبع)', 'الشكل: خطي • الزاوية: 180°']
+          }[s.molType];
+          c.fillStyle = 'rgba(15,23,42,0.82)'; c.strokeStyle = 'rgba(52,211,153,0.45)'; c.lineWidth = 1.6;
+          drawRoundRect(c, 24, 424, 330, 92, 12); c.fill(); c.stroke();
+          c.fillStyle = '#34d399'; c.font = '900 15px Tahoma, sans-serif'; c.textAlign = 'right';
+          c.fillText(meta[0], 338, 452);
+          c.fillStyle = '#fde047'; c.font = 'bold 12.5px Tahoma, sans-serif';
+          c.fillText(meta[1], 338, 478);
+          c.fillStyle = '#cbd5e1'; c.font = 'bold 12px Tahoma, sans-serif';
+          c.fillText(meta[2], 338, 502);
+          c.restore();
+        },
+        info(s) {
+          const map = {
+            ethane: { eq: 'C₂H₆   |   CH₃–CH₃', bond: 'أحادية C–C', ang: '109.5° (رباعي وجوه)', sat: 'مشبع' },
+            ethylene: { eq: 'C₂H₄   |   CH₂=CH₂', bond: 'ثنائية C=C', ang: '120° (مستوٍ)', sat: 'غير مشبع' },
+            acetylene: { eq: 'C₂H₂   |   CH≡CH', bond: 'ثلاثية C≡C', ang: '180° (خطي)', sat: 'غير مشبع' }
+          }[s.molType];
+          return {
+            eq: map.eq,
+            metrics: [
+              { label: 'نوع الرابطة', val: map.bond, cls: 'amber' },
+              { label: 'الزاوية والشكل', val: map.ang, cls: 'blue' },
+              { label: 'التشبّع', val: map.sat }
+            ],
+            obs: 'تتحكم رتبة الرابطة بين ذرتي الكربون (أحادية، ثنائية، ثلاثية) في الشكل الفراغي للجزيء وزوايا الروابط وعدد ذرات الهيدروجين.',
+            chaos: 'تكافؤ الكربون 4 فقط — مستحيل تكوين 5 روابط حول ذرة كربون واحدة!'
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 5: تشكيل نماذج الألكانات — ص 172
+      ----------------------------------------------------------------------- */
+      {
+        id: 'u5_alkanes',
+        page: 'ص 172',
+        short: 'نماذج الألكانات',
+        title: 'تشكيل نماذج الألكانات (CₙH₂ₙ₊₂) — محاكي 3D',
+        hint: '🔄 اختر عدد ذرات الكربون (n = 1..6) وأدر السلسلة الكربونية ثلاثية الأبعاد بيدك!',
+        tip: 'الألكانات هيدروكربونات مشبعة جميع روابطها أحادية (C–C) بزاوية 109.5° تعطي السلسلة شكلها المتعرج (Zigzag). الألكانات الأربعة الأولى غازات، والخامس والسادس سوائل.',
+        chaosLabel: '🔥 اختبار الاحتراق الكامل',
+        init() {
+          return {
+            n: 3, rotX: 0.32, rotY: 0.5, vx: 0, vy: 0, autoRot: true, dragging: false, lastX: 0, lastY: 0,
+            model: Mol3D.buildHydrocarbon('alkane', 3, 0, false),
+            flames: []
+          };
+        },
+        controls: [
+          { type: 'range', key: 'n', label: 'عدد ذرات الكربون (n)', min: 1, max: 6, step: 1, unit: 'C' },
+          { type: 'toggle', key: 'autoRot', label: '🔄 تدوير تلقائي للجزيء' }
+        ],
+        onParamChange(s, k) {
+          if (k === 'n') s.model = Mol3D.buildHydrocarbon('alkane', s.n, 0, false);
+        },
+        onChaosToggle(s) {
+          if (s.chaos) {
+            Sound.pop();
+            showCanvasToast('🔥 احتراق كامل للألكان مع الأوكسجين بلهب أزرق-برتقالي ينتج CO₂ + H₂O وحرارة!', 'amber', 4000);
+          } else {
+            s.flames = [];
+          }
+        },
+        onPointerDown(s, pt) { s.dragging = true; s.lastX = pt.x; s.lastY = pt.y; return true; },
+        onPointerMove(s, pt) {
+          if (!s.dragging) return;
+          s.rotY += (pt.x - s.lastX) * 0.011; s.rotX += (pt.y - s.lastY) * 0.011;
+          s.lastX = pt.x; s.lastY = pt.y;
+        },
+        onPointerUp(s) { s.dragging = false; },
+        update(s, dt) {
+          if (!s.dragging && s.autoRot) s.rotY += dt * 0.5;
+          if (s.chaos) {
+            Sound.setHiss(0.65, 800);
+            for (let i = 0; i < 3; i++) {
+              s.flames.push({ x: 480 + (Math.random() - 0.5) * 260, y: 295 + (Math.random() - 0.5) * 90, vx: (Math.random() - 0.5) * 45, vy: -85 - Math.random() * 95, r: 9 + Math.random() * 11, life: 0.75 });
+            }
+          } else {
+            Sound.setHiss(0);
+          }
+          s.flames = s.flames.filter(f => { f.x += f.vx * dt; f.y += f.vy * dt; f.life -= dt; return f.life > 0; });
+        },
+        draw(c, s) {
+          drawLabBench(c, false);
+          const sc = Math.max(52, 96 - s.n * 7);
+          Mol3D.render(c, s.model, s.rotX, s.rotY, 480, 275, sc, {});
+
+          s.flames.forEach(f => {
+            c.fillStyle = f.life > 0.45 ? `rgba(56,189,248,${f.life * 0.65})` : `rgba(249,115,22,${f.life * 0.85})`;
+            c.beginPath(); c.arc(f.x, f.y, f.r * f.life, 0, Math.PI * 2); c.fill();
+          });
+        },
+        info(s) {
+          const n = s.n, h = 2 * n + 2;
+          const name = ROOTS[n] + 'ان';
+          const statePhys = n <= 4 ? 'غاز (عند 25°C)' : 'سائل (عند 25°C)';
+          const o2 = (3 * n + 1) % 2 === 0 ? String((3 * n + 1) / 2) : `${3 * n + 1}/2`;
+          const combEq = `${molFormula(n, h)} + ${o2}O₂ → ${n > 1 ? n : ''}CO₂ + ${n + 1}H₂O + طاقة`;
+          return {
+            eq: s.chaos ? combEq : `CₙH₂ₙ₊₂  |  ${molFormula(n, h)}  |  ${semiStructural('alkane', n, 0)}`,
+            metrics: [
+              { label: 'الاسم النظامي', val: name, cls: 'amber' },
+              { label: 'الصيغة المجملة', val: molFormula(n, h) },
+              { label: 'الحالة الفيزيائية', val: statePhys, cls: 'blue' }
+            ],
+            obs: `الألكان ${name} (${molFormula(n, h)}) مركب هيدروكربوني مشبع جميع روابطه أحادية بزاوية 109.5° وشكل فراغي متعرج.`,
+            chaos: `تفاعل الاحتراق الكامل: ${combEq}`
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 6: تشكيل نماذج الألكنات (الأوليفينات) — ص 178
+      ----------------------------------------------------------------------- */
+      {
+        id: 'u5_alkenes',
+        page: 'ص 178',
+        short: 'نماذج الألكنات',
+        title: 'تشكيل نماذج الألكنات (الأوليفينات CₙH₂ₙ) — محاكي 3D',
+        hint: '🔄 حرّك موقع الرابطة الثنائية C=C (عند n ≥ 4) وأدر الجزيء لترى الهندسة المستوية (120°)!',
+        tip: 'الألكنات هيدروكربونات غير مشبعة تحتوي رابطة ثنائية واحدة C=C (باللون الذهبي). تزيل الألكنات لون ماء البروم الأحمر البني عبر تفاعل الضم.',
+        chaosLabel: '🧪 اختبار ماء البروم (Br₂) والضم',
+        init() {
+          return {
+            n: 4, pos: 0, rotX: 0.25, rotY: 0.35, autoRot: true, dragging: false, lastX: 0, lastY: 0,
+            model: Mol3D.buildHydrocarbon('alkene', 4, 0, false),
+            brFade: 0
+          };
+        },
+        controls(s) {
+          const list = [
+            { type: 'range', key: 'n', label: 'عدد ذرات الكربون (n)', min: 2, max: 6, step: 1, unit: 'C' }
+          ];
+          if (s.n >= 4) {
+            const opts = [];
+            for (let p = 0; p <= maxBondPos(s.n); p++) opts.push({ value: p, label: (p + 1) + '-' + ROOTS[s.n] + 'ن' });
+            list.push({ type: 'seg', key: 'pos', label: 'موقع الرابطة الثنائية (C=C)', options: opts });
+          }
+          list.push({ type: 'toggle', key: 'autoRot', label: '🔄 تدوير تلقائي للجزيء' });
+          return list;
+        },
+        onParamChange(s, k) {
+          if (k === 'n' && s.pos > maxBondPos(s.n)) s.pos = 0;
+          s.model = Mol3D.buildHydrocarbon('alkene', s.n, s.pos, Boolean(s.chaos));
+        },
+        onChaosToggle(s) {
+          s.model = Mol3D.buildHydrocarbon('alkene', s.n, s.pos, Boolean(s.chaos));
+          if (s.chaos) {
+            s.brFade = 0;
+            Sound.pop();
+            showCanvasToast('🧪 تفاعل الضم! انفتحت الرابطة الثنائية C=C وانضمت ذرتا بروم (Br) وزال لون ماء البروم!', '', 4200);
+          }
+        },
+        onPointerDown(s, pt) { s.dragging = true; s.lastX = pt.x; s.lastY = pt.y; return true; },
+        onPointerMove(s, pt) {
+          if (!s.dragging) return;
+          s.rotY += (pt.x - s.lastX) * 0.011; s.rotX += (pt.y - s.lastY) * 0.011;
+          s.lastX = pt.x; s.lastY = pt.y;
+        },
+        onPointerUp(s) { s.dragging = false; },
+        update(s, dt) {
+          if (!s.dragging && s.autoRot) s.rotY += dt * 0.5;
+          if (s.chaos && s.brFade < 1) s.brFade = Math.min(1, s.brFade + dt * 0.75);
+        },
+        draw(c, s) {
+          drawLabBench(c, false);
+          const sc = Math.max(54, 96 - s.n * 6.5);
+          Mol3D.render(c, s.model, s.rotX, s.rotY, 455, 275, sc, {});
+
+          // Bromine Water Test Vial in Corner (turns from reddish-brown to colorless on addition!)
+          c.save();
+          const vx = 835, vy = 115;
+          const fade = s.chaos ? s.brFade : 0;
+          const r = Math.round(180 + fade * 50), g = Math.round(62 + fade * 175), b = Math.round(24 + fade * 220);
+          c.fillStyle = `rgba(${r},${g},${b},${0.82 - fade * 0.55})`;
+          c.fillRect(vx - 26, vy + 45, 52, 95);
+          c.strokeStyle = 'rgba(226,232,240,0.8)'; c.lineWidth = 2.8;
+          c.beginPath(); c.moveTo(vx - 28, vy); c.lineTo(vx - 28, vy + 140); c.arc(vx, vy + 140, 28, Math.PI, 0, true); c.lineTo(vx + 28, vy); c.stroke();
+          c.fillStyle = '#e2e8f0'; c.font = 'bold 12px Tahoma, sans-serif'; c.textAlign = 'center';
+          c.fillText('ماء البروم Br₂', vx, vy - 14);
+          c.fillStyle = fade > 0.6 ? '#34d399' : '#f59e0b';
+          c.fillText(fade > 0.6 ? 'زال اللون! ✓' : 'أحمر بني', vx, vy + 190);
+          c.restore();
+        },
+        info(s) {
+          const n = s.n, h = 2 * n;
+          const prefix = n >= 4 ? (s.pos + 1) + '-' : '';
+          const name = prefix + ROOTS[n] + 'ن';
+          const addEq = `${molFormula(n, h)} + Br₂ → ${molFormula(n, h)}Br₂  (ثنائي برومو ألكان — عديم اللون)`;
+          return {
+            eq: s.chaos ? addEq : `CₙH₂ₙ  |  ${molFormula(n, h)}  |  ${semiStructural('alkene', n, s.pos)}`,
+            metrics: [
+              { label: 'الاسم النظامي', val: name, cls: 'amber' },
+              { label: 'الصيغة المجملة', val: molFormula(n, h) },
+              { label: 'هندسة C=C', val: 'مستوٍ 120°', cls: 'blue' }
+            ],
+            obs: 'تتميّز الألكنات بوجود رابطة ثنائية C=C مستوية (زاوية 120°) وتقبل تفاعلات الضم فتزيل لون ماء البروم.',
+            chaos: `نجح اختبار ماء البروم! انفتحت الرابطة الثنائية وانضمت ذرتا Br لتكوين ${molFormula(n, h)}Br₂ عديم اللون.`
+          };
+        }
+      },
+
+      /* -----------------------------------------------------------------------
+         EXP 7: تشكيل نماذج الألكينات (الإستيلينات) — ص 180
+      ----------------------------------------------------------------------- */
+      {
+        id: 'u5_alkynes',
+        page: 'ص 180',
+        short: 'نماذج الألكينات',
+        title: 'تشكيل نماذج الألكينات (الإستيلينات CₙH₂ₙ₋₂) — محاكي 3D',
+        hint: '🔄 اختر عدد ذرات الكربون وموقع الرابطة الثلاثية C≡C ولاحظ الاستقامة الخطية (180°)!',
+        tip: 'الألكينات هيدروكربونات غير مشبعة تحتوي رابطة ثلاثية C≡C صلبة وخطية بزاوية 180°. يُستخدم الإستيلين (C₂H₂) مع الأوكسجين في شعلة اللحام التي تصل حرارتها إلى 3300°C.',
+        chaosLabel: '🔥 شعلة اللحام الأوكسي-إستيليني (3300°C)',
+        init() {
+          return {
+            n: 2, pos: 0, rotX: 0.2, rotY: 0.3, autoRot: true, dragging: false, lastX: 0, lastY: 0,
+            model: Mol3D.buildHydrocarbon('alkyne', 2, 0, false),
+            sparks: []
+          };
+        },
+        controls(s) {
+          const list = [
+            { type: 'range', key: 'n', label: 'عدد ذرات الكربون (n)', min: 2, max: 6, step: 1, unit: 'C' }
+          ];
+          if (s.n >= 4) {
+            const opts = [];
+            for (let p = 0; p <= maxBondPos(s.n); p++) opts.push({ value: p, label: (p + 1) + '-' + ROOTS[s.n] + 'ين' });
+            list.push({ type: 'seg', key: 'pos', label: 'موقع الرابطة الثلاثية (C≡C)', options: opts });
+          }
+          list.push({ type: 'toggle', key: 'autoRot', label: '🔄 تدوير تلقائي للجزيء' });
+          return list;
+        },
+        onParamChange(s, k) {
+          if (k === 'n' && s.pos > maxBondPos(s.n)) s.pos = 0;
+          s.model = Mol3D.buildHydrocarbon('alkyne', s.n, s.pos, false);
+        },
+        onChaosToggle(s) {
+          if (s.chaos) {
+            Sound.pop();
+            showCanvasToast('🔥 شعلة اللحام الأوكسي-إستيليني (3300°C)! تفاعل C₂H₂ + O₂ يصهر الفولاذ!', 'danger', 4200);
+          } else {
+            s.sparks = [];
+          }
+        },
+        onPointerDown(s, pt) { s.dragging = true; s.lastX = pt.x; s.lastY = pt.y; return true; },
+        onPointerMove(s, pt) {
+          if (!s.dragging) return;
+          s.rotY += (pt.x - s.lastX) * 0.011; s.rotX += (pt.y - s.lastY) * 0.011;
+          s.lastX = pt.x; s.lastY = pt.y;
+        },
+        onPointerUp(s) { s.dragging = false; },
+        update(s, dt) {
+          if (!s.dragging && s.autoRot) s.rotY += dt * 0.5;
+          if (s.chaos) {
+            Sound.setHiss(0.95, 1950);
+            for (let i = 0; i < 4; i++) {
+              const a = (Math.random() - 0.5) * 0.5;
+              const sp = 240 + Math.random() * 280;
+              s.sparks.push({ x: 310, y: 420, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 45, life: 0.65 });
+            }
+          } else {
+            Sound.setHiss(0);
+          }
+          s.sparks = s.sparks.filter(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 320 * dt; p.life -= dt; return p.life > 0; });
+        },
+        draw(c, s, vw, vh, sec) {
+          drawLabBench(c, false);
+          const sc = Math.max(54, 96 - s.n * 6.5);
+          Mol3D.render(c, s.model, s.rotX, s.rotY, 480, s.chaos ? 210 : 275, sc, {});
+
+          // Blazing Oxy-Acetylene Welding Torch Jet (3300°C) in Chaos Mode
+          if (s.chaos) {
+            c.save();
+            // Brass Torch Nozzle on bottom-left
+            c.fillStyle = '#b45309'; c.strokeStyle = '#fef08a'; c.lineWidth = 2;
+            drawRoundRect(c, 50, 405, 145, 30, 8); c.fill(); c.stroke();
+            c.fillStyle = '#d97706'; drawRoundRect(c, 195, 412, 32, 16, 4); c.fill();
+
+            // Outer blazing blue-white cone
+            const flen = 280 + Math.sin(sec * 35) * 22;
+            const g = c.createLinearGradient(227, 420, 227 + flen, 420);
+            g.addColorStop(0, '#ffffff'); g.addColorStop(0.25, '#38bdf8'); g.addColorStop(0.7, 'rgba(59,130,246,0.45)'); g.addColorStop(1, 'rgba(59,130,246,0)');
+            c.fillStyle = g;
+            c.beginPath();
+            c.moveTo(227, 412); c.lineTo(227 + flen, 420); c.lineTo(227, 428); c.closePath(); c.fill();
+
+            // Inner feather white-hot core
+            c.fillStyle = '#ffffff';
+            c.beginPath();
+            c.moveTo(227, 416); c.lineTo(315 + Math.cos(sec * 40) * 8, 420); c.lineTo(227, 424); c.closePath(); c.fill();
+
+            // Flying orange welding sparks
+            s.sparks.forEach(p => {
+              c.strokeStyle = '#fb923c'; c.lineWidth = 2.5;
+              c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x - p.vx * 0.03, p.y - p.vy * 0.03); c.stroke();
+            });
+
+            c.fillStyle = '#fef08a'; c.font = '900 15px monospace'; c.textAlign = 'left';
+            c.fillText('🔥 3300 °C (Oxy-Acetylene)', 62, 390);
+            c.restore();
+          }
+        },
+        info(s) {
+          const n = s.n, h = 2 * n - 2;
+          const prefix = n >= 4 ? (s.pos + 1) + '-' : '';
+          const name = n === 2 ? 'إيتين (إستيلين)' : (prefix + ROOTS[n] + 'ين');
+          return {
+            eq: s.chaos
+              ? '2C₂H₂ + 5O₂  →  4CO₂ + 2H₂O + حرارة (3300°C)'
+              : `CₙH₂ₙ₋₂  |  ${molFormula(n, h)}  |  ${semiStructural('alkyne', n, s.pos)}`,
+            metrics: [
+              { label: 'الاسم النظامي', val: name, cls: 'amber' },
+              { label: 'الصيغة المجملة', val: molFormula(n, h) },
+              { label: 'هندسة C≡C', val: 'خطي 180°', cls: 'blue' }
+            ],
+            obs: 'تتميّز الألكينات برابطة ثلاثية C≡C صلبة تجعل الذرات المرتبطة بها على استقامة واحدة (زاوية 180°).',
+            chaos: 'شعلة اللحام الأوكسي-إستيليني (3300°C) تنتج عن احتراق الإستيلين في الأوكسجين النقي وتستخدم لقطع ولحام المعادن!'
+          };
+        }
+      }
+    ];
+
+    /* =========================================================================
+       6. RUNTIME, NAVIGATION, CONTROLS & 60FPS ANIMATION LOOP
+    ========================================================================= */
+    let curIdx = 0, curExp = EXPERIMENTS[0], state = {}, lastTs = 0;
+
+    function renderTabs() {
+      document.getElementById('exp-tabs').innerHTML = EXPERIMENTS.map((e, i) => `
+        <button type="button" class="exp-tab ${i === curIdx ? 'active' : ''}" onclick="selectExp(${i})">
+          <span>${i + 1}. ${e.short}</span>
+          <span class="exp-tab-page">${e.page}</span>
+        </button>`).join('');
+    }
+
+    function renderControls() {
+      const panel = document.getElementById('controls-panel');
+      const defs = typeof curExp.controls === 'function' ? curExp.controls(state) : (curExp.controls || []);
+      panel.innerHTML = defs.map(c => {
+        if (c.type === 'range') {
+          return `
+            <div class="ctrl-box">
+              <div class="ctrl-row">
+                <span>${c.label}</span>
+                <span class="ctrl-val" id="val-${c.key}">${state[c.key]} ${c.unit || ''}</span>
+              </div>
+              <input id="rng-${c.key}" type="range" min="${c.min}" max="${c.max}" step="${c.step}" value="${state[c.key]}"
+                oninput="onRange('${c.key}', Number(this.value), '${c.unit || ''}')" />
+            </div>`;
+        }
+        if (c.type === 'seg') {
+          return `
+            <div class="ctrl-box">
+              <div class="ctrl-row"><span>${c.label}</span></div>
+              <div class="seg-group">
+                ${c.options.map(o => `<button type="button" class="seg-btn ${state[c.key] === o.value ? 'active' : ''}" onclick="onSeg('${c.key}', ${JSON.stringify(o.value).replace(/"/g, '&quot;')})">${o.label}</button>`).join('')}
+              </div>
+            </div>`;
+        }
+        if (c.type === 'toggle') {
+          const isOn = Boolean(state[c.key]);
+          return `
+            <button type="button" class="btn-toggle ${isOn ? 'on' : ''}" onclick="onToggle('${c.key}')">
+              <span>${c.label}</span>
+              <span class="pill-mini">${isOn ? 'مفعّل' : 'متوقف'}</span>
+            </button>`;
+        }
+        if (c.type === 'btn') {
+          return `<button type="button" class="btn btn-full ${c.cls || 'btn-emerald'}" onclick="onAction('${c.action}')">${c.label}</button>`;
+        }
+        return '';
+      }).join('');
+
+      document.getElementById('chaos-label').textContent = curExp.chaosLabel || '⚡ وضع التخريب (Chaos Mode)';
+      document.getElementById('chaos-btn').classList.toggle('active', Boolean(state.chaos));
+      document.getElementById('chaos-pill').textContent = state.chaos ? 'مفعّل ⚡' : 'متوقف';
+    }
+
+    window.selectExp = function (idx) {
+      Sound.silenceAll();
+      Sound.click(640);
+      curIdx = (idx + EXPERIMENTS.length) % EXPERIMENTS.length;
+      curExp = EXPERIMENTS[curIdx];
+      state = curExp.init();
+      state.chaos = false;
+
+      document.getElementById('exp-page').textContent = curExp.page;
+      document.getElementById('exp-title').textContent = curExp.title;
+      document.getElementById('canvas-hint').textContent = curExp.hint;
+      document.getElementById('tip-box').innerHTML = '<strong>استنتاج علمي:</strong> ' + curExp.tip;
+      document.getElementById('canvas-toast').classList.remove('show');
+
+      renderTabs();
+      renderControls();
+      resizeCanvas();
+    };
+
+    window.stepExp = dir => window.selectExp(curIdx + dir);
+    window.onRange = (key, val, unit) => {
+      Sound.unlock();
+      state[key] = val;
+      const lbl = document.getElementById('val-' + key);
+      if (lbl) lbl.textContent = val + ' ' + unit;
+      if (curExp.onParamChange) { curExp.onParamChange(state, key, val); renderControls(); }
+    };
+    window.onSeg = (key, val) => {
+      Sound.click();
+      state[key] = val;
+      if (curExp.onParamChange) curExp.onParamChange(state, key, val);
+      renderControls();
+    };
+    window.onToggle = key => {
+      Sound.click();
+      state[key] = !state[key];
+      renderControls();
+    };
+    window.onAction = act => {
+      Sound.click();
+      if (curExp.onAction) curExp.onAction(state, act, renderControls);
+    };
+    window.toggleChaos = () => {
+      Sound.click(340);
+      state.chaos = !state.chaos;
+      if (curExp.onChaosToggle) curExp.onChaosToggle(state, renderControls);
+      renderControls();
+    };
+    window.resetCurrent = () => {
+      Sound.silenceAll();
+      Sound.click(520);
+      state = curExp.init();
+      state.chaos = false;
+      document.getElementById('canvas-toast').classList.remove('show');
+      renderControls();
+    };
+
+    window.toggleSound = () => {
+      const next = !Sound.isEnabled();
+      Sound.setEnabled(next);
+      if (next) Sound.click();
+      const btn = document.getElementById('sound-btn');
+      btn.className = 'tool-btn ' + (next ? 'active-sound' : 'muted-sound');
+      document.getElementById('ico-vol-on').classList.toggle('hidden', !next);
+      document.getElementById('ico-vol-off').classList.toggle('hidden', next);
+      document.getElementById('sound-lbl').textContent = next ? 'الصوت مفعّل' : 'مكتوم';
+    };
+
+    window.toggleTheme = () => {
+      Sound.click();
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('ico-moon').classList.toggle('hidden', isDark);
+      document.getElementById('ico-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('theme-lbl').textContent = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+    };
+
+    window.toggleProjector = on => {
+      Sound.click();
+      document.body.classList.toggle('projector-mode', on);
+      document.getElementById('exit-proj-btn').classList.toggle('hidden', !on);
+      setTimeout(resizeCanvas, 60);
+    };
+
+    // Unified Pointer Events (Mobile Touch + Desktop Mouse)
+    canvas.addEventListener('pointerdown', e => {
+      Sound.unlock();
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      if (curExp.onPointerDown && curExp.onPointerDown(state, toVirtual(e.clientX, e.clientY), renderControls)) {
+        canvas.classList.add('dragging');
+      }
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (curExp.onPointerMove) curExp.onPointerMove(state, toVirtual(e.clientX, e.clientY));
+    });
+    const endPtr = () => {
+      canvas.classList.remove('dragging');
+      if (curExp.onPointerUp) curExp.onPointerUp(state);
+    };
+    canvas.addEventListener('pointerup', endPtr);
+    canvas.addEventListener('pointercancel', endPtr);
+
+    function frame(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.04, Math.max(0.001, (ts - lastTs) / 1000));
+      lastTs = ts;
+      const sec = ts / 1000;
+
+      ctx.fillStyle = '#070b14';
+      ctx.fillRect(0, 0, cw, ch);
+
+      ctx.save();
+      ctx.translate(vOx, vOy);
+      ctx.scale(vScale, vScale);
+      if (curExp.update) curExp.update(state, dt, sec, renderControls);
+      if (curExp.draw) curExp.draw(ctx, state, VW, VH, sec);
+      ctx.restore();
+
+      if (curExp.info) {
+        const inf = curExp.info(state);
+        document.getElementById('eq-box').textContent = inf.eq || '';
+        document.getElementById('obs-box').textContent = inf.obs || '';
+        document.getElementById('metrics-row').innerHTML = (inf.metrics || []).map(m =>
+          `<div class="metric-chip"><span>${m.label}:</span><span class="metric-val ${m.cls || ''}">${m.val}</span></div>`
+        ).join('');
+        const cb = document.getElementById('chaos-banner');
+        if (state.chaos && inf.chaos) {
+          cb.textContent = '⚠️ ' + inf.chaos;
+          cb.classList.remove('hidden');
+        } else {
+          cb.classList.add('hidden');
+        }
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    function boot() {
+      resizeCanvas();
+      window.selectExp(0);
+      requestAnimationFrame(frame);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+    else boot();
+  })();
+  </script>
+</body>
+</html>
